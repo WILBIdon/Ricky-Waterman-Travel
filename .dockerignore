@@ -24,3 +24,9 @@ uploads
 
 # Backups del CMS legado. server.js recrea el directorio en runtime.
 data/backups
+
+# Material crudo del cliente (~624 MB, fotos y videos sin optimizar). Nunca
+# debe entrar en la imagen: ya está excluido del repo por .gitignore, pero si
+# alguna vez se despliega con `railway up` en vez de por git, esto evita que
+# viaje igual desde el disco local.
+material-cliente

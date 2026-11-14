@@ -95,11 +95,14 @@ create table medios (
   subido    timestamptz default now()
 );
 
--- Lectura pública, escritura solo para quien ha iniciado sesión
+-- Lectura pública. La escritura NO se abre a "cualquiera con sesión": en un
+-- proyecto Supabase nuevo el registro es libre, así que una política a
+-- auth.role() = 'authenticated' le da a cualquiera que se registre permiso
+-- para reescribir toda la tabla. El esquema real (supabase/01-esquema.sql)
+-- no crea política de escritura hasta la fase 2, cuando exista el usuario
+-- de Ricky y la política se pueda acotar a su auth.uid() concreto.
 alter table contenido enable row level security;
 create policy "lectura publica"  on contenido for select using (true);
-create policy "escritura admin"  on contenido for all
-  using (auth.role() = 'authenticated');
 ```
 
 ---

@@ -13,6 +13,7 @@
      4. Cuántas filas hay y si cuadran con data/contenido.json
      5. Si las políticas de seguridad dejan LEER con la clave pública
      6. Si las políticas de seguridad IMPIDEN ESCRIBIR con la clave pública
+        (con un INSERT de prueba que se borra solo si llega a pasar)
      7. Cuántas traducciones faltan por idioma */
 'use strict';
 const fs = require('fs');
@@ -118,17 +119,29 @@ async function pedir(url, clave, opciones) {
   if (!ANON) {
     aviso('sin SUPABASE_ANON_KEY no se puede probar');
   } else {
-    // Sobre una clave que no existe: afecta a 0 filas pase lo que pase.
-    r = await pedir(URL_SB + '/rest/v1/contenido?clave=eq.__prueba_rls_no_existe__', ANON, {
-      method: 'PATCH',
+    // Se prueba con un INSERT, no un PATCH. Un PATCH sobre una fila que no
+    // existe afecta 0 filas tanto si las políticas bloquean como si no —
+    // Postgres filtra en silencio, PostgREST responde 2xx igual, y la prueba
+    // no distinguiría los dos casos (así estaba antes: daba "FALLO" incluso
+    // con las políticas bien puestas). Un INSERT sí evalúa el WITH CHECK
+    // aunque no haya ninguna fila visible, así que si las políticas bloquean
+    // da 401/403 de verdad, y si no, inserta y hay que borrarlo.
+    const claveDePrueba = '__prueba_rls_' + Date.now() + '__';
+    r = await pedir(URL_SB + '/rest/v1/contenido', ANON, {
+      method: 'POST',
       headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({ es: 'prueba' })
+      body: JSON.stringify({ clave: claveDePrueba, es: 'prueba de seguridad, se borra sola' })
     });
     if (r.status === 401 || r.status === 403) {
       ok('la clave pública NO puede escribir (' + r.status + '), como debe ser');
     } else if (r.ok) {
       mal('LA CLAVE PÚBLICA PUEDE ESCRIBIR. Cualquiera con la clave del navegador ' +
         'podría reescribir los textos de la web. Revisa las políticas RLS del SQL.');
+      // Se limpia con la clave de servicio, que sí puede borrar.
+      const limpieza = await pedir(URL_SB + '/rest/v1/contenido?clave=eq.' + claveDePrueba, SERVICIO, {
+        method: 'DELETE', headers: { Prefer: 'return=minimal' }
+      });
+      console.log('          (fila de prueba borrada: ' + (limpieza.ok ? 'sí' : 'NO, bórrala a mano: ' + claveDePrueba) + ')');
     } else {
       aviso('respuesta inesperada ' + r.status + ': ' + JSON.stringify(r.cuerpo).slice(0, 160));
     }

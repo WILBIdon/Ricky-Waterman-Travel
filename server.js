@@ -49,7 +49,20 @@ if (!fs.existsSync(DB_FILE)) {
 const EXT_RAIZ_PUBLICA = /\.(html|txt|xml|ico|webmanifest|png|svg|jpg|jpeg|webp)$/i;
 
 app.use((req, res, next) => {
-    const ruta = req.path;
+    // req.path de Express NO decodifica %2F a "/": una barra codificada
+    // atraviesa este filtro como si fuera parte del nombre de archivo, y el
+    // express.static del final del archivo SÍ la decodifica y baja a la
+    // subcarpeta real. Se verificó contra el servidor real: sin decodificar
+    // aquí, GET /material-cliente%2Farchivo.jpg servía el archivo (200); con
+    // la barra sin codificar, GET /material-cliente/archivo.jpg daba 404
+    // como se esperaba. Por eso se decodifica ANTES de decidir.
+    let ruta;
+    try {
+        ruta = decodeURIComponent(req.path);
+    } catch (err) {
+        // Secuencia de escape inválida: no se intenta adivinar, se bloquea.
+        return res.status(404).type('html').send(render('index'));
+    }
     if (ruta === '/') return next();
     if (ruta.startsWith('/api/')) return next();
     if (ruta.startsWith('/assets/') || ruta.startsWith('/uploads/')) return next();

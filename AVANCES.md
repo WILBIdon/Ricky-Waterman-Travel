@@ -396,3 +396,107 @@ Ejecutar los 5 pasos de `SUPABASE-PASOS.md`: sacar las claves, pegarlas en
 `.env`, correr el SQL en el panel, y `npm run supabase:probar` seguido de
 `npm run supabase:sembrar`. Es lo único que falta para cerrar del todo la
 fase 1.
+
+---
+
+# Sesión 2026-11-14 (cont. 2) · Revisión adversarial: 4 fallos reales, uno ya en producción
+
+## Qué se hizo
+
+Se lanzó una revisión en 4 dimensiones (REST, SQL, caché/respaldo, secretos)
+sobre todo lo de Supabase antes de que el usuario tocara una base real. La
+verificación cruzada se cortó a medias por el límite de uso de la sesión
+(14 de 21 agentes fallaron con "session limit"), así que **no se confió en
+el resultado automático** ("sin hallazgos"): se leyeron a mano los informes
+de los 4 revisores que sí alcanzaron a terminar, y cada hallazgo se verificó
+de nuevo por cuenta propia —leyendo el código, o reproduciéndolo contra un
+servidor real o uno simulado— antes de tocar nada.
+
+## Hallazgo grave: fuga de archivos ya en el `server.js` desplegado
+
+**No es nuevo de esta sesión.** `server.js` filtraba archivos públicos
+comparando `req.path`, que Express **no decodifica** `%2F`. Una URL con la
+barra codificada pasaba el filtro como si fuera un nombre de archivo de la
+raíz, y el `express.static` del final **sí** la decodificaba y bajaba a la
+subcarpeta real.
+
+**Probado contra el servidor real, sin tocar nada antes:**
+`GET /material-cliente%2Fextraido%2F...JPG` → **200, foto real del cliente
+(99.773 bytes)**. La misma ruta sin codificar daba 404, como se esperaba.
+
+**Alcance real en el sitio desplegado hoy:** si Railway despliega desde
+GitHub (como indican los commits previos), `material-cliente/` nunca llega
+al contenedor porque está en `.gitignore`. Revisando qué archivos con
+extensión "pública" sí están versionados fuera de `assets/`/`uploads/`, solo
+aparecen `robots.txt` y `sitemap.xml`, que ya son públicos. **No se
+confirmó un archivo sensible filtrándose en el sitio en vivo hoy**, pero el
+mecanismo de protección estaba roto igual, y si alguna vez se despliega con
+`railway up` (sube el disco local, no el repo) en vez de por git,
+`material-cliente/` sí iría en el contenedor y sí sería descargable así.
+
+**Arreglado en dos capas:**
+1. [server.js](server.js) decodifica la ruta antes de decidir si es pública
+2. [.dockerignore](.dockerignore) ahora excluye `material-cliente/` también, por si el día de mañana el despliegue no es por git
+
+Verificado: el bypass da 404 ahora; `/`, las 8 páginas, `/assets/`,
+`/uploads/` y `/robots.txt` siguen en 200.
+
+## Hallazgo grave: la política de escritura de Supabase quedaba abierta a cualquiera que se registrara
+
+`supabase/01-esquema.sql` tenía `for all to authenticated using (true) with
+check (true))`. `authenticated` no es "Ricky": es cualquiera con sesión, y en
+un proyecto Supabase nuevo el registro por email está **abierto por
+defecto**. Cualquiera con la clave pública (que va al navegador por diseño)
+podía registrarse gratis y borrar o reescribir las 565 filas.
+
+**Arreglado:** se retiró esa política. No hace falta ninguna para escribir
+hoy: la siembra y el servidor usan `service_role`, que se salta RLS. Queda
+documentado en el propio SQL cómo acotarla al usuario de Ricky cuando exista,
+en la fase 2. El mismo boceto desactualizado en `PLAN-V2-MULTIIDIOMA.md` se
+corrigió de paso.
+
+## Hallazgo medio: el diagnóstico de seguridad daba un FALLO falso
+
+El paso 6 de `scripts/probar-supabase.js` probaba la escritura con un PATCH
+sobre una clave inexistente. Bajo RLS, un PATCH que no toca ninguna fila
+visible **siempre** responde 2xx, proteja o no proteja la política: la
+prueba no podía distinguir los dos casos, y con las políticas bien puestas
+habría dicho igual "LA CLAVE PÚBLICA PUEDE ESCRIBIR" justo antes de sembrar.
+
+**Arreglado:** se cambió a un INSERT (si RLS bloquea, sí da 401/403 de
+verdad) sobre una clave desechable, que se borra sola con la clave de
+servicio si llega a colarse. Probado contra un PostgREST simulado en los dos
+escenarios —protegido y abierto— y distingue correctamente en los dos.
+
+## Hallazgos medios en `lib/contenido.js`, encontrados y arreglados
+
+1. **Una fila de Supabase con los 3 idiomas vacíos borraba el respaldo
+   bueno.** La mezcla era por clave entera (`Object.assign`), no por campo:
+   si alguien vaciaba una celda en el editor de Supabase para reescribirla,
+   el texto desaparecía de la web durante el TTL en vez de seguir
+   mostrándose desde el repo.
+2. **`recargar()` podía devolver una lectura que había arrancado ANTES del
+   guardado que la pidió**, si ya había un refresco periódico en vuelo, y de
+   paso se comía la invalidación: el próximo refresco de verdad tardaba otro
+   minuto completo. No tiene ningún llamador todavía (es para el panel de la
+   fase 2), pero se arregló ahora que estaba fresco el análisis.
+
+**Arreglado:** fusión campo a campo con `fusionar()`, y `recargar()`
+encadena una lectura nueva cuando hace falta en vez de reutilizar una vieja.
+Probado con Supabase simulado en 5 escenarios, incluido el de la carrera:
+dos `recargar()` solapados, exactamente 2 lecturas de red, gana la más
+reciente.
+
+## Verificación final tras todos los arreglos
+
+Sintaxis limpia en los 6 archivos tocados. Las 5 pruebas de `contenido.js`
+en verde. El servidor real: el bypass cerrado, las 8 páginas y los assets
+siguen en 200. El render de las 8 páginas, sin diferencias.
+
+## Nota sobre el propio proceso
+
+Ninguno de estos 4 fallos lo encontró la verificación automática: se cortó
+a medio camino por el límite de uso, y su resultado final ("sin hallazgos")
+habría sido una conclusión falsa si se hubiera tomado tal cual. Se detectaron
+leyendo a mano lo que sí alcanzaron a reportar los revisores, y confirmando
+cada uno por cuenta propia antes de actuar.

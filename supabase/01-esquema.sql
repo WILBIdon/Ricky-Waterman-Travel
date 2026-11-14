@@ -55,8 +55,31 @@ create table if not exists medios (
 );
 
 -- ============================ RLS ============================
--- La barrera de verdad está aquí, no en el código del servidor: lee cualquiera,
--- escribe solo quien ha iniciado sesión.
+-- La barrera de verdad está aquí, no en el código del servidor: lee
+-- cualquiera, escribe solo el servidor (con la clave service_role, que se
+-- salta RLS por diseño de Supabase).
+--
+-- A PROPÓSITO no hay ninguna política de escritura para el rol
+-- `authenticated` todavía. `authenticated` no es "Ricky": es cualquiera con
+-- sesión, y en un proyecto Supabase nuevo el registro por email está
+-- ABIERTO por defecto. Una política `to authenticated using (true) with
+-- check (true)` le daría a cualquiera que se cree una cuenta gratis permiso
+-- para reescribir o borrar las 565 filas. Sin ninguna política para ese rol,
+-- el rechazo es el comportamiento por defecto de RLS: nadie más que
+-- service_role puede escribir.
+--
+-- Cuando llegue el panel (fase 2) y exista el usuario de Ricky, la política
+-- de escritura se acota a ÉL, no al rol genérico:
+--
+--   create policy "contenido escritura admin" on contenido
+--     for update to authenticated
+--     using (auth.uid() = '<uuid del usuario de Ricky>')
+--     with check (auth.uid() = '<uuid del usuario de Ricky>');
+--
+-- (solo UPDATE: el panel edita contenido, no crea ni borra filas; eso sigue
+-- siendo tarea del service_role desde el servidor) y además, en el panel de
+-- Supabase, Authentication -> Providers -> Email -> desactivar "Allow new
+-- users to sign up", para que no pueda registrarse nadie más.
 
 alter table contenido enable row level security;
 alter table medios    enable row level security;
@@ -66,21 +89,11 @@ create policy "contenido lectura publica"
   on contenido for select
   using (true);
 
-drop policy if exists "contenido escritura autenticada" on contenido;
-create policy "contenido escritura autenticada"
-  on contenido for all
-  to authenticated
-  using (true)
-  with check (true);
-
 drop policy if exists "medios lectura publica" on medios;
 create policy "medios lectura publica"
   on medios for select
   using (true);
 
+-- Por si esta migración se aplicó antes con la política abierta: se retira.
+drop policy if exists "contenido escritura autenticada" on contenido;
 drop policy if exists "medios escritura autenticada" on medios;
-create policy "medios escritura autenticada"
-  on medios for all
-  to authenticated
-  using (true)
-  with check (true);
