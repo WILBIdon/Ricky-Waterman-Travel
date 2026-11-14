@@ -4,19 +4,19 @@
     <!-- HERO TIENDA -->
     <section class="dest-hero shop-hero" style="background:linear-gradient(180deg,#0b2945,#14304d);">
       <div class="dest-hero-content">
-        <span class="dest-kicker" style="color:var(--turq-soft);">Tienda Waterman</span>
-        <h1>Llévate el Caribe puesto</h1>
-        <p>Las camisas de la tripulación. Elige modelo, talla y color, y nos escribes por WhatsApp para cerrar el pedido.</p>
+        <span class="dest-kicker" style="color:var(--turq-soft);">{{ t('tienda.hero-tienda.span') }}</span>
+        <h1>{{ t('tienda.hero-tienda.h1') }}</h1>
+        <p>{{ t('tienda.hero-tienda.p') }}</p>
       </div>
     </section>
 
     <!-- MICRO TIENDA -->
     <section class="shop" id="tienda">
       <div class="shop-head">
-        <span class="dest-kicker">Camisas</span>
-        <h2>Colección Waterman</h2>
-        <p>Algodón suave, estampado resistente al sol y al salitre. Pensadas para llevarlas dentro y fuera del agua.</p>
-        <div class="shop-demo-note"><i class="fa-solid fa-circle-info"></i> Muestra de tienda · precios de referencia</div>
+        <span class="dest-kicker">{{ t('tienda.micro-tienda.span') }}</span>
+        <h2>{{ t('tienda.micro-tienda.h2') }}</h2>
+        <p>{{ t('tienda.micro-tienda.p') }}</p>
+        <div class="shop-demo-note">{{ t('tienda.micro-tienda.div') | safe }}</div>
       </div>
 
       <div class="shop-grid" id="shop-grid">
@@ -33,23 +33,23 @@
             </svg>
           </div>
           <div class="shirt-body">
-            <div class="shirt-name">Waterman Classic</div>
-            <p class="shirt-desc">El logo de la marca, limpio y sin ruido. La que usa la tripulación todos los días.</p>
-            <div class="shirt-price">€29</div>
-            <span class="shirt-opt-label">Talla</span>
+            <div class="shirt-name">{{ t('tienda.camisa-1.div') }}</div>
+            <p class="shirt-desc">{{ t('tienda.camisa-1.p') }}</p>
+            <div class="shirt-price">{{ t('tienda.camisa-1.div-2') }}</div>
+            <span class="shirt-opt-label">{{ t('tienda.camisa-1.span') }}</span>
             <div class="shirt-sizes">
               <button class="shirt-size" type="button">S</button>
               <button class="shirt-size is-active" type="button">M</button>
               <button class="shirt-size" type="button">L</button>
               <button class="shirt-size" type="button">XL</button>
             </div>
-            <span class="shirt-opt-label">Color</span>
+            <span class="shirt-opt-label">{{ t('tienda.camisa-1.span-2') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="Verde profundo"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="Arena"></button>
-              <button class="shirt-color" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="Coral"></button>
+              <button class="shirt-color is-active" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('tienda.camisa-1.button-aria-label') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('tienda.camisa-1.button-aria-label-2') }}"></button>
+              <button class="shirt-color" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="{{ t('tienda.camisa-1.button-aria-label-3') }}"></button>
             </div>
-            <button class="shirt-btn" type="button"><i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp</button>
+            <button class="shirt-btn" type="button">{{ t('tienda.camisa-1.button') | safe }}</button>
           </div>
         </article>
 
@@ -66,23 +66,23 @@
             </svg>
           </div>
           <div class="shirt-body">
-            <div class="shirt-name">Kitesurf Caribe</div>
-            <p class="shirt-desc">Para los que viven colgados de una cometa. Cometa y líneas estampadas al frente.</p>
-            <div class="shirt-price">€32</div>
-            <span class="shirt-opt-label">Talla</span>
+            <div class="shirt-name">{{ t('tienda.camisa-2.div') }}</div>
+            <p class="shirt-desc">{{ t('tienda.camisa-2.p') }}</p>
+            <div class="shirt-price">{{ t('tienda.camisa-2.div-2') }}</div>
+            <span class="shirt-opt-label">{{ t('tienda.camisa-2.span') }}</span>
             <div class="shirt-sizes">
               <button class="shirt-size" type="button">S</button>
               <button class="shirt-size is-active" type="button">M</button>
               <button class="shirt-size" type="button">L</button>
               <button class="shirt-size" type="button">XL</button>
             </div>
-            <span class="shirt-opt-label">Color</span>
+            <span class="shirt-opt-label">{{ t('tienda.camisa-2.span-2') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="Turquesa"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="Arena"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="Verde profundo"></button>
+              <button class="shirt-color is-active" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="{{ t('tienda.camisa-2.button-aria-label') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('tienda.camisa-2.button-aria-label-2') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('tienda.camisa-2.button-aria-label-3') }}"></button>
             </div>
-            <button class="shirt-btn" type="button"><i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp</button>
+            <button class="shirt-btn" type="button">{{ t('tienda.camisa-2.button') | safe }}</button>
           </div>
         </article>
 
@@ -99,23 +99,23 @@
             </svg>
           </div>
           <div class="shirt-body">
-            <div class="shirt-name">Los Roques 18–25 kts</div>
-            <p class="shirt-desc">El viento alisio que hace del archipiélago el mejor spot de agua plana del mundo.</p>
-            <div class="shirt-price">€32</div>
-            <span class="shirt-opt-label">Talla</span>
+            <div class="shirt-name">{{ t('tienda.camisa-3.div') }}</div>
+            <p class="shirt-desc">{{ t('tienda.camisa-3.p') }}</p>
+            <div class="shirt-price">{{ t('tienda.camisa-3.div-2') }}</div>
+            <span class="shirt-opt-label">{{ t('tienda.camisa-3.span') }}</span>
             <div class="shirt-sizes">
               <button class="shirt-size" type="button">S</button>
               <button class="shirt-size is-active" type="button">M</button>
               <button class="shirt-size" type="button">L</button>
               <button class="shirt-size" type="button">XL</button>
             </div>
-            <span class="shirt-opt-label">Color</span>
+            <span class="shirt-opt-label">{{ t('tienda.camisa-3.span-2') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="Arena"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="Verde profundo"></button>
-              <button class="shirt-color" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="Turquesa"></button>
+              <button class="shirt-color is-active" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('tienda.camisa-3.button-aria-label') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('tienda.camisa-3.button-aria-label-2') }}"></button>
+              <button class="shirt-color" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="{{ t('tienda.camisa-3.button-aria-label-3') }}"></button>
             </div>
-            <button class="shirt-btn" type="button"><i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp</button>
+            <button class="shirt-btn" type="button">{{ t('tienda.camisa-3.button') | safe }}</button>
           </div>
         </article>
 
@@ -132,32 +132,30 @@
             </svg>
           </div>
           <div class="shirt-body">
-            <div class="shirt-name">Choroní Tambores</div>
-            <p class="shirt-desc">Un homenaje al tambor afrocaribeño que suena al atardecer en Puerto Colombia.</p>
-            <div class="shirt-price">€29</div>
-            <span class="shirt-opt-label">Talla</span>
+            <div class="shirt-name">{{ t('tienda.camisa-4.div') }}</div>
+            <p class="shirt-desc">{{ t('tienda.camisa-4.p') }}</p>
+            <div class="shirt-price">{{ t('tienda.camisa-4.div-2') }}</div>
+            <span class="shirt-opt-label">{{ t('tienda.camisa-4.span') }}</span>
             <div class="shirt-sizes">
               <button class="shirt-size" type="button">S</button>
               <button class="shirt-size is-active" type="button">M</button>
               <button class="shirt-size" type="button">L</button>
               <button class="shirt-size" type="button">XL</button>
             </div>
-            <span class="shirt-opt-label">Color</span>
+            <span class="shirt-opt-label">{{ t('tienda.camisa-4.span-2') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="Coral"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="Verde profundo"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="Arena"></button>
+              <button class="shirt-color is-active" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="{{ t('tienda.camisa-4.button-aria-label') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('tienda.camisa-4.button-aria-label-2') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('tienda.camisa-4.button-aria-label-3') }}"></button>
             </div>
-            <button class="shirt-btn" type="button"><i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp</button>
+            <button class="shirt-btn" type="button">{{ t('tienda.camisa-4.button') | safe }}</button>
           </div>
         </article>
 
       </div>
 
       <p class="shop-foot">
-        Envíos a Europa y Venezuela. Al pulsar "Pedir por WhatsApp" se abre un chat con el
-        modelo, la talla y el color ya escritos: desde ahí confirmamos disponibilidad,
-        precio final y envío.
+        {{ t('tienda.camisa-4.p-2') }}
       </p>
     </section>
   </main>

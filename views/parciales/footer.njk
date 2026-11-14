@@ -7,36 +7,36 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html">
-          <img loading="lazy" decoding="async" src="assets/logo-full-services.png" alt="Waterman Experience Tour">
-          <span class="name">Waterman Experience Tour</span>
+          <img loading="lazy" decoding="async" src="assets/logo-full-services.png" alt="{{ t('comun.footer.img-alt') }}">
+          <span class="name">{{ t('comun.footer.span') }}</span>
         </a>
-        <p>Viajes de aventura y deportes acuáticos en el Caribe venezolano. Recarga tu energía con nosotros.</p>
+        <p>{{ t('comun.footer.p') }}</p>
       </div>
       <div class="footer-col">
-        <h4>Destinos</h4>
+        <h4>{{ t('comun.footer.h4') }}</h4>
         <ul>
-          <li><a href="destino-choroni.html">Choroní</a></li>
-          <li><a href="destino-margarita.html">Margarita</a></li>
-          <li><a href="destino-coche.html">Isla de Coche</a></li>
-          <li><a href="destino-roques.html">Los Roques</a></li>
-          <li><a href="{{ inicio }}#canaima">Canaima · Próximamente</a></li>
+          <li><a href="destino-choroni.html">{{ t('comun.footer.a') }}</a></li>
+          <li><a href="destino-margarita.html">{{ t('comun.footer.a-2') }}</a></li>
+          <li><a href="destino-coche.html">{{ t('comun.footer.a-3') }}</a></li>
+          <li><a href="destino-roques.html">{{ t('comun.footer.a-4') }}</a></li>
+          <li><a href="{{ inicio }}#canaima">{{ t('comun.footer.a-5') }}</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Conectar</h4>
+        <h4>{{ t('comun.footer.h4-2') }}</h4>
         <ul>
-          <li><a href="tienda.html">Tienda</a></li>
-          <li><a href="https://wa.me/{{ whatsapp }}" target="_blank">WhatsApp</a></li>
-          <li><a href="https://instagram.com/rickywaterman" target="_blank">Instagram</a></li>
+          <li><a href="tienda.html">{{ t('comun.footer.a-6') }}</a></li>
+          <li><a href="https://wa.me/{{ whatsapp }}" target="_blank">{{ t('comun.footer.a-7') }}</a></li>
+          <li><a href="https://instagram.com/rickywaterman" target="_blank">{{ t('comun.footer.a-8') }}</a></li>
         </ul>
         <div class="footer-social">
-          <a href="https://instagram.com/rickywaterman" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://facebook.com/rickywaterman" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://youtube.com/@rickywaterman" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://instagram.com/rickywaterman" target="_blank" aria-label="{{ t('comun.footer.a-aria-label') }}"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com/rickywaterman" target="_blank" aria-label="{{ t('comun.footer.a-aria-label-2') }}"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://youtube.com/@rickywaterman" target="_blank" aria-label="{{ t('comun.footer.a-aria-label-3') }}"><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2026 Waterman Experience Tour. Todos los derechos reservados.</p>
+      <p>{{ t('comun.footer.p-2') | safe }}</p>
     </div>
   </footer>

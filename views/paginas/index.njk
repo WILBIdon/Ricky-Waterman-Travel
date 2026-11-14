@@ -12,12 +12,12 @@
                muted loop playsinline preload="none" aria-hidden="true"></video>
       </div>
       <div class="wrap" style="padding:0; position:relative; z-index:2;">
-        <div class="hero-eyebrow">Del invierno europeo al Caribe</div>
-        <h1>Bienvenidos a<br><span>Waterman Experience Tour</span></h1>
-        <p class="hero-sub">Vive una experiencia única y memorable, donde conectas con los elementos de la naturaleza: el agua, el sol, la arena y la vida marina.<br><strong style="color:var(--gold);">Revive tu esencia natural, enciende la chispa de tu alma.</strong></p>
-        <a href="ricky.html" class="btn-coral" style="display:inline-flex;align-items:center;margin-top:36px;font-size:1.05rem;"><i class="fa-solid fa-user" style="margin-right:8px"></i> Conoce a Ricky</a>
+        <div class="hero-eyebrow">{{ t('index.hero.div') }}</div>
+        <h1>{{ t('index.hero.h1') | safe }}</h1>
+        <p class="hero-sub">{{ t('index.hero.p') | safe }}</p>
+        <a href="ricky.html" class="btn-coral" style="display:inline-flex;align-items:center;margin-top:36px;font-size:1.05rem;">{{ t('index.hero.a') | safe }}</a>
       </div>
-      <div class="hero-route">Europa → Los Cocos, Venezuela</div>
+      <div class="hero-route">{{ t('index.hero.div-2') }}</div>
       <div class="hero-scroll"><i class="fa-solid fa-arrow-down"></i></div>
     </section>
 
@@ -26,10 +26,10 @@
     <section class="transition reveal" style="padding: 120px 40px; text-align: center; background: var(--ink);">
       <div style="max-width: 800px; margin: 0 auto; border-left: 3px solid var(--coral); padding-left: 40px; text-align: left;">
         <p style="font-size: clamp(1.25rem, 2.5vw, 2.2rem); font-weight: 500; line-height: 1.5; color: var(--ice); margin-bottom: 24px;">
-          A <strong style="color: #fff; font-weight: 800;">8.000 km</strong> de la lluvia y el gris, te espera <strong style="color: var(--gold); font-weight: 800;">otra temperatura de vida.</strong>
+          {{ t('index.transition.p') | safe }}
         </p>
         <p style="font-size: 1.05rem; color: var(--turq-soft); font-weight: 600; line-height: 1.6; text-transform: uppercase; letter-spacing: 2px;">
-          3 destinos, un mismo propósito:<br><span style="color: #fff;">Que cargues tu energía al máximo.</span>
+          {{ t('index.transition.p-2') | safe }}
         </p>
       </div>
     </section>
@@ -39,15 +39,15 @@
     <section class="ricky-banner reveal" id="sobre-ricky">
       <div class="ricky-banner-inner">
         <div class="ricky-banner-photo">
-          <img loading="lazy" decoding="async" src="assets/ricky-waterman.webp" alt="Ricky Waterman saliendo del agua con su tabla de kitesurf">
+          <img loading="lazy" decoding="async" src="assets/ricky-waterman.webp" alt="{{ t('index.ricky-banner.img-alt') }}">
           <div class="ricky-banner-photo-glow"></div>
         </div>
         <div class="ricky-banner-text">
-          <span class="dest-kicker" style="color:var(--gold);">Conoce a tu guía</span>
-          <h2>Soy Ricky Waterman</h2>
-          <p>Soy <strong>Ricky Waterman</strong> (Ricardo Parada), venezolano en Viena, estudié Turismo y crecí pegado al agua —surf, kitesurf, wing foil, paddle—; hoy tengo mi propia agencia de viajes para mostrarle al mundo la Venezuela que amo, una idea que nació el día en que sentí la arena cálida del Caribe bajo mis pies en pleno invierno y pensé que ese calor debería ser un regalo para todo el que quiera escapar del frío.</p>
-          <p class="ricky-banner-invite">Te invito a leer todo lo que tengo para contarte.</p>
-          <a href="ricky.html" class="btn-coral"><i class="fa-solid fa-arrow-right" style="margin-right:8px"></i> Mi Historia Completa</a>
+          <span class="dest-kicker" style="color:var(--gold);">{{ t('index.ricky-banner.span') }}</span>
+          <h2>{{ t('index.ricky-banner.h2') }}</h2>
+          <p>{{ t('index.ricky-banner.p') | safe }}</p>
+          <p class="ricky-banner-invite">{{ t('index.ricky-banner.p-2') }}</p>
+          <a href="ricky.html" class="btn-coral">{{ t('index.ricky-banner.a') | safe }}</a>
         </div>
       </div>
     </section>
@@ -58,9 +58,9 @@
 
       <div class="destinos-head reveal">
         <div class="destinos-head-inner">
-          <span class="destinos-eyebrow">5 destinos</span>
-          <h2>Nuestros destinos<br>en el <em>Caribe</em></h2>
-          <p>Conoce la hermosa Venezuela</p>
+          <span class="destinos-eyebrow">{{ t('index.destinos.span') }}</span>
+          <h2>{{ t('index.destinos.h2') | safe }}</h2>
+          <p>{{ t('index.destinos.p') }}</p>
         </div>
       </div>
 
@@ -69,18 +69,18 @@
       <section class="dest coche reveal">
         <div class="dest-inner">
           <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/dest-coche.webp" data-hover="assets/dest-coche-hover.webp" alt="Kitesurf sobre las aguas someras de Isla de Coche">
+            <img loading="lazy" decoding="async" src="assets/dest-coche.webp" data-hover="assets/dest-coche-hover.webp" alt="{{ t('index.isla-de-coche.img-alt') }}">
           </div>
           <div class="dest-text">
-            <span class="dest-kicker">Isla de Coche</span>
-            <h2>Donde el silencio<br>te encuentra</h2>
-            <p>Aguas poco profundas, viento constante y kitesurf de clase mundial. Aquí el tiempo se mide en olas, no en horas.</p>
+            <span class="dest-kicker">{{ t('index.isla-de-coche.span') }}</span>
+            <h2>{{ t('index.isla-de-coche.h2') | safe }}</h2>
+            <p>{{ t('index.isla-de-coche.p') }}</p>
             <div class="dest-tags">
-              <span>Kitesurf</span>
-              <span>Aguas cristalinas</span>
-              <span>Calma total</span>
+              <span>{{ t('index.isla-de-coche.span-2') }}</span>
+              <span>{{ t('index.isla-de-coche.span-3') }}</span>
+              <span>{{ t('index.isla-de-coche.span-4') }}</span>
             </div>
-            <a href="destino-coche.html" class="dest-link">Descubre Coche <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="destino-coche.html" class="dest-link">{{ t('index.isla-de-coche.a') | safe }}</a>
           </div>
         </div>
       </section>
@@ -89,18 +89,18 @@
       <section class="dest margarita reverse reveal">
         <div class="dest-inner">
           <div class="dest-text">
-            <span class="dest-kicker">Isla de Margarita</span>
-            <h2>Donde el viento<br>te despierta</h2>
-            <p>La Perla del Caribe vibra de día y de noche: windsurf, playas interminables, mercados y una energía que se contagia.</p>
+            <span class="dest-kicker">{{ t('index.margarita.span') }}</span>
+            <h2>{{ t('index.margarita.h2') | safe }}</h2>
+            <p>{{ t('index.margarita.p') }}</p>
             <div class="dest-tags">
-              <span>Deportes de viento</span>
-              <span>Vida nocturna</span>
-              <span>Compras</span>
+              <span>{{ t('index.margarita.span-2') }}</span>
+              <span>{{ t('index.margarita.span-3') }}</span>
+              <span>{{ t('index.margarita.span-4') }}</span>
             </div>
-            <a href="destino-margarita.html" class="dest-link">Descubre Margarita <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="destino-margarita.html" class="dest-link">{{ t('index.margarita.a') | safe }}</a>
           </div>
           <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/margarita-nueva-1200x675jpg.webp" data-hover="assets/b9147295-755b-4a14-beb3-4981d854b441.webp" alt="Isla de Margarita playas">
+            <img loading="lazy" decoding="async" src="assets/margarita-nueva-1200x675jpg.webp" data-hover="assets/b9147295-755b-4a14-beb3-4981d854b441.webp" alt="{{ t('index.margarita.img-alt') }}">
           </div>
         </div>
       </section>
@@ -109,18 +109,18 @@
       <section class="dest choroni reveal">
         <div class="dest-inner">
           <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/dest-choroni.webp" data-hover="assets/dest-choroni-hover.webp" alt="La selva de Henri Pittier bajando hasta la playa en Choroní">
+            <img loading="lazy" decoding="async" src="assets/dest-choroni.webp" data-hover="assets/dest-choroni-hover.webp" alt="{{ t('index.choroni.img-alt') }}">
           </div>
           <div class="dest-text">
-            <span class="dest-kicker">Choroní</span>
-            <h2>Donde la selva te<br>recuerda quién eres</h2>
-            <p>Cacao, cascadas y tambores. Un pueblo colonial escondido entre montaña y mar, donde la cultura caribeña se siente en la piel.</p>
+            <span class="dest-kicker">{{ t('index.choroni.span') }}</span>
+            <h2>{{ t('index.choroni.h2') | safe }}</h2>
+            <p>{{ t('index.choroni.p') }}</p>
             <div class="dest-tags">
-              <span>Selva tropical</span>
-              <span>Tours de cacao</span>
-              <span>Tambores afrocaribeños</span>
+              <span>{{ t('index.choroni.span-2') }}</span>
+              <span>{{ t('index.choroni.span-3') }}</span>
+              <span>{{ t('index.choroni.span-4') }}</span>
             </div>
-            <a href="destino-choroni.html" class="dest-link">Descubre Choroní <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="destino-choroni.html" class="dest-link">{{ t('index.choroni.a') | safe }}</a>
           </div>
         </div>
       </section>
@@ -129,18 +129,18 @@
       <section class="dest roques reverse reveal">
         <div class="dest-inner">
           <div class="dest-text">
-            <span class="dest-kicker">Los Roques<small>Experiencia de 10 días</small></span>
-            <h2>Donde el viento<br>no se acaba nunca</h2>
-            <p>Una experiencia aparte del tour de 15 días: <strong>Europa → Los Roques → Europa</strong>, con salidas en cualquier momento del año. Aguas totalmente planas, viento alisio y cayos desiertos.</p>
+            <span class="dest-kicker">{{ t('index.los-roques-experiencia-aparte-de-10-dias.span') | safe }}</span>
+            <h2>{{ t('index.los-roques-experiencia-aparte-de-10-dias.h2') | safe }}</h2>
+            <p>{{ t('index.los-roques-experiencia-aparte-de-10-dias.p') | safe }}</p>
             <div class="dest-tags">
-              <span>10 días</span>
-              <span>Todo el año</span>
-              <span>Agua plana</span>
+              <span>{{ t('index.los-roques-experiencia-aparte-de-10-dias.span-2') }}</span>
+              <span>{{ t('index.los-roques-experiencia-aparte-de-10-dias.span-3') }}</span>
+              <span>{{ t('index.los-roques-experiencia-aparte-de-10-dias.span-4') }}</span>
             </div>
-            <a href="destino-roques.html" class="dest-link">Descubre Los Roques <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="destino-roques.html" class="dest-link">{{ t('index.los-roques-experiencia-aparte-de-10-dias.a') | safe }}</a>
           </div>
           <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/dest-roques.webp" data-hover="assets/dest-roques-hover.webp" alt="Cayo coralino de Los Roques visto desde el aire">
+            <img loading="lazy" decoding="async" src="assets/dest-roques.webp" data-hover="assets/dest-roques-hover.webp" alt="{{ t('index.los-roques-experiencia-aparte-de-10-dias.img-alt') }}">
           </div>
         </div>
       </section>
@@ -149,19 +149,19 @@
       <section class="dest canaima reveal" id="canaima">
         <div class="dest-inner">
           <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/canaima-salto-angel.webp" data-hover="assets/canaima-salto-angel-dorado.webp" alt="El Salto Ángel entre nubes, en el Parque Nacional Canaima">
+            <img loading="lazy" decoding="async" src="assets/canaima-salto-angel.webp" data-hover="assets/canaima-salto-angel-dorado.webp" alt="{{ t('index.canaima-salto-angel-proximamente.img-alt') }}">
           </div>
           <div class="dest-text">
-            <span class="dest-kicker">Canaima<small>El Salto Ángel</small></span>
-            <span class="dest-soon">Próximamente</span>
-            <h2>La caída de agua<br>más alta del planeta</h2>
-            <p>Estamos preparando algo extraordinario: una tierra ancestral que parece detenida en el tiempo, coronada por la caída de agua más alta del mundo. Las plazas serán limitadas, para una experiencia de máxima exclusividad.</p>
+            <span class="dest-kicker">{{ t('index.canaima-salto-angel-proximamente.span') | safe }}</span>
+            <span class="dest-soon">{{ t('index.canaima-salto-angel-proximamente.span-2') }}</span>
+            <h2>{{ t('index.canaima-salto-angel-proximamente.h2') | safe }}</h2>
+            <p>{{ t('index.canaima-salto-angel-proximamente.p') }}</p>
             <div class="dest-tags">
-              <span>Salto Ángel</span>
-              <span>Tepuyes</span>
-              <span>Plazas limitadas</span>
+              <span>{{ t('index.canaima-salto-angel-proximamente.span-3') }}</span>
+              <span>{{ t('index.canaima-salto-angel-proximamente.span-4') }}</span>
+              <span>{{ t('index.canaima-salto-angel-proximamente.span-5') }}</span>
             </div>
-            <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20ser%20de%20los%20primeros%20en%20viajar%20a%20Canaima%20cuando%20se%20abra%20el%20paquete" target="_blank" class="dest-link">Avísame cuando abra <i class="fa-solid fa-bell"></i></a>
+            <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20ser%20de%20los%20primeros%20en%20viajar%20a%20Canaima%20cuando%20se%20abra%20el%20paquete" target="_blank" class="dest-link">{{ t('index.canaima-salto-angel-proximamente.a') | safe }}</a>
           </div>
         </div>
       </section>
@@ -172,38 +172,38 @@
     <!-- ============ DEPORTES NÁUTICOS ============ -->
     <section class="sports reveal" id="deportes">
       <div class="sports-hero" style="max-width: 1000px; margin: 0 auto 40px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-heavy);">
-        <img loading="lazy" decoding="async" src="assets/b9147295-755b-4a14-beb3-4981d854b441.webp" alt="Windsurf" style="width: 100%; height: 400px; object-fit: cover;" class="hover-scale-fast reveal">
+        <img loading="lazy" decoding="async" src="assets/b9147295-755b-4a14-beb3-4981d854b441.webp" alt="{{ t('index.deportes-nauticos.img-alt') }}" style="width: 100%; height: 400px; object-fit: cover;" class="hover-scale-fast reveal">
       </div>
       <div class="sports-head">
-        <span class="dest-kicker">Aventura en el agua</span>
-        <h2>Deportes que te conectan<br>con el mar</h2>
-        <p>Cada destino tiene su propia magia sobre el agua. Nuestros instructores certificados te acompañan, seas principiante o avanzado.</p>
+        <span class="dest-kicker">{{ t('index.deportes-nauticos.span') }}</span>
+        <h2>{{ t('index.deportes-nauticos.h2') | safe }}</h2>
+        <p>{{ t('index.deportes-nauticos.p') }}</p>
       </div>
       <div class="sports-grid">
         <div class="sport-card reveal">
           <div class="sport-icon"><i class="fa-solid fa-wind"></i></div>
-          <h3>Kitesurf</h3>
-          <p>Vuela sobre aguas cristalinas con los vientos alisios constantes del Caribe.</p>
+          <h3>{{ t('index.deportes-nauticos.h3') }}</h3>
+          <p>{{ t('index.deportes-nauticos.p-2') }}</p>
         </div>
         <div class="sport-card reveal">
           <div class="sport-icon"><i class="fa-solid fa-water"></i></div>
-          <h3>Windsurf</h3>
-          <p>Deslízate a toda velocidad en los spots más seguros y hermosos de nuestras costas.</p>
+          <h3>{{ t('index.deportes-nauticos.h3-2') }}</h3>
+          <p>{{ t('index.deportes-nauticos.p-3') }}</p>
         </div>
         <div class="sport-card reveal">
           <div class="sport-icon"><i class="fa-solid fa-plane-departure"></i></div>
-          <h3>Wingfoil</h3>
-          <p>Experimenta la sensación de levitar sobre el mar con la última tendencia.</p>
+          <h3>{{ t('index.deportes-nauticos.h3-3') }}</h3>
+          <p>{{ t('index.deportes-nauticos.p-4') }}</p>
         </div>
         <div class="sport-card reveal">
           <div class="sport-icon"><i class="fa-solid fa-water"></i></div>
-          <h3>Buceo PADI</h3>
-          <p>Explora los arrecifes de coral y la fascinante vida marina del Mar Caribe.</p>
+          <h3>{{ t('index.deportes-nauticos.h3-4') }}</h3>
+          <p>{{ t('index.deportes-nauticos.p-5') }}</p>
         </div>
         <div class="sport-card reveal">
           <div class="sport-icon"><i class="fa-solid fa-water-ladder"></i></div>
-          <h3>Surf</h3>
-          <p>Rompientes de olas en Playa Grande (Choroní) y Parguito (Margarita), para todos los niveles.</p>
+          <h3>{{ t('index.deportes-nauticos.h3-5') }}</h3>
+          <p>{{ t('index.deportes-nauticos.p-6') }}</p>
         </div>
       </div>
     </section>
@@ -211,105 +211,105 @@
     <!-- ============ GALERÍA DE EXPERIENCIAS ============ -->
     <section class="gallery reveal" id="galeria">
       <div class="gallery-head">
-        <h2>Momentos Inolvidables</h2>
+        <h2>{{ t('index.galeria-de-experiencias.h2') }}</h2>
       </div>
       <div class="gallery-grid">
-        <img loading="lazy" decoding="async" src="assets/img_0274-(1).webp" alt="Kitesurf" class="reveal">
-        <img loading="lazy" decoding="async" src="assets/chorini-new.webp" alt="Choroní playa" class="reveal">
-        <img loading="lazy" decoding="async" src="assets/b9147295-755b-4a14-beb3-4981d854b441.webp" alt="Windsurf" class="reveal">
-        <img loading="lazy" decoding="async" src="assets/img_2075.webp" alt="Atardecer en el mar" class="reveal">
-        <img loading="lazy" decoding="async" src="assets/gemini_generated_image_bvv0izbvv0izbvv0.webp" alt="Relax en Margarita" class="reveal">
-        <img loading="lazy" decoding="async" src="assets/chorini.webp" alt="Aventura caribeña" class="reveal">
+        <img loading="lazy" decoding="async" src="assets/img_0274-(1).webp" alt="{{ t('index.galeria-de-experiencias.img-alt') }}" class="reveal">
+        <img loading="lazy" decoding="async" src="assets/chorini-new.webp" alt="{{ t('index.galeria-de-experiencias.img-alt-2') }}" class="reveal">
+        <img loading="lazy" decoding="async" src="assets/b9147295-755b-4a14-beb3-4981d854b441.webp" alt="{{ t('index.galeria-de-experiencias.img-alt-3') }}" class="reveal">
+        <img loading="lazy" decoding="async" src="assets/img_2075.webp" alt="{{ t('index.galeria-de-experiencias.img-alt-4') }}" class="reveal">
+        <img loading="lazy" decoding="async" src="assets/gemini_generated_image_bvv0izbvv0izbvv0.webp" alt="{{ t('index.galeria-de-experiencias.img-alt-5') }}" class="reveal">
+        <img loading="lazy" decoding="async" src="assets/chorini.webp" alt="{{ t('index.galeria-de-experiencias.img-alt-6') }}" class="reveal">
       </div>
     </section>
 
     <!-- ============ ITINERARIO ============ -->
     <section class="itin reveal" id="itinerario">
       <div class="itin-head">
-        <span class="dest-kicker">La ruta</span>
-        <h2>3 destinos, 15 días,<br>una sola energía</h2>
+        <span class="dest-kicker">{{ t('index.itinerario.span') }}</span>
+        <h2>{{ t('index.itinerario.h2') | safe }}</h2>
       </div>
       
       <div class="itin-panorama reveal">
-        <img loading="lazy" decoding="async" src="assets/choroni-panorama.webp" alt="Panorámica de la ruta de viaje en el Caribe venezolano">
+        <img loading="lazy" decoding="async" src="assets/choroni-panorama.webp" alt="{{ t('index.itinerario.img-alt') }}">
       </div>
       <div class="itin-track">
         <div class="itin-card reveal">
-          <div class="days">Días 1–4</div>
-          <h3>Choroní</h3>
+          <div class="days">{{ t('index.itinerario.div') }}</div>
+          <h3>{{ t('index.itinerario.h3') }}</h3>
           <ul>
-            <li>Surf y relax en Playa Grande</li>
-            <li>Chuao: el mejor cacao del mundo</li>
-            <li>Valle Seco: corales y snorkel</li>
+            <li>{{ t('index.itinerario.li') }}</li>
+            <li>{{ t('index.itinerario.li-2') }}</li>
+            <li>{{ t('index.itinerario.li-3') }}</li>
           </ul>
           <details class="itin-dias">
-            <summary>Ver día a día</summary>
+            <summary>{{ t('index.itinerario.summary') }}</summary>
             <ol>
-              <li><strong>Día 1 · Llegada.</strong> Recepción en Maiquetía y traslado privado a Choroní cruzando el Parque Nacional Henri Pittier. Recorrido por el pueblo y Puerto Colombia, introducción al surf y cena.</li>
-              <li><strong>Día 2 · Playa Grande.</strong> Día completo de relax con clase de surf — si el mar no acompaña, paddle o kayak. Almuerzo de tres tiempos.</li>
-              <li><strong>Día 3 · Chuao.</strong> Excursión en lancha a la cuna del mejor cacao del mundo, si las condiciones del mar lo permiten.</li>
-              <li><strong>Día 4 · Valle Seco.</strong> Playa protegida por un arrecife de coral: aguas tranquilas perfectas para el snorkel.</li>
+              <li>{{ t('index.itinerario.li-4') | safe }}</li>
+              <li>{{ t('index.itinerario.li-5') | safe }}</li>
+              <li>{{ t('index.itinerario.li-6') | safe }}</li>
+              <li>{{ t('index.itinerario.li-7') | safe }}</li>
             </ol>
           </details>
         </div>
         <div class="itin-card m reveal">
-          <div class="days">Días 5–9</div>
-          <h3>Margarita</h3>
+          <div class="days">{{ t('index.itinerario.div-2') }}</div>
+          <h3>{{ t('index.itinerario.h3-2') }}</h3>
           <ul>
-            <li>Playa El Agua y Playa Parguito</li>
-            <li>Atardecer en Juan Griego</li>
-            <li>Vela en El Yaque</li>
+            <li>{{ t('index.itinerario.li-8') }}</li>
+            <li>{{ t('index.itinerario.li-9') }}</li>
+            <li>{{ t('index.itinerario.li-10') }}</li>
           </ul>
           <details class="itin-dias">
-            <summary>Ver día a día</summary>
+            <summary>{{ t('index.itinerario.summary-2') }}</summary>
             <ol>
-              <li><strong>Día 5 · Vuelo a la isla.</strong> Traslado y vuelo nacional a Porlamar. Llegada al hotel en El Yaque y paseo por la avenida 4 de Mayo.</li>
-              <li><strong>Día 6 · Playa El Agua.</strong> Porlamar y día de playa, gastronomía y descanso.</li>
-              <li><strong>Día 7 · Playa Parguito.</strong> Pampatar y la playa surfera de la isla.</li>
-              <li><strong>Día 8 · Juan Griego.</strong> Cultura local, gastronomía y su famoso atardecer.</li>
-              <li><strong>Día 9 · A vela.</strong> Día completo de navegación en Sunfish y Hobie Cat en El Yaque.</li>
+              <li>{{ t('index.itinerario.li-11') | safe }}</li>
+              <li>{{ t('index.itinerario.li-12') | safe }}</li>
+              <li>{{ t('index.itinerario.li-13') | safe }}</li>
+              <li>{{ t('index.itinerario.li-14') | safe }}</li>
+              <li>{{ t('index.itinerario.li-15') | safe }}</li>
             </ol>
           </details>
         </div>
         <div class="itin-card c reveal">
-          <div class="days">Días 10–15</div>
-          <h3>Isla de Coche</h3>
+          <div class="days">{{ t('index.itinerario.div-3') }}</div>
+          <h3>{{ t('index.itinerario.h3-3') }}</h3>
           <ul>
-            <li>Hobie Cat, kitesurf o wingfoil</li>
-            <li>Pesca artesanal con locales</li>
-            <li>Arena blanca y viento constante</li>
+            <li>{{ t('index.itinerario.li-16') }}</li>
+            <li>{{ t('index.itinerario.li-17') }}</li>
+            <li>{{ t('index.itinerario.li-18') }}</li>
           </ul>
           <details class="itin-dias">
-            <summary>Ver día a día</summary>
+            <summary>{{ t('index.itinerario.summary-3') }}</summary>
             <ol>
-              <li><strong>Día 10 · A Coche.</strong> Viaje en lancha, instalación en el alojamiento y tarde de playa.</li>
-              <li><strong>Día 11 · Elige tu deporte.</strong> Hobie Cat, kitesurf o wingfoil, con instrucción adaptada a tu nivel.</li>
-              <li><strong>Día 12 · Sigue navegando.</strong> Segundo día para avanzar a fondo en tu actividad náutica.</li>
-              <li><strong>Día 13 · Pesca artesanal.</strong> Mar adentro con pescadores locales: sus técnicas y tradiciones.</li>
-              <li><strong>Día 14 · Exploración.</strong> Playas, paisajes y gastronomía isleña.</li>
-              <li><strong>Día 15 · Regreso.</strong> Traslado marítimo a Margarita y noche de conexión antes del vuelo internacional.</li>
+              <li>{{ t('index.itinerario.li-19') | safe }}</li>
+              <li>{{ t('index.itinerario.li-20') | safe }}</li>
+              <li>{{ t('index.itinerario.li-21') | safe }}</li>
+              <li>{{ t('index.itinerario.li-22') | safe }}</li>
+              <li>{{ t('index.itinerario.li-23') | safe }}</li>
+              <li>{{ t('index.itinerario.li-24') | safe }}</li>
             </ol>
           </details>
         </div>
       </div>
       <div class="includes">
-        <span>Alojamiento incluido</span>
-        <span>Comidas incluidas</span>
-        <span>Tours guiados</span>
-        <span>Instrucción náutica</span>
+        <span>{{ t('index.itinerario.span-2') }}</span>
+        <span>{{ t('index.itinerario.span-3') }}</span>
+        <span>{{ t('index.itinerario.span-4') }}</span>
+        <span>{{ t('index.itinerario.span-5') }}</span>
       </div>
-      <p class="itin-nota">Según los horarios de los vuelos internacionales, la ruta puede incluir una noche en Caracas — una oportunidad para conocer la capital al pie del Ávila.</p>
+      <p class="itin-nota">{{ t('index.itinerario.p') }}</p>
     </section>
 
 
     <!-- ============ CTA: TOUR A TU MEDIDA ============ -->
     <section class="cta-dark reveal">
       <div class="cta-dark-inner">
-        <span class="dest-kicker">Vive la experiencia única en tu vida</span>
-        <h2>Arma tu tour<br>a tu manera</h2>
-        <p>No te quedes congelado, no te quedes con frío. Aprovecha tu tiempo, aprovecha la vida y conéctate con la naturaleza. Nosotros diseñamos la experiencia perfecta para ti.</p>
+        <span class="dest-kicker">{{ t('index.cta-tour-a-tu-medida.span') }}</span>
+        <h2>{{ t('index.cta-tour-a-tu-medida.h2') | safe }}</h2>
+        <p>{{ t('index.cta-tour-a-tu-medida.p') }}</p>
         <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20armar%20un%20tour%20a%20mi%20medida" target="_blank" class="btn-coral">
-          <i class="fa-brands fa-whatsapp" style="margin-right:8px"></i> Contáctenos con Waterman
+          {{ t('index.cta-tour-a-tu-medida.a') | safe }}
         </a>
       </div>
     </section>
@@ -318,21 +318,21 @@
     <!-- ============ PRECIO / CTA FINAL ============ -->
     <section class="cta">
       <div class="cta-inner">
-        <span class="dest-kicker">Reserva tu lugar</span>
-        <h2>No vuelvas igual.<br>Vuelve encendido.</h2>
-        <div class="price">€3.499</div>
-        <div class="price-note">Paquete completo · vuelos no incluidos</div>
-        <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20reservar%20mi%20lugar%20en%20el%20Waterman%20Experience%20Tour" target="_blank" class="cta-btn">Reserva tu aventura</a>
+        <span class="dest-kicker">{{ t('index.precio-cta-final.span') }}</span>
+        <h2>{{ t('index.precio-cta-final.h2') | safe }}</h2>
+        <div class="price">{{ t('index.precio-cta-final.div') }}</div>
+        <div class="price-note">{{ t('index.precio-cta-final.div-2') }}</div>
+        <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20reservar%20mi%20lugar%20en%20el%20Waterman%20Experience%20Tour" target="_blank" class="cta-btn">{{ t('index.precio-cta-final.a') }}</a>
       </div>
     </section>
 
     <!-- ============ MICRO TIENDA (MUESTRA) ============ -->
     <section class="shop reveal" id="tienda">
       <div class="shop-head">
-        <span class="dest-kicker">Tienda Waterman</span>
-        <h2>Llévate el Caribe puesto</h2>
-        <p>Las camisas de la tripulación. Elige talla y color y nos escribes por WhatsApp.</p>
-        <div class="shop-demo-note"><i class="fa-solid fa-circle-info"></i> Muestra de tienda · precios de referencia</div>
+        <span class="dest-kicker">{{ t('index.micro-tienda-muestra.span') }}</span>
+        <h2>{{ t('index.micro-tienda-muestra.h2') }}</h2>
+        <p>{{ t('index.micro-tienda-muestra.p') }}</p>
+        <div class="shop-demo-note">{{ t('index.micro-tienda-muestra.div') | safe }}</div>
       </div>
 
       <div class="shop-grid">
@@ -348,23 +348,23 @@
             </svg>
           </div>
           <div class="shirt-body">
-            <div class="shirt-name">Waterman Classic</div>
-            <p class="shirt-desc">El logo de la marca, limpio y sin ruido. La que usa la tripulación todos los días.</p>
-            <div class="shirt-price">&euro;29</div>
-            <span class="shirt-opt-label">Talla</span>
+            <div class="shirt-name">{{ t('index.micro-tienda-muestra.div-2') }}</div>
+            <p class="shirt-desc">{{ t('index.micro-tienda-muestra.p-2') }}</p>
+            <div class="shirt-price">{{ t('index.micro-tienda-muestra.div-3') | safe }}</div>
+            <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-2') }}</span>
             <div class="shirt-sizes">
               <button class="shirt-size" type="button">S</button>
               <button class="shirt-size is-active" type="button">M</button>
               <button class="shirt-size" type="button">L</button>
               <button class="shirt-size" type="button">XL</button>
             </div>
-            <span class="shirt-opt-label">Color</span>
+            <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-3') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="Verde profundo"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="Arena"></button>
-              <button class="shirt-color" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="Coral"></button>
+              <button class="shirt-color is-active" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-2') }}"></button>
+              <button class="shirt-color" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-3') }}"></button>
             </div>
-            <button class="shirt-btn" type="button"><i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp</button>
+            <button class="shirt-btn" type="button">{{ t('index.micro-tienda-muestra.button') | safe }}</button>
           </div>
         </article>
 
@@ -380,23 +380,23 @@
             </svg>
           </div>
           <div class="shirt-body">
-            <div class="shirt-name">Kitesurf Caribe</div>
-            <p class="shirt-desc">Para los que viven colgados de una cometa. Cometa y líneas estampadas al frente.</p>
-            <div class="shirt-price">&euro;32</div>
-            <span class="shirt-opt-label">Talla</span>
+            <div class="shirt-name">{{ t('index.micro-tienda-muestra.div-4') }}</div>
+            <p class="shirt-desc">{{ t('index.micro-tienda-muestra.p-3') }}</p>
+            <div class="shirt-price">{{ t('index.micro-tienda-muestra.div-5') | safe }}</div>
+            <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-4') }}</span>
             <div class="shirt-sizes">
               <button class="shirt-size" type="button">S</button>
               <button class="shirt-size is-active" type="button">M</button>
               <button class="shirt-size" type="button">L</button>
               <button class="shirt-size" type="button">XL</button>
             </div>
-            <span class="shirt-opt-label">Color</span>
+            <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-5') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="Turquesa"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="Arena"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="Verde profundo"></button>
+              <button class="shirt-color is-active" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-4') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-5') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-6') }}"></button>
             </div>
-            <button class="shirt-btn" type="button"><i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp</button>
+            <button class="shirt-btn" type="button">{{ t('index.micro-tienda-muestra.button-2') | safe }}</button>
           </div>
         </article>
 
@@ -412,23 +412,23 @@
             </svg>
           </div>
           <div class="shirt-body">
-            <div class="shirt-name">Los Roques 18&#8211;25 kts</div>
-            <p class="shirt-desc">El viento alisio que hace del archipiélago el mejor spot de agua plana del mundo.</p>
-            <div class="shirt-price">&euro;32</div>
-            <span class="shirt-opt-label">Talla</span>
+            <div class="shirt-name">{{ t('index.micro-tienda-muestra.div-6') | safe }}</div>
+            <p class="shirt-desc">{{ t('index.micro-tienda-muestra.p-4') }}</p>
+            <div class="shirt-price">{{ t('index.micro-tienda-muestra.div-7') | safe }}</div>
+            <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-6') }}</span>
             <div class="shirt-sizes">
               <button class="shirt-size" type="button">S</button>
               <button class="shirt-size is-active" type="button">M</button>
               <button class="shirt-size" type="button">L</button>
               <button class="shirt-size" type="button">XL</button>
             </div>
-            <span class="shirt-opt-label">Color</span>
+            <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-7') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="Arena"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="Verde profundo"></button>
-              <button class="shirt-color" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="Turquesa"></button>
+              <button class="shirt-color is-active" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-7') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-8') }}"></button>
+              <button class="shirt-color" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-9') }}"></button>
             </div>
-            <button class="shirt-btn" type="button"><i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp</button>
+            <button class="shirt-btn" type="button">{{ t('index.micro-tienda-muestra.button-3') | safe }}</button>
           </div>
         </article>
 
@@ -444,32 +444,30 @@
             </svg>
           </div>
           <div class="shirt-body">
-            <div class="shirt-name">Choroní Tambores</div>
-            <p class="shirt-desc">Un homenaje al tambor afrocaribeño que suena al atardecer en Puerto Colombia.</p>
-            <div class="shirt-price">&euro;29</div>
-            <span class="shirt-opt-label">Talla</span>
+            <div class="shirt-name">{{ t('index.micro-tienda-muestra.div-8') }}</div>
+            <p class="shirt-desc">{{ t('index.micro-tienda-muestra.p-5') }}</p>
+            <div class="shirt-price">{{ t('index.micro-tienda-muestra.div-9') | safe }}</div>
+            <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-8') }}</span>
             <div class="shirt-sizes">
               <button class="shirt-size" type="button">S</button>
               <button class="shirt-size is-active" type="button">M</button>
               <button class="shirt-size" type="button">L</button>
               <button class="shirt-size" type="button">XL</button>
             </div>
-            <span class="shirt-opt-label">Color</span>
+            <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-9') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="Coral"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="Verde profundo"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="Arena"></button>
+              <button class="shirt-color is-active" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-10') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-11') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-12') }}"></button>
             </div>
-            <button class="shirt-btn" type="button"><i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp</button>
+            <button class="shirt-btn" type="button">{{ t('index.micro-tienda-muestra.button-4') | safe }}</button>
           </div>
         </article>
 
       </div>
 
       <p class="shop-foot">
-        Envíos a Europa y Venezuela. Al pulsar &laquo;Pedir por WhatsApp&raquo; se abre un chat con el
-        modelo, la talla y el color ya escritos.
-        <a href="tienda.html" style="color:var(--coral);font-weight:700;">Ver la tienda completa &rarr;</a>
+        {{ t('index.micro-tienda-muestra.p-6') | safe }}
       </p>
     </section>
   </main>

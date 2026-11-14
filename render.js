@@ -1,9 +1,13 @@
 /* Renderiza las 8 páginas desde las plantillas.
-   Se usa para comparar con los .html originales y, en el servidor, para
-   servirlas. Mantiene las mismas URLs: /destino-roques.html, etc. */
+   Mantiene las mismas URLs: /destino-roques.html, etc.
+
+   Desde la fase 1 del Plan V2 los textos NO están en las plantillas: están en
+   la base de contenido (lib/contenido.js), y la plantilla los pide con t().
+   El idioma se pasa al renderizar; si falta una traducción se cae al español. */
 const nunjucks = require('nunjucks');
 const fs = require('fs');
 const path = require('path');
+const contenido = require('./lib/contenido');
 
 const VERSION_CSS = '3.3';
 const VERSION_SHOP = '1.0';
@@ -19,26 +23,52 @@ const env = nunjucks.configure(path.join(__dirname, 'views'), {
 
 const paginas = JSON.parse(fs.readFileSync(path.join(__dirname, 'contenido-paginas.json'), 'utf8'));
 
-function render(clave) {
+/* Los metadatos (título, descripción, Open Graph) también son contenido
+   traducible, así que salen de la base como el resto. Open Graph es opcional:
+   si no hay clave propia, la plantilla cae al título y la descripción. */
+function meta(clave, t) {
+  const todo = contenido.todo();
+  const opcional = function (campo) {
+    const k = clave + '.meta.' + campo;
+    return todo[k] ? t(k) : '';
+  };
+  return {
+    titulo: opcional('titulo'),
+    descripcion: opcional('descripcion'),
+    og_titulo: opcional('og_titulo'),
+    og_desc: opcional('og_desc')
+  };
+}
+
+/* Se renderiza en dos pasos: primero el cuerpo de la página, después la base
+   con ese cuerpo ya resuelto. Hace falta porque base.njk inserta el cuerpo con
+   `| safe`, y nunjucks no vuelve a procesar una cadena insertada: si el cuerpo
+   llegara en crudo, sus llamadas a t() se verían literales en la web. */
+function render(clave, idioma) {
   const cfg = paginas[clave];
   if (!cfg) return null;
-  const cuerpo = fs.readFileSync(path.join(__dirname, 'views/paginas', clave + '.njk'), 'utf8');
-  return env.render('base.njk', Object.assign({}, cfg, {
+  const lang = idioma || contenido.IDIOMA_RESPALDO;
+  const t = contenido.textos(lang);
+  const ctx = Object.assign({}, cfg, meta(clave, t), {
     pagina: clave,
-    cuerpo: cuerpo,
+    t: t,
+    idioma: lang,
     whatsapp: WHATSAPP,
     version_css: VERSION_CSS,
     version_shop: VERSION_SHOP
-  }));
+  });
+  ctx.cuerpo = env.render('paginas/' + clave + '.njk', ctx);
+  return env.render('base.njk', ctx);
 }
 
-module.exports = { render, claves: Object.keys(paginas) };
+module.exports = { render: render, claves: Object.keys(paginas) };
 
 if (require.main === module) {
   const destino = process.argv[2] || path.join(__dirname, 'generado');
+  const idioma = process.argv[3] || contenido.IDIOMA_RESPALDO;
   fs.mkdirSync(destino, { recursive: true });
   Object.keys(paginas).forEach(function (k) {
-    fs.writeFileSync(path.join(destino, k + '.html'), render(k), 'utf8');
+    fs.writeFileSync(path.join(destino, k + '.html'), render(k, idioma), 'utf8');
     console.log('  ' + k + '.html');
   });
 }

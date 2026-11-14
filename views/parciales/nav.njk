@@ -5,19 +5,19 @@
 <header class="nav-floating" id="main-nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
-        <img loading="lazy" decoding="async" src="assets/logo-full-services.png" alt="Waterman Experience Tour">
-        <div class="nav-logo-text">WATERMAN <span>EXPERIENCE TOUR</span></div>
+        <img loading="lazy" decoding="async" src="assets/logo-full-services.png" alt="{{ t('comun.nav.img-alt') }}">
+        <div class="nav-logo-text">{{ t('comun.nav.div') | safe }}</div>
       </a>
       <div class="nav-links">
-        <a href="ricky.html"{% if pagina == "ricky" %} style="color:var(--coral);"{% endif %}>Sobre Ricky</a>
-        <a href="{{ inicio }}#destinos">Destinos</a>
-        <a href="{{ inicio }}#itinerario">Itinerario</a>
-        <a href="{{ inicio }}#deportes">Deportes</a>
-        <a href="tripulacion.html"{% if pagina == "tripulacion" %} style="color:var(--turq-soft);"{% endif %}>Tripulación</a>
-        <a href="tienda.html"{% if pagina == "tienda" %} style="color:var(--turq-soft);"{% endif %}>Tienda</a>
-        <a href="https://wa.me/{{ whatsapp }}?text={{ wa_mensaje }}" target="_blank" class="nav-cta">Reservar</a>
+        <a href="ricky.html"{% if pagina == "ricky" %} style="color:var(--coral);"{% endif %}>{{ t('comun.nav.a') }}</a>
+        <a href="{{ inicio }}#destinos">{{ t('comun.nav.a-2') }}</a>
+        <a href="{{ inicio }}#itinerario">{{ t('comun.nav.a-3') }}</a>
+        <a href="{{ inicio }}#deportes">{{ t('comun.nav.a-4') }}</a>
+        <a href="tripulacion.html"{% if pagina == "tripulacion" %} style="color:var(--turq-soft);"{% endif %}>{{ t('comun.nav.a-5') }}</a>
+        <a href="tienda.html"{% if pagina == "tienda" %} style="color:var(--turq-soft);"{% endif %}>{{ t('comun.nav.a-6') }}</a>
+        <a href="https://wa.me/{{ whatsapp }}?text={{ wa_mensaje }}" target="_blank" class="nav-cta">{{ t('comun.nav.a-7') }}</a>
       </div>
-      <button class="nav-mobile-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú">
+      <button class="nav-mobile-btn" onclick="toggleMobileMenu()" aria-label="{{ t('comun.nav.button-aria-label') }}">
         <i class="fa-solid fa-bars"></i>
       </button>
     </div>

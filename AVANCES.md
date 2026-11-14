@@ -266,3 +266,72 @@ De [ESTRUCTURA-WEB.md](ESTRUCTURA-WEB.md):
 2. `choroni-panorama.webp` pesa **6,2 MB** y se carga dos veces en la home. `choroni-paraiso.webp` es de 4032×3024 para un hueco de 420px
 3. `sitemap.xml` no existe, y `robots.txt` apunta a un dominio distinto al del schema.org. Las 2 páginas nuevas tampoco están en él
 4. CMS legado: `admin.js` huérfano y APIs sin autenticación en `server.js`
+
+---
+
+# Sesión 2026-11-14 · Fase 1 del Plan V2: el contenido sale del HTML
+
+## Lo que se hizo
+
+Los **565 bloques de texto** de las 8 páginas (4.699 palabras) ya no viven en
+las plantillas: están en `data/contenido.json`, con una columna por idioma
+(`es` lleno, `de` y `en` vacíos, listos para la fase 3). Las plantillas los
+piden con `t('clave')`.
+
+| Archivo | Para qué |
+|---|---|
+| `scripts/extraer-contenido.js` | Hizo la extracción. Idempotente: la segunda pasada extrae 0 |
+| `lib/contenido.js` | De dónde salen los textos. Supabase si hay claves, con `data/contenido.json` **siempre** como respaldo |
+| `supabase/01-esquema.sql` | Tablas `contenido` y `medios`, disparador de fecha, políticas RLS |
+| `scripts/sembrar-supabase.js` | Sube el JSON a la base sin pisar traducciones ya escritas |
+
+Las claves salen de los comentarios que ya organizaban las plantillas, así que
+son legibles: `index.hero.h1`, `destino-choroni.info-grid.div-4`.
+
+`render.js` ahora renderiza en **dos pasos** (cuerpo y luego base). Hacía falta:
+base.njk inserta el cuerpo con `| safe`, y nunjucks no vuelve a procesar una
+cadena insertada, así que las llamadas `t()` del cuerpo se veían literales en
+la web. Se detectó justo con la comparación antes/después.
+
+## Verificación
+
+- Las 8 páginas renderizadas **antes y después son idénticas** tras normalizar
+  espacios y entidades. 0 llamadas `t()` sin resolver, 0 claves faltantes
+- El servidor responde 200 en `/`, `/index.html`, `/destino-roques.html`,
+  `/tienda.html`, `/ricky.html`
+- Con `SUPABASE_URL` y clave **falsas**, la web sigue sirviendo del respaldo y
+  no se cae: era el riesgo apuntado en el plan
+- Idioma inexistente o traducción vacía → cae al español
+- Clave inexistente → `[[clave]]` visible en desarrollo, vacío en producción
+- `data/`, `lib/`, `scripts/` y `supabase/` dan **404** desde internet
+
+## Diferencias cosméticas, a propósito
+
+El texto guardado lleva los espacios colapsados: un traductor no debe heredar
+la sangría del HTML. Y una comilla literal de la nota de la tienda ahora sale
+como `&quot;`, que el navegador muestra igual; se escapa en vez de insertarse
+en crudo porque ese valor no lleva marcado.
+
+## Lo que NO se hizo, y por qué
+
+**Ejecutar el SQL y sembrar la base.** Hacen falta las claves de Supabase, que
+no están en el proyecto: no hay `.env`, ni carpeta `supabase/` previa, ni la
+dependencia instalada. Mientras no lleguen, la web funciona leyendo del JSON
+del repo.
+
+**Borrar el zip de Choroní de la raíz (394 MB).** Se comprobó que sus 33
+archivos están todos en `material-cliente/extraido/`, así que es seguro
+borrarlo, pero el permiso de borrado quedó denegado. Comando:
+`rm "Choroni Fotos -20261112T035153Z-1-001.zip"`
+
+## ⚠️ Deuda que entra con esta fase
+
+**81 de las 565 claves son de tipo `html`** y se insertan con `| safe` (son los
+párrafos con `<strong>` dentro, y los enlaces con icono). En cuanto el panel de
+la fase 2 permita escribirlas, hay que **sanear en la escritura**: si no, quien
+entre al panel puede inyectar un `<script>` en la web. Las otras 484 se escapan
+solas.
+
+**Los emoji de las rejillas de información (45) y el lettering dentro de los
+SVG de las camisas no se extrajeron.** Son decoración y dibujo, no contenido.
+Si algún día hay que traducir el lettering, habrá que tratarlo como imagen.

@@ -175,9 +175,22 @@ Nunjucks. Cabecera, menú móvil, pie, botón flotante y scripts comunes extraí
 Verificado comparando el HTML generado contra el original de las 8: mismos textos, mismos enlaces, cero imágenes rotas.
 **Se recuperó un fallo por el camino:** el botón flotante de WhatsApp se perdía en la primera extracción. Era el principal elemento de conversión del sitio.
 
-### Fase 1 · Supabase y el contenido fuera del HTML
-Crear las tablas, sacar los textos actuales del HTML a la base (en español, que es lo que hay), y hacer que las plantillas lean de ahí con caché.
-*Sigue viéndose igual. Pero ya es editable.*
+### Fase 1 · Supabase y el contenido fuera del HTML — ✅ **HECHA en local (2026-11-14)**
+
+Los **565 bloques de texto** de las 8 páginas (4.699 palabras) salieron de las plantillas a `data/contenido.json`, con una columna por idioma (`es` lleno, `de` y `en` vacíos). Las plantillas ya no contienen texto: lo piden con `t('clave')`.
+
+- `scripts/extraer-contenido.js` — hizo la extracción. Es idempotente: una segunda pasada extrae 0.
+- `lib/contenido.js` — de dónde salen los textos. Lee de Supabase si están las variables de entorno, y **siempre** tiene `data/contenido.json` como respaldo en memoria. Si falta una traducción cae al español en vez de dejar el hueco en blanco.
+- `supabase/01-esquema.sql` — tablas `contenido` y `medios`, disparador de fecha y las políticas RLS (lee cualquiera, escribe solo quien ha iniciado sesión).
+- `scripts/sembrar-supabase.js` — sube el JSON a la base. Por defecto **no pisa** una traducción que ya exista allí.
+
+**Verificado:** las 8 páginas renderizadas antes y después son idénticas tras normalizar espacios y entidades; 0 llamadas `t()` sin resolver y 0 claves faltantes. El servidor responde 200 en las 5 rutas probadas. Con claves de Supabase falsas la web sigue sirviendo del respaldo en vez de romperse. Los archivos nuevos (`data/`, `lib/`, `scripts/`, `supabase/`) dan 404 desde internet.
+
+**Dos diferencias cosméticas, a propósito:** el texto guardado lleva los espacios colapsados (un traductor no debe heredar la sangría del HTML) y una comilla literal de la nota de la tienda ahora sale como `&quot;`, que el navegador muestra igual. Se escapa en vez de insertarse en crudo porque ese valor no lleva marcado.
+
+**Lo que falta de esta fase, y necesita las claves:** ejecutar el SQL en el panel de Supabase y correr la siembra. Mientras no estén, la web funciona leyendo solo del JSON del repo.
+
+⚠️ **Para la fase 2:** 81 de las 565 claves son de tipo `html` y se insertan con `| safe`. En cuanto el panel permita escribirlas, hay que **sanear en la escritura**: si no, quien entre al panel puede inyectar un `<script>` en la web.
 
 ### Fase 2 · El panel
 Login con Supabase Auth, pantalla de edición, subida de imágenes a Storage.
@@ -228,4 +241,4 @@ Mover las imágenes a Supabase Storage y servirlas desde CDN. Retirar `uploads/`
 
 Lo de las últimas sesiones **no se tira**: el CSS, las fotos reales, los colores, el arreglo del logo, el endurecimiento del servidor y el poster del video siguen igual. Lo que cambia es de dónde salen los **textos** y cuántos **idiomas** se sirven.
 
-Una cosa a limpiar de paso: `package.json` todavía declara `cors`, que quedó sin usar al endurecer el servidor.
+Una cosa que ya estaba limpia al llegar aquí: `package.json` ya no declara `cors`.

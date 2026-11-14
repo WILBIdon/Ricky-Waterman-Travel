@@ -56,7 +56,7 @@
   {% include "parciales/footer.njk" %}
 
   <!-- ============ WHATSAPP FLOAT ============ -->
-  <a href="https://wa.me/{{ whatsapp }}?text={{ wa_mensaje }}" target="_blank" class="whatsapp-float" title="Contactar por WhatsApp" aria-label="Contactar por WhatsApp">
+  <a href="https://wa.me/{{ whatsapp }}?text={{ wa_mensaje }}" target="_blank" class="whatsapp-float" title="{{ t('comun.base.a-title') }}" aria-label="{{ t('comun.base.a-aria-label') }}">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
