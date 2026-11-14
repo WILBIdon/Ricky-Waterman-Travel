@@ -12,6 +12,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const rest = require('../lib/supabase-rest');
 
 const RUTA_JSON = path.join(__dirname, '..', 'data', 'contenido.json');
 const URL_SB = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
@@ -32,25 +33,30 @@ const cabeceras = {
   'Content-Type': 'application/json'
 };
 
+/* Paginado a propósito. Supabase corta en 1.000 filas y no avisa: si esta
+   lectura viniera truncada, las filas que no se vieran parecerían inexistentes
+   y la subida les machacaría el alemán y el inglés ya escritos. */
 async function leerExistentes() {
-  const res = await fetch(URL_SB + '/rest/v1/contenido?select=clave,de,en,es', {
-    headers: cabeceras
-  });
-  if (res.status === 404) {
-    throw new Error('La tabla `contenido` no existe. Ejecuta supabase/01-esquema.sql primero.');
+  let filas;
+  try {
+    filas = await rest.leerTodas(URL_SB, CLAVE_SB, 'contenido?select=clave,de,en,es&order=clave');
+  } catch (err) {
+    if (err.status === 404 || (err.cuerpo || '').includes('42P01')) {
+      throw new Error('La tabla `contenido` no existe. Ejecuta supabase/01-esquema.sql primero.');
+    }
+    throw err;
   }
-  if (!res.ok) throw new Error('Supabase respondió ' + res.status + ': ' + (await res.text()));
-  const filas = await res.json();
   const mapa = {};
   filas.forEach(function (f) { mapa[f.clave] = f; });
   return mapa;
 }
 
 async function subir(filas) {
-  const res = await fetch(URL_SB + '/rest/v1/contenido?on_conflict=clave', {
+  const res = await rest.pedir(URL_SB + '/rest/v1/contenido?on_conflict=clave', {
     method: 'POST',
     headers: Object.assign({}, cabeceras, { Prefer: 'resolution=merge-duplicates' }),
-    body: JSON.stringify(filas)
+    body: JSON.stringify(filas),
+    plazo: 20000 // un lote de 100 filas puede tardar más que una lectura
   });
   if (!res.ok) throw new Error('Supabase respondió ' + res.status + ': ' + (await res.text()));
 }

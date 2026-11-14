@@ -335,3 +335,64 @@ solas.
 **Los emoji de las rejillas de información (45) y el lettering dentro de los
 SVG de las camisas no se extrajeron.** Son decoración y dibujo, no contenido.
 Si algún día hay que traducir el lettering, habrá que tratarlo como imagen.
+
+---
+
+# Sesión 2026-11-14 (cont.) · Cómo conectar Supabase, y un fallo real encontrado antes de tocar datos
+
+## Lo que se preparó
+
+Para que conectar Supabase sea copiar y pegar en vez de improvisar:
+
+| Archivo | Para qué |
+|---|---|
+| `SUPABASE-PASOS.md` | Los 5 pasos exactos, con capturas en texto de dónde está cada botón |
+| `.env.ejemplo` | Plantilla para copiar a `.env` (que ya estaba en `.gitignore`) |
+| `scripts/probar-supabase.js` | Diagnóstico de 7 puntos: variables, conexión, tabla, filas, **si la clave pública puede escribir cuando no debería**, traducciones faltantes |
+| Atajos en `package.json` | `npm run supabase:probar`, `supabase:sembrar`, `supabase:sembrar:simular` |
+
+## Fallo real encontrado antes de que tocara datos
+
+Se lanzó una revisión adversarial (4 revisores independientes + verificación
+cruzada) sobre todo lo de Supabase, por ser la última oportunidad de pillar
+algo antes de que el usuario ejecutara el SQL y sembrara contra una base real.
+
+**Supabase corta las respuestas de su API en 1.000 filas por defecto (`max_rows`),
+y no avisa.** Hoy hay 565 claves, así que no se nota. Pero tanto
+`lib/contenido.js` (la lectura en producción) como `scripts/sembrar-supabase.js`
+(la siembra) leían la tabla con una sola petición sin paginar. En cuanto el
+contenido pasara de 1.000 filas —con 3 idiomas y 2 páginas más es cuestión de
+tiempo—, la siembra habría credo que las filas que no vio no existían, y les
+habría **borrado el alemán y el inglés que ya estuvieran escritos**. Se
+confirmó contra la documentación de Supabase/PostgREST, no por intuición.
+
+**Arreglado:** `lib/supabase-rest.js`, nuevo. Pagina con la cabecera `Range`
+hasta agotar la tabla, con un tope de seguridad por si el servidor la
+ignorara. Probado contra un servidor de mentira con 2.500 filas simuladas en
+3 páginas: las 2.500 volvieron, sin duplicados ni huecos. Lo usan tanto
+`lib/contenido.js` como `scripts/sembrar-supabase.js`.
+
+De paso, el mismo módulo le puso **plazo a cada petición** (10 s de lectura,
+20 s de subida): antes un `fetch` que se quedara colgado a medias podía dejar
+la caché de contenido sin refrescar para siempre, sin que nadie se enterara.
+
+También se blindó `lib/contenido.js` contra una respuesta de Supabase con
+**0 filas** (tabla creada pero aún no sembrada): antes se habría sustituido
+el buen contenido en memoria por nada; ahora esa respuesta se descarta y se
+conserva lo que había.
+
+## Verificado de nuevo tras el cambio
+
+- Sintaxis de los 5 archivos tocados, limpia
+- Sin Supabase configurado: sigue sirviendo del repo
+- Con host inventado: `fetch failed` capturado, no rompe, conserva la caché
+- Render de las 8 páginas: sin diferencias tras el cambio
+- Paginación contra 2.500 filas simuladas: completas, sin duplicados
+- Servidor real: los archivos nuevos (`lib/`, `scripts/`, `.env.ejemplo`) dan 404
+
+## Pendiente
+
+Ejecutar los 5 pasos de `SUPABASE-PASOS.md`: sacar las claves, pegarlas en
+`.env`, correr el SQL en el panel, y `npm run supabase:probar` seguido de
+`npm run supabase:sembrar`. Es lo único que falta para cerrar del todo la
+fase 1.

@@ -5,7 +5,12 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "contenido:extraer": "node scripts/extraer-contenido.js",
+    "contenido:extraer:simular": "node scripts/extraer-contenido.js --simular",
+    "supabase:probar": "node --env-file-if-exists=.env scripts/probar-supabase.js",
+    "supabase:sembrar": "node --env-file-if-exists=.env scripts/sembrar-supabase.js",
+    "supabase:sembrar:simular": "node --env-file-if-exists=.env scripts/sembrar-supabase.js --simular"
   },
   "dependencies": {
     "express": "^4.19.2",

@@ -1,0 +1,165 @@
+# Cómo conectar Supabase
+
+Cinco pasos. Los pasos 1, 2, 3 y 5 los haces tú porque hacen falta tus claves y
+tu sesión del panel. El 4 lo puedo hacer yo.
+
+Tiempo: unos 10 minutos.
+
+---
+
+## Antes de empezar: una regla
+
+La clave `service_role` **no se pega en el chat, ni en un commit, ni en una
+captura**. Se salta todas las barreras de seguridad: con ella se puede leer y
+reescribir toda la base.
+
+Va en un archivo `.env` de tu máquina, que ya está en `.gitignore` y por tanto
+nunca sube al repo. Yo puedo ejecutar los scripts leyendo ese archivo sin
+necesidad de ver la clave.
+
+Si alguna vez se te escapa en algún sitio público: en el panel de Supabase,
+*Settings → API → Rotate*, y vuelves a hacer el paso 2.
+
+---
+
+## Paso 1 · Sacar las claves
+
+1. Entra en <https://supabase.com/dashboard> y abre tu proyecto.
+2. Menú de la izquierda, abajo del todo: **Settings** (el engranaje).
+3. Dentro de Settings, **API**.
+4. Ahí hay tres cosas que necesitas:
+
+| Lo que verás | Qué es | ¿Secreto? |
+|---|---|---|
+| **Project URL** | `https://xxxxx.supabase.co` | No |
+| **anon public** | Clave larga que empieza por `eyJ...` | No, va al navegador |
+| **service_role** | Otra clave larga, marcada *secret* | **Sí** |
+
+Para ver la `service_role` hay que pulsar *Reveal*.
+
+> Si no tienes proyecto todavía: **New project**, nombre el que quieras,
+> contraseña de base de datos la que quieras (guárdala, aunque no hace falta
+> para esto) y **región: Frankfurt o Ireland**. La región importa: con los
+> visitantes europeos y el RGPD, los datos no deberían salir de la UE.
+
+---
+
+## Paso 2 · Ponerlas en tu máquina
+
+En la carpeta del proyecto:
+
+```bash
+cp .env.ejemplo .env
+```
+
+Abre el `.env` que acabas de crear y pega los tres valores. Queda así, pero con
+tus claves de verdad:
+
+```
+SUPABASE_URL=https://zkitgkcrhrnpmajshvdz.supabase.co
+SUPABASE_ANON_KEY=eyJhbGciOi...
+SUPABASE_SERVICE_KEY=eyJhbGciOi...
+```
+
+Sin comillas, sin espacios alrededor del `=`.
+
+---
+
+## Paso 3 · Crear las tablas
+
+Esto no se puede hacer desde un script: crear tablas necesita tu sesión del
+panel.
+
+1. En Supabase, menú de la izquierda: **SQL Editor**.
+2. **New query**.
+3. Abre el archivo `supabase/01-esquema.sql` de este proyecto, copia **todo** su
+   contenido y pégalo ahí.
+4. Pulsa **Run** (o Cmd+Enter).
+
+Debe decir *Success. No rows returned*. Eso es lo correcto: el SQL crea tablas,
+no devuelve filas.
+
+Se puede ejecutar más de una vez sin romper nada: está escrito para eso.
+
+---
+
+## Paso 4 · Comprobar y cargar los textos
+
+Aquí ya puedo seguir yo. Dímelo y lo corro. O lo haces tú con estos dos
+comandos, en este orden.
+
+Primero, comprobar que todo está bien montado:
+
+```bash
+npm run supabase:probar
+```
+
+Te dice, una por una: si las variables están, si el proyecto responde, si la
+tabla existe, cuántas filas hay, y **si la clave pública puede escribir cuando
+no debería**. Esa última es la importante: es el tipo de agujero que ya tuvo
+esta web una vez.
+
+Si todo sale bien, cargar los 565 textos:
+
+```bash
+npm run supabase:sembrar
+```
+
+Para ver qué haría sin tocar nada:
+
+```bash
+npm run supabase:sembrar:simular
+```
+
+La siembra **no pisa traducciones** que ya estén escritas en la base. Se puede
+repetir sin miedo.
+
+Luego vuelve a correr `npm run supabase:probar`: ahora debe decir que las 565
+claves cuadran.
+
+---
+
+## Paso 5 · Que funcione en producción
+
+Lo anterior conecta tu máquina. Para que la web desplegada lea de Supabase hay
+que darle las mismas variables a Railway.
+
+1. Entra en <https://railway.app>, abre el proyecto de la web.
+2. Pestaña **Variables**.
+3. Añade dos:
+   - `SUPABASE_URL` → la misma URL
+   - `SUPABASE_SERVICE_KEY` → la clave secreta
+4. Railway vuelve a desplegar solo.
+
+`SUPABASE_ANON_KEY` ahí no hace falta: el servidor no la usa, es solo para la
+comprobación de seguridad del paso 4.
+
+---
+
+## Qué pasa si algo falla
+
+La web **no se cae**. `lib/contenido.js` lleva siempre `data/contenido.json` del
+repo como respaldo en memoria: si Supabase no responde, o las variables están
+mal, o aún no has hecho nada de esto, la web sigue mostrando los mismos textos
+de siempre. Lo único que se pierde es poder editarlos desde fuera del código.
+
+Está probado: con una URL y una clave inventadas, la web sigue sirviendo.
+
+| Síntoma | Qué pasó |
+|---|---|
+| `falta SUPABASE_URL` | No existe `.env`, o está en otra carpeta |
+| `la tabla no existe todavía` | Falta el paso 3 |
+| `la base está vacía` | Falta el paso 4 |
+| `LA CLAVE PÚBLICA PUEDE ESCRIBIR` | El SQL del paso 3 no se ejecutó entero. Vuelve a ejecutarlo |
+| `faltan N claves por sembrar` | La siembra se cortó a medias. Vuelve a correrla |
+
+---
+
+## Y después de esto, ¿qué?
+
+Con la base cargada queda cerrada la **fase 1** del plan. Lo siguiente es la
+**fase 2: el panel** — una página con login donde Ricky edite los textos sin
+tocar el código, que es lo que convierte esto en algo que él maneja solo.
+
+Para el panel hace falta además activar **Authentication** en Supabase y crear
+su usuario. Eso lo vemos cuando lleguemos.
