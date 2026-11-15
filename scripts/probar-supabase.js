@@ -179,12 +179,16 @@ async function pedir(url, clave, opciones) {
   if (enBase === 0) {
     console.log('          (la base está vacía)');
   } else {
-    for (const idioma of ['de', 'en', 'es']) {
-      const q = URL_SB + '/rest/v1/contenido?select=clave&or=(' + idioma + '.is.null,' + idioma + '.eq.)';
-      const rr = await pedir(q, SERVICIO, { headers: { Prefer: 'count=exact', Range: '0-0' } });
-      const n = Number(((rr.cabeceras.get('content-range') || '').split('/')[1] || '0'));
-      console.log('          ' + idioma + ': faltan ' + n + ' de ' + enBase);
-    }
+    // Se leen las filas y se cuenta aquí, en vez de preguntarle a PostgREST
+    // por "nulo o cadena vacía". Esa consulta necesita una sintaxis que la
+    // documentación no deja clara, y si se equivoca devuelve un 400 que
+    // haría fallar el diagnóstico entero por una línea informativa.
+    // leerTodas ya pagina y está probado; con 565 filas es una petición.
+    const filas = await rest.leerTodas(URL_SB, SERVICIO, 'contenido?select=clave,de,en,es');
+    ['de', 'en', 'es'].forEach(function (idioma) {
+      const faltan = filas.filter(function (f) { return !(f[idioma] || '').trim(); }).length;
+      console.log('          ' + idioma + ': faltan ' + faltan + ' de ' + filas.length);
+    });
   }
 
   console.log('\n' + (fallos ? 'FALLOS: ' + fallos : 'Sin fallos') +
