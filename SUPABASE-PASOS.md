@@ -46,14 +46,15 @@ Para ver la `service_role` hay que pulsar *Reveal*.
 
 ## Paso 2 · Ponerlas en tu máquina
 
-En la carpeta del proyecto:
+El archivo `.env` **ya está creado** en la carpeta del proyecto (2026-11-15),
+con la URL puesta y las dos claves en blanco. Si no existiera, se crea así:
 
 ```bash
 cp .env.ejemplo .env
 ```
 
-Abre el `.env` que acabas de crear y pega los tres valores. Queda así, pero con
-tus claves de verdad:
+Ábrelo y pega los dos valores que faltan. Queda así, pero con tus claves de
+verdad:
 
 ```
 SUPABASE_URL=https://zkitgkcrhrnpmajshvdz.supabase.co

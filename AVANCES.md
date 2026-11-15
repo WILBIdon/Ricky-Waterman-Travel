@@ -500,3 +500,59 @@ a medio camino por el límite de uso, y su resultado final ("sin hallazgos")
 habría sido una conclusión falsa si se hubiera tomado tal cual. Se detectaron
 leyendo a mano lo que sí alcanzaron a reportar los revisores, y confirmando
 cada uno por cuenta propia antes de actuar.
+
+---
+
+# Sesión 2026-11-15 · Publicado en producción y listo para Supabase
+
+## Cómo despliega la web (confirmado por el usuario)
+
+`git push` a `main` en GitHub → Railway recoge el cambio y despliega solo.
+Nunca se usa `railway up` desde el disco. Por tanto `material-cliente/`, que
+está en `.gitignore`, **nunca llega** a producción: el bypass `%2F` de ayer
+no podía exponerla en el sitio en vivo. Queda cerrado igual.
+
+Consecuencia práctica: **subir a GitHub es publicar.** Un commit local no
+cambia nada en la web hasta el push.
+
+## Lo que se publicó
+
+Los 3 commits de la fase 1 (`dc487a6`, `5af5df3`, `b09093c`) estaban solo en
+local. Con el visto bueno del usuario se hizo el push (`6ca57cc..b09093c`).
+
+## URL de producción
+
+**https://ricky-waterman-travel.up.railway.app** — no estaba escrita en
+ningún sitio del repo ni en GitHub; se encontró probando nombres plausibles y
+se confirmó por el `<title>` y el contenido. Los dominios que figuran en
+`sitemap.xml` y `robots.txt` siguen sin existir.
+
+## Verificado en producción, al minuto del push
+
+| Comprobación | Resultado |
+|---|---|
+| `/`, `/destino-roques.html`, `/ricky.html` | 200 |
+| Sonda del filtro de archivos: `GET /node_modules%2Fmkdirp%2Fbin%2Fusage.txt` | **404** (con el `server.js` viejo daba 200) |
+| Marcador de la fase 1 en `tienda.html` (`&quot;Pedir por WhatsApp&quot;`) | presente: la web ya sirve los textos desde `data/contenido.json` |
+
+Es decir: la fase 1 y los 4 arreglos de seguridad **ya están en vivo**, y sin
+claves de Supabase en Railway la web funciona igual que antes, leyendo del
+JSON del repo.
+
+## Preparado para Supabase
+
+- El proyecto de Supabase existe, está sano y en **Irlanda (eu-west-1)**: la
+  región correcta para el RGPD. "No migrations": el SQL aún no se ha
+  ejecutado, así que la política de escritura vieja nunca llegó a estar activa.
+- `.env` creado a partir de `.env.ejemplo`, con la URL puesta y las dos claves
+  en blanco para que el usuario las pegue. Está en `.gitignore`.
+- El proyecto responde desde esta máquina (401 sin claves: alcanzable).
+- El "GitHub" que aparece en el panel de Supabase es su propia integración
+  para migraciones; no tiene relación con el despliegue de Railway.
+
+## Lo que falta, y lo tiene que hacer el usuario
+
+Pasos 1, 3 y 5 de `SUPABASE-PASOS.md`: pegar las claves en `.env`, ejecutar
+el SQL en el SQL Editor y poner las dos variables en Railway. El paso 4
+(`npm run supabase:probar` y `npm run supabase:sembrar`) lo puede correr
+Claude en cuanto estén las claves.
