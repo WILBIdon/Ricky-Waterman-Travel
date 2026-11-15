@@ -9,16 +9,17 @@ Tiempo: unos 10 minutos.
 
 ## Antes de empezar: una regla
 
-La clave `service_role` **no se pega en el chat, ni en un commit, ni en una
-captura**. Se salta todas las barreras de seguridad: con ella se puede leer y
-reescribir toda la base.
+La clave secreta (`sb_secret_…`; en el sistema antiguo, `service_role`) **no
+se pega en el chat, ni en un commit, ni en una captura**. Se salta todas las
+barreras de seguridad: con ella se puede leer y reescribir toda la base.
 
 Va en un archivo `.env` de tu máquina, que ya está en `.gitignore` y por tanto
 nunca sube al repo. Yo puedo ejecutar los scripts leyendo ese archivo sin
 necesidad de ver la clave.
 
 Si alguna vez se te escapa en algún sitio público: en el panel de Supabase,
-*Settings → API → Rotate*, y vuelves a hacer el paso 2.
+*Settings → API Keys*, menú de los tres puntos de la Secret key → **Revoke**,
+creas una nueva con *New secret key*, y vuelves a hacer el paso 2 y el 5.
 
 ---
 
@@ -26,16 +27,26 @@ Si alguna vez se te escapa en algún sitio público: en el panel de Supabase,
 
 1. Entra en <https://supabase.com/dashboard> y abre tu proyecto.
 2. Menú de la izquierda, abajo del todo: **Settings** (el engranaje).
-3. Dentro de Settings, **API**.
-4. Ahí hay tres cosas que necesitas:
+3. Dentro de Settings, **API Keys**.
+4. La página tiene dos bloques. Necesitas una clave de cada uno:
 
-| Lo que verás | Qué es | ¿Secreto? |
-|---|---|---|
-| **Project URL** | `https://xxxxx.supabase.co` | No |
-| **anon public** | Clave larga que empieza por `eyJ...` | No, va al navegador |
-| **service_role** | Otra clave larga, marcada *secret* | **Sí** |
+| Bloque | Lo que verás | En tu `.env` va en | ¿Secreto? |
+|---|---|---|---|
+| **Publishable key** | `sb_publishable_…` | `SUPABASE_ANON_KEY` | No, va al navegador |
+| **Secret keys** | `sb_secret_…` (tapada con puntos) | `SUPABASE_SERVICE_KEY` | **Sí** |
 
-Para ver la `service_role` hay que pulsar *Reveal*.
+En cada fila hay un icono de **copiar** a la derecha de la clave: úsalo, que
+copia la clave entera. En la secreta, el icono del **ojo** la muestra y el de
+copiar la copia sin necesidad de verla.
+
+La **URL del proyecto** (`https://zkitgkcrhrnpmajshvdz.supabase.co`) ya está
+puesta en tu `.env`; aparece en la portada del proyecto por si la necesitas.
+
+> **¿Y el aviso de "Legacy API keys will be retired in early 2027"?** Supabase
+> cambió el sistema de claves. Las antiguas (`anon` y `service_role`, que
+> empiezan por `eyJ…`) siguen en el botón *View legacy API keys* y también
+> funcionan con este código, pero se retiran. Usa las nuevas y olvídate del
+> aviso.
 
 > Si no tienes proyecto todavía: **New project**, nombre el que quieras,
 > contraseña de base de datos la que quieras (guárdala, aunque no hace falta
@@ -58,11 +69,12 @@ verdad:
 
 ```
 SUPABASE_URL=https://zkitgkcrhrnpmajshvdz.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOi...
-SUPABASE_SERVICE_KEY=eyJhbGciOi...
+SUPABASE_ANON_KEY=sb_publishable_...
+SUPABASE_SERVICE_KEY=sb_secret_...
 ```
 
-Sin comillas, sin espacios alrededor del `=`.
+Sin comillas, sin espacios alrededor del `=`. Si en vez de las nuevas usas las
+antiguas, empiezan por `eyJ…`; el código acepta las dos.
 
 ---
 

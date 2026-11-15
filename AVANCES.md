@@ -556,3 +556,73 @@ Pasos 1, 3 y 5 de `SUPABASE-PASOS.md`: pegar las claves en `.env`, ejecutar
 el SQL en el SQL Editor y poner las dos variables en Railway. El paso 4
 (`npm run supabase:probar` y `npm run supabase:sembrar`) lo puede correr
 Claude en cuanto estén las claves.
+
+---
+
+# Sesión 2026-11-15 (cont.) · Supabase cambió el sistema de claves
+
+## Lo que pasó
+
+Al abrir Settings → API Keys, el panel ya no muestra `anon` y `service_role`:
+muestra el **sistema nuevo**, con una **Publishable key** (`sb_publishable_…`)
+y una **Secret key** (`sb_secret_…`), más un aviso de que las antiguas se
+retiran. Todo el código estaba escrito para las antiguas.
+
+**La diferencia que rompía todo:** las claves nuevas **no son JWT**, y la
+pasarela de Supabase **rechaza con 401** cualquier clave que llegue en
+`Authorization: Bearer` sin ser un JWT. El código las mandaba siempre en
+`apikey` **y** en `Bearer`, como se hacía con las antiguas.
+
+Demostrado contra una pasarela simulada que replica ese rechazo:
+
+| Cómo se mandaba | Resultado |
+|---|---|
+| Antes: `apikey` + `Authorization: Bearer` | **401** |
+| Ahora: solo `apikey` (si la clave es nueva) | 206 |
+
+O sea: con las claves que el usuario tiene delante, el primer `npm run
+supabase:probar` habría fallado con un 401 sin explicación.
+
+## Arreglo
+
+`lib/supabase-rest.js` detecta la generación por el prefijo (`sb_…` nueva,
+`eyJ…` antigua) y manda `Bearer` **solo** con las antiguas. Las dos
+generaciones funcionan, así que no importa cuál use. Lo consumen
+`sembrar-supabase.js`, `probar-supabase.js` y `lib/contenido.js`.
+
+## Tres fallos más, encontrados probando los errores que puede cometer al copiar
+
+1. **El panel muestra la clave truncada con `…`**. Si la selecciona con el
+   ratón en vez de usar el botón de copiar, pega una clave incompleta que
+   *empieza bien* y pasaba la detección. Ahora el paso 2 trata 401/403 como
+   fallo fatal y dice que la clave pudo copiarse incompleta.
+2. **Claves cruzadas** (la pública en la variable de la secreta): el
+   diagnóstico seguía adelante dando resultados engañosos —leer funciona con
+   la pública, escribir no—. Ahora **para en el paso 1** y dice cuál va en
+   cuál. La siembra también se niega antes de empezar, en vez de fallar a
+   mitad de la subida.
+3. **Espacio o salto de línea arrastrado al pegar**: un salto de línea rompe
+   `fetch` con "invalid header value", un error que no menciona para nada el
+   carácter sobrante. Ahora se recorta en los tres sitios que leen claves.
+
+## Verificado (pasarela simulada que rechaza Bearer no-JWT, como la real)
+
+| Escenario | Resultado |
+|---|---|
+| Diagnóstico con claves nuevas, RLS bien | los 7 pasos OK |
+| Siembra de las 565 claves con `sb_secret_` | 565/565, cuadran |
+| Claves cruzadas | para en el paso 1, salida 1 |
+| Siembra con la clave pública | se niega antes de empezar |
+| Clave con salto de línea | funciona (antes rompía) |
+| Claves antiguas (JWT) | siguen funcionando, con aviso de retirada |
+| RLS mal puesta, claves nuevas | lo detecta y borra la fila de prueba |
+
+Regresión: render de las 8 páginas sin diferencias, la web sin Supabase sigue
+sirviendo del repo, servidor real en 200 y el bypass `%2F` en 404.
+
+## Guía actualizada
+
+`SUPABASE-PASOS.md` y `.env.ejemplo` describen el panel nuevo: dónde está
+cada bloque, qué clave va en qué variable, el icono de copiar (importante,
+por lo del truncado), qué hacer con el aviso de las claves antiguas, y cómo
+revocar la secreta si se filtra.

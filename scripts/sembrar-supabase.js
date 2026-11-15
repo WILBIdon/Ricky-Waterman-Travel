@@ -15,23 +15,31 @@ const path = require('path');
 const rest = require('../lib/supabase-rest');
 
 const RUTA_JSON = path.join(__dirname, '..', 'data', 'contenido.json');
-const URL_SB = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const CLAVE_SB = process.env.SUPABASE_SERVICE_KEY || '';
+// .trim(): un espacio o salto de línea arrastrado al pegar la clave rompe
+// fetch con un error que no dice nada del carácter sobrante.
+const URL_SB = (process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+const CLAVE_SB = (process.env.SUPABASE_SERVICE_KEY || '').trim();
 const SIMULAR = process.argv.includes('--simular');
 const FORZAR = process.argv.includes('--forzar');
 const LOTE = 100;
 
 if (!URL_SB || !CLAVE_SB) {
   console.error('Faltan SUPABASE_URL y SUPABASE_SERVICE_KEY.');
-  console.error('Están en el panel de Supabase, Settings -> API.');
+  console.error('Están en el panel de Supabase, Settings -> API Keys.');
+  process.exit(1);
+}
+// Escribir exige la clave secreta. Con la pública, cada lote fallaría con
+// 401 a mitad de la subida; mejor decirlo antes de empezar.
+if (CLAVE_SB.startsWith('sb_publishable_')) {
+  console.error('SUPABASE_SERVICE_KEY tiene la clave PÚBLICA (sb_publishable_…).');
+  console.error('Para sembrar hace falta la secreta (sb_secret_…), del bloque');
+  console.error('"Secret keys" en Settings -> API Keys.');
   process.exit(1);
 }
 
-const cabeceras = {
-  apikey: CLAVE_SB,
-  Authorization: 'Bearer ' + CLAVE_SB,
-  'Content-Type': 'application/json'
-};
+// rest.cabeceras decide sola si la clave es nueva (sb_secret_…, solo apikey)
+// o antigua (service_role JWT, apikey + Bearer). Ver lib/supabase-rest.js.
+const cabeceras = rest.cabeceras(CLAVE_SB, { 'Content-Type': 'application/json' });
 
 /* Paginado a propósito. Supabase corta en 1.000 filas y no avisa: si esta
    lectura viniera truncada, las filas que no se vieran parecerían inexistentes

@@ -18,10 +18,14 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const rest = require('../lib/supabase-rest');
 
-const URL_SB = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-const SERVICIO = process.env.SUPABASE_SERVICE_KEY || '';
-const ANON = process.env.SUPABASE_ANON_KEY || '';
+// .trim(): al pegar una clave es fácil arrastrar un espacio o un salto de
+// línea. Un salto de línea rompe fetch con "invalid header value", y el
+// mensaje no diría en absoluto que el problema es un carácter sobrante.
+const URL_SB = (process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+const SERVICIO = (process.env.SUPABASE_SERVICE_KEY || '').trim();
+const ANON = (process.env.SUPABASE_ANON_KEY || '').trim();
 
 let fallos = 0;
 let avisos = 0;
@@ -34,11 +38,9 @@ async function pedir(url, clave, opciones) {
   const o = opciones || {};
   const res = await fetch(url, {
     method: o.method || 'GET',
-    headers: Object.assign({
-      apikey: clave,
-      Authorization: 'Bearer ' + clave,
-      Accept: 'application/json'
-    }, o.headers || {}),
+    // rest.cabeceras manda Bearer solo con las claves antiguas (JWT); las
+    // nuevas sb_… van solo en apikey. Ver lib/supabase-rest.js.
+    headers: rest.cabeceras(clave, o.headers),
     body: o.body,
     // Sin plazo, una conexión que se queda a medias cuelga el diagnóstico entero.
     signal: AbortSignal.timeout(10000)
@@ -53,12 +55,33 @@ async function pedir(url, clave, opciones) {
   titulo('1. Variables de entorno');
   if (!URL_SB) mal('falta SUPABASE_URL');
   else ok('SUPABASE_URL = ' + URL_SB);
+  // Qué generación de clave es, y si es la que toca en cada variable.
+  function describir(nombre, clave, prefijoNuevo, nombreAntiguo) {
+    const tipo = rest.tipoDeClave(clave);
+    if (tipo === 'nueva' && clave.startsWith(prefijoNuevo)) {
+      ok(nombre + ' presente: clave nueva (' + prefijoNuevo + '…)');
+    } else if (tipo === 'nueva') {
+      mal(nombre + ' es una clave nueva pero del tipo equivocado: aquí va la que empieza por ' + prefijoNuevo);
+    } else if (tipo === 'antigua') {
+      ok(nombre + ' presente: clave antigua (' + nombreAntiguo + ', JWT). Funciona, pero Supabase la retira a finales de 2026');
+    } else {
+      mal(nombre + ' no tiene un formato conocido: debería empezar por ' + prefijoNuevo + ' (nueva) o por eyJ (antigua). ¿Se copió entera?');
+    }
+  }
   if (!SERVICIO) mal('falta SUPABASE_SERVICE_KEY (la secreta)');
-  else ok('SUPABASE_SERVICE_KEY presente (' + SERVICIO.length + ' caracteres)');
+  else describir('SUPABASE_SERVICE_KEY', SERVICIO, 'sb_secret_', 'service_role');
   if (!ANON) aviso('falta SUPABASE_ANON_KEY: no se podrán probar las políticas de seguridad');
-  else ok('SUPABASE_ANON_KEY presente (' + ANON.length + ' caracteres)');
+  else describir('SUPABASE_ANON_KEY', ANON, 'sb_publishable_', 'anon');
   if (!URL_SB || !SERVICIO) {
     console.log('\nNo se puede seguir. Copia .env.ejemplo a .env y rellénalo.');
+    process.exit(1);
+  }
+  // Si las claves están cruzadas, los pasos siguientes darían resultados
+  // engañosos (leer funciona con la pública, escribir no). Mejor parar aquí.
+  if (fallos) {
+    console.log('\nNo se puede seguir: arregla primero las claves del .env.');
+    console.log('La de Settings -> API Keys -> "Publishable key" va en SUPABASE_ANON_KEY;');
+    console.log('la de "Secret keys" va en SUPABASE_SERVICE_KEY.');
     process.exit(1);
   }
 
@@ -66,6 +89,11 @@ async function pedir(url, clave, opciones) {
   let r;
   try {
     r = await pedir(URL_SB + '/rest/v1/', SERVICIO);
+    if (r.status === 401 || r.status === 403) {
+      mal('el proyecto responde pero rechaza la clave secreta (' + r.status + '). ' +
+        'Suele ser que se copió incompleta, o que es de otro proyecto.');
+      process.exit(1);
+    }
     ok('respondió con ' + r.status);
   } catch (err) {
     mal('no se pudo conectar: ' + err.message);
