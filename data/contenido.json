@@ -714,7 +714,7 @@
     "seccion": "destino-choroni · CASA RICKY WATERMAN EXPERIENCE"
   },
   "destino-choroni.casa-ricky-waterman-experience.p-2": {
-    "es": "Está a un paso del mar y del pueblo colonial de Puerto Colombia, con la selva del Henri Pittier justo detrás. De ahí salimos cada mañana hacia la playa, la montaña o las cascadas.",
+    "es": "Está a 15 minutos caminando de Playa Grande y a 10 minutos del malecón de Puerto Colombia, con la selva del Henri Pittier justo detrás. En los dos sitios se puede practicar surf. De ahí salimos cada mañana hacia la playa, la montaña o las cascadas.",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -735,7 +735,7 @@
     "seccion": "destino-choroni · CASA RICKY WATERMAN EXPERIENCE"
   },
   "destino-choroni.casa-ricky-waterman-experience.li-3": {
-    "es": "<i class=\"fa-solid fa-water\"></i> A un paso de la playa",
+    "es": "<i class=\"fa-solid fa-water\"></i> A 15 min a pie de Playa Grande",
     "de": "",
     "en": "",
     "tipo": "html",
@@ -1022,7 +1022,7 @@
     "seccion": "destino-coche · INFO GRID"
   },
   "destino-coche.info-grid.h2": {
-    "es": "4 días de kitesurf y calma absoluta",
+    "es": "4 días de experiencia náutica: siente lo que es ser un Waterman",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -1036,7 +1036,7 @@
     "seccion": "destino-coche · INFO GRID"
   },
   "destino-coche.info-grid.p": {
-    "es": "Aguas planas, poco profundas y viento constante: las condiciones ideales para aprender o perfeccionar tu técnica.",
+    "es": "Aguas planas, poco profundas y viento constante. Vas a probar todos los deportes del agua — kitesurf, windsurf, wingfoil, vela ligera y paddle— las condiciones perfectas para sentir, en solo 4 días, lo que es vivir como un Waterman.",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -1778,7 +1778,7 @@
     "seccion": "destino-roques · INFO GRID"
   },
   "destino-roques.info-grid.h2": {
-    "es": "10 días entre cayos y agua plana",
+    "es": "10 días entre cayos y aguas planas",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -1883,7 +1883,7 @@
     "seccion": "destino-roques · DEPORTES EN ROQUES"
   },
   "destino-roques.deportes-en-roques.p": {
-    "es": "Los Roques es un spot de <strong>agua plana</strong>, no de olas: es justo lo que lo hace el mejor sitio del mundo para aprender y para volar. Si buscas surf de olas, ese está en Choroní y Margarita.",
+    "es": "Los Roques es sobre todo un spot de <strong>aguas planas</strong>: es justo lo que lo hace el mejor sitio del mundo para aprender y para volar en kite, wing y windsurf. Pero el archipiélago da para más — hay olas de arrecife para surfear, buceo con tiburones nodriza y salidas de pesca con los pescadores de Gran Roque.",
     "de": "",
     "en": "",
     "tipo": "html",
@@ -1897,7 +1897,7 @@
     "seccion": "destino-roques · DEPORTES EN ROQUES"
   },
   "destino-roques.deportes-en-roques.p-2": {
-    "es": "Navegación en el agua plana de Francisquí y downwinders extremos hasta Cayo de Agua con lancha de apoyo privada.",
+    "es": "Navegación en las aguas planas de Francisquí y downwinders extremos hasta Cayo de Agua con lancha de apoyo privada.",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -1967,7 +1967,7 @@
     "seccion": "destino-roques · GALLERY"
   },
   "destino-roques.gallery.img-alt-2": {
-    "es": "Wingfoil sobre el agua plana de Los Roques",
+    "es": "Wingfoil sobre las aguas planas de Los Roques",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -2051,7 +2051,7 @@
     "seccion": "index · HERO"
   },
   "index.hero.p": {
-    "es": "Vive una experiencia única y memorable, donde conectas con los elementos de la naturaleza: el agua, el sol, la arena y la vida marina.<br><strong style=\"color:var(--gold);\">Revive tu esencia natural, enciende la chispa de tu alma.</strong>",
+    "es": "Vive una experiencia única y memorable, donde conectas con los elementos de la naturaleza: el agua, el sol, la arena y la vida marina.<br><strong style=\"color:var(--gold);\">Vive la mejor experiencia de tu vida.</strong>",
     "de": "",
     "en": "",
     "tipo": "html",
@@ -2352,7 +2352,7 @@
     "seccion": "index · Los Roques — experiencia aparte de 10 días"
   },
   "index.los-roques-experiencia-aparte-de-10-dias.span-4": {
-    "es": "Agua plana",
+    "es": "Aguas planas",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -3094,7 +3094,7 @@
     "seccion": "index · MICRO TIENDA (MUESTRA)"
   },
   "index.micro-tienda-muestra.p-4": {
-    "es": "El viento alisio que hace del archipiélago el mejor spot de agua plana del mundo.",
+    "es": "El viento alisio que hace del archipiélago el mejor spot de aguas planas del mundo.",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -3689,7 +3689,7 @@
     "seccion": "tienda · CAMISA 3"
   },
   "tienda.camisa-3.p": {
-    "es": "El viento alisio que hace del archipiélago el mejor spot de agua plana del mundo.",
+    "es": "El viento alisio que hace del archipiélago el mejor spot de aguas planas del mundo.",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -3953,5 +3953,47 @@
     "en": "",
     "tipo": "texto",
     "seccion": "tripulacion · CTA"
+  },
+  "destino-roques.deportes-en-roques.h3-6": {
+    "es": "Surf",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · DEPORTES EN ROQUES"
+  },
+  "destino-roques.deportes-en-roques.p-7": {
+    "es": "Olas de arrecife en los cayos más expuestos, para quienes quieren surfear además de volar con el viento.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · DEPORTES EN ROQUES"
+  },
+  "destino-roques.deportes-en-roques.h3-7": {
+    "es": "Buceo con Tiburones",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · DEPORTES EN ROQUES"
+  },
+  "destino-roques.deportes-en-roques.p-8": {
+    "es": "Snorkel y buceo guiado junto a tiburones nodriza, uno de los encuentros más buscados del archipiélago.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · DEPORTES EN ROQUES"
+  },
+  "destino-roques.deportes-en-roques.h3-8": {
+    "es": "Pesca con Locales",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · DEPORTES EN ROQUES"
+  },
+  "destino-roques.deportes-en-roques.p-9": {
+    "es": "Sal a pescar con pescadores de Gran Roque, con sus técnicas y a su ritmo de toda la vida.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · DEPORTES EN ROQUES"
   }
 }
