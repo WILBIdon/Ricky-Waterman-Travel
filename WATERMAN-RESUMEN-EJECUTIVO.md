@@ -1,4 +1,4 @@
-# Waterman Experience Tour — Resumen ejecutivo
+# Proyecto Waterman — Resumen ejecutivo
 
 **Fecha:** 2026-11-30
 **Para qué sirve:** que alguien (o una IA) que llega de cero entienda en 5 minutos qué es el proyecto, cómo se creó, cómo está conectado y en qué punto está.
