@@ -112,7 +112,7 @@ tabla existe, cuántas filas hay, y **si la clave pública puede escribir cuando
 no debería**. Esa última es la importante: es el tipo de agujero que ya tuvo
 esta web una vez.
 
-Si todo sale bien, cargar los 565 textos:
+Si todo sale bien, cargar los 571 textos:
 
 ```bash
 npm run supabase:sembrar
@@ -127,7 +127,7 @@ npm run supabase:sembrar:simular
 La siembra **no pisa traducciones** que ya estén escritas en la base. Se puede
 repetir sin miedo.
 
-Luego vuelve a correr `npm run supabase:probar`: ahora debe decir que las 565
+Luego vuelve a correr `npm run supabase:probar`: ahora debe decir que las 571
 claves cuadran.
 
 ---
@@ -144,8 +144,8 @@ que darle las mismas variables a Railway.
    - `SUPABASE_SERVICE_KEY` → la clave secreta
 4. Railway vuelve a desplegar solo.
 
-`SUPABASE_ANON_KEY` ahí no hace falta: el servidor no la usa, es solo para la
-comprobación de seguridad del paso 4.
+`SUPABASE_ANON_KEY` ahí no hace falta **para que la web lea el contenido**. Sí
+hace falta para el panel (paso 6).
 
 ---
 
@@ -168,11 +168,65 @@ Está probado: con una URL y una clave inventadas, la web sigue sirviendo.
 
 ---
 
+## Paso 6 · Activar el panel (`/admin`)
+
+El panel ya está en el código (fase 2). Está **apagado** hasta que existan las
+cuatro variables; mientras tanto `/admin` da 404 y la web no se entera. Hay que
+hacer esto **en este orden** (el orden importa por seguridad):
+
+**6.1 · Crear el usuario de Ricky, antes que nada.**
+Supabase → **Authentication** → **Users** → **Add user** → *Create new user*.
+Pon su email y una contraseña larga, y **marca "Auto Confirm User"**. El panel
+rechaza a quien no tenga el email confirmado.
+
+**6.2 · Cerrar el registro.**
+Supabase → **Authentication** → **Sign In / Providers** (en algunos paneles:
+*Providers → Email*) → desactiva **"Allow new users to sign up"**.
+Por defecto cualquiera puede registrarse. El panel ya filtra por email, pero
+cerrar el registro quita el problema de raíz. Hazlo **después** de 6.1: si
+alguien se registrara con el email de Ricky antes de que exista su cuenta, esa
+cuenta quedaría ocupada.
+
+**6.3 · Dos variables nuevas en Railway** (junto a las del paso 5):
+
+| Variable | Valor |
+|---|---|
+| `SUPABASE_ANON_KEY` | la **Publishable key** (`sb_publishable_…`). Es pública por diseño |
+| `ADMIN_EMAILS` | el email de Ricky. Varios, separados por comas |
+
+Con las cuatro puestas (`SUPABASE_URL`, `SUPABASE_SERVICE_KEY`,
+`SUPABASE_ANON_KEY`, `ADMIN_EMAILS`) Railway redespliega y aparece `/admin`.
+En el registro de arranque del servidor se lee `Panel: activo en /admin`; si
+falta alguna, dice cuál (`Panel: apagado (faltan variables: …)`).
+
+**6.4 · Entrar.** `https://ricky-waterman-travel.up.railway.app/admin`, con el
+email y la contraseña de 6.1.
+
+### Qué puede y qué no puede hacer el panel
+
+- **Sí:** editar los 571 textos en español, alemán e inglés, uno al lado del
+  otro; ver cuáles faltan por traducir; los cambios se ven al instante en la web.
+- **No:** tocar el diseño, el CSS ni la estructura de las páginas. Tampoco
+  subir fotos todavía (eso es la fase 4).
+- Si falta una traducción, la web muestra el español: nunca queda un hueco.
+- El español no puede quedar vacío (es el respaldo de los otros dos idiomas).
+- En los textos con formato solo se admite negrita, cursiva, salto de línea,
+  iconos y enlaces. Lo demás se elimina al guardar.
+
+### Si algo falla
+
+| Síntoma | Qué pasó |
+|---|---|
+| `/admin` da 404 | Falta alguna de las 4 variables. Mira el registro de arranque |
+| "Email o contraseña incorrectos" con los datos buenos | El email no está en `ADMIN_EMAILS`, o el usuario no tiene el email confirmado (en el registro del servidor aparece el motivo) |
+| "No se pudo contactar con el servicio de acceso" | El proyecto de Supabase está **en pausa**: reanúdalo |
+| "No es seguro editar" al cargar | El servidor no pudo leer la base. Casi siempre es la pausa, o el SQL del paso 3 sin ejecutar |
+| "Demasiados intentos" | 8 fallos desde la misma conexión: se desbloquea solo a los 15 minutos |
+| "Falta ejecutar el SQL" al guardar | Falta el paso 3 |
+
+---
+
 ## Y después de esto, ¿qué?
 
-Con la base cargada queda cerrada la **fase 1** del plan. Lo siguiente es la
-**fase 2: el panel** — una página con login donde Ricky edite los textos sin
-tocar el código, que es lo que convierte esto en algo que él maneja solo.
-
-Para el panel hace falta además activar **Authentication** en Supabase y crear
-su usuario. Eso lo vemos cuando lleguemos.
+La **fase 2** (el panel) queda lista con el paso 6. Siguen la **fase 3** (rutas
+`/de/ /en/ /es/` y cargar las traducciones) y la **fase 4** (fotos a Storage).

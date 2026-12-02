@@ -1,6 +1,6 @@
 # Proyecto Waterman — Resumen ejecutivo
 
-**Fecha:** 2026-11-30
+**Fecha:** 2026-12-02
 **Para qué sirve:** que alguien (o una IA) que llega de cero entienda en 5 minutos qué es el proyecto, cómo se creó, cómo está conectado y en qué punto está.
 
 ---
@@ -23,8 +23,8 @@ Web de turismo de aventura de **Ricky Waterman (Ricardo Parada, Viena)**. Vende 
 | 11 nov | 4 tareas: Los Roques, Surf, Casa Ricky, tienda de camisas. WhatsApp real. Marca de verde a azul. Foto real de Ricky (la anterior era de IA) |
 | 12 nov | Material del cliente (146 archivos, 624 MB): itinerario real, Canaima, fotos reales, logo móvil, video ligero. **Cierre de un hueco de seguridad:** el CMS viejo permitía sobrescribir contenido y subir archivos ejecutables desde internet |
 | 12-14 nov | **Plan V2** (alemán primero + panel + Supabase). **Fase 0:** cabecera y pie dejan de estar copiados en 8 archivos (plantillas Nunjucks). **Fase 1:** los 565 textos salen del HTML a `data/contenido.json` |
-| 14-15 nov | Revisión adversarial: 4 fallos reales corregidos (fuga de archivos por `%2F`, política de escritura de Supabase abierta, test de seguridad falso, caché de contenido). Publicado en producción. Soporte de las claves nuevas de Supabase (`sb_publishable_` / `sb_secret_`) |
-| 27 nov | Correcciones de contenido (Roques, Coche, Choroní, tagline). Último commit: `4f1ad1e` |
+| 14-15 nov | Revisión adversarial: 4 fallos reales corregidos (fuga de archivos por `%2F`, política de escritura de Supabase abierta, test de seguridad falso, caché de contenido). Publicado en producción. Soporte de las claves nuevas de Supabase (`sb_publishable_` / `sb_secret_`). Correcciones de contenido (Roques, Coche, Choroní, tagline): último commit de la web, `4f1ad1e` |
+| 2 dic | **Fase 2: el panel `/admin`** construido y probado en local (login con Supabase Auth, edición de los 571 textos en ES/DE/EN, saneado de HTML). Apagado en producción hasta configurarlo |
 
 ## 3. Cómo está conectado
 
@@ -52,7 +52,8 @@ Express + Nunjucks  ──►  lib/contenido.js
 
 ### Funcionando
 - Las 8 páginas en producción, con itinerario real, fotos reales, marca azul, responsive, video ligero en móvil.
-- Contenido separado del diseño (565 textos con columnas `es` / `de` / `en`).
+- Contenido separado del diseño (571 textos con columnas `es` / `de` / `en`).
+- **El panel `/admin` está en el código** (ver abajo). Probado en local contra un Supabase simulado; **no probado todavía contra el Supabase real**.
 - Servidor endurecido y revisado.
 
 ### Supabase: conectado a medias
@@ -62,14 +63,16 @@ Express + Nunjucks  ──►  lib/contenido.js
 |---|---|
 | Proyecto Supabase | Reanudado, **Healthy**. Había estado **pausado** (plan Free se pausa por inactividad) |
 | Esquema SQL (`supabase/01-esquema.sql`) | **No ejecutado** ("No migrations") → no hay tablas |
-| Los 565 textos en la base | **No sembrados** |
+| Los 571 textos en la base | **No sembrados** |
 | Variables en Railway | `SUPABASE_URL` y `SUPABASE_SERVICE_KEY` puestas; **faltaba pulsar Deploy** |
 | `.env` local con las 2 claves | No verificable desde aquí |
 
 **Consecuencia práctica:** hoy la web lee **solo del JSON del repo**. Supabase no aporta nada visible hasta que se ejecute el SQL y se siembre.
 
+### El panel `/admin`: construido, apagado
+Login con el usuario de Supabase Auth (solo los emails de `ADMIN_EMAILS`, con email confirmado), edición de textos en español / alemán / inglés lado a lado, filtro de "sin traducir", cambios visibles al instante. No toca diseño ni CSS. El HTML que se escribe se sanea (se encontró que 16 textos "de texto plano" se insertan sin escapar). Sin las 4 variables de entorno, `/admin` da 404. **Ricky no puede usarlo hasta completar los pasos de abajo.** Detalle en `AVANCES.md` (sesión 2026-12-02).
+
 ### No existe todavía
-- **El panel `/admin`** (Fase 2). No hay ruta, ni vista, ni login. Ricky no puede editar nada sin tocar código.
 - **Alemán e inglés** (Fase 3). Las columnas `de` y `en` están vacías.
 - **Fotos en Supabase Storage** (Fase 4). Siguen en `assets/` y `uploads/`.
 - **Dominio propio.** `rickywaterman.com` y `watermanexperiencetour.com` no existen; el sitio vive en la URL de Railway. `sitemap.xml` y `robots.txt` apuntan a un dominio inexistente.
@@ -77,9 +80,9 @@ Express + Nunjucks  ──►  lib/contenido.js
 ## 5. Riesgos, sin adornos
 
 1. **Railway mostraba "subscription past due".** Si no se paga, suspenden el servicio y **la web se cae**. Es lo primero a resolver.
-2. **Supabase Free se pausa por inactividad.** Mientras esté pausado, el panel futuro no podría guardar. La web seguiría con el respaldo, pero sin contenido editable. Antes de lanzar el panel conviene decidir si se paga Pro.
+2. **Supabase Free se pausa por inactividad.** Con el proyecto pausado, el panel no puede ni entrar ni guardar (el login va contra Supabase). La web seguiría con el respaldo, pero sin contenido editable. Antes de dárselo a Ricky conviene decidir si se paga Pro.
 3. **Traducción al alemán:** son ~9.200 palabras. La bio de Ricky y los textos de destino (~2.000 palabras) necesitan **traductor nativo**; la traducción automática ahí resta credibilidad justo donde se vende.
-4. **Deuda de seguridad al llegar el panel:** 81 de las 565 claves son HTML insertado con `| safe`. Hay que sanear al guardar, o quien entre al panel podrá inyectar un `<script>`.
+4. **Seguridad del panel — resuelto en código, falta una acción tuya:** el HTML se sanea al guardar (97 claves, no solo las 81 de tipo html). Pero hay que **cerrar el registro abierto de Supabase** y crear antes el usuario de Ricky (paso 6 de `SUPABASE-PASOS.md`).
 5. **RGPD:** toda la web empuja a WhatsApp. En la UE puede ser un problema. Decisión legal de Ricky; que lo revise un asesor austriaco.
 
 ## 6. Pendientes del cliente (Ricky)
@@ -96,12 +99,12 @@ Express + Nunjucks  ──►  lib/contenido.js
 ## 7. Siguiente paso, en orden
 
 1. **Pagar Railway** (si no, lo demás no sirve).
-2. **Deploy** en Railway para aplicar las variables de Supabase.
-3. **Supabase → SQL Editor:** pegar `supabase/01-esquema.sql` → Run.
-4. **`.env` local** con las dos claves → `npm run supabase:probar` → `npm run supabase:sembrar` (565/565).
-5. **Fase 2:** activar Authentication en Supabase, crear el usuario de Ricky, construir `/admin` (editar contenido, no diseño) y sanear el HTML al guardar.
+2. **Supabase → SQL Editor:** pegar `supabase/01-esquema.sql` → Run.
+3. **`.env` local** con las dos claves → `npm run supabase:probar` → `npm run supabase:sembrar` (571/571).
+4. **Activar el panel** (paso 6 de `SUPABASE-PASOS.md`), en este orden: crear el usuario de Ricky con el email confirmado → cerrar el registro en Supabase → en Railway añadir `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SUPABASE_ANON_KEY` y `ADMIN_EMAILS` → Deploy.
+5. **Probar el panel real** entrando en `/admin`. Es la primera vez que corre contra el Supabase de verdad; dos supuestos están anotados en `AVANCES.md`.
 6. **Fase 3:** rutas `/de/ /en/ /es/`, `hreflang`, traducciones. Necesita dominio y traductor.
-7. **Fase 4:** fotos a Storage.
+7. **Fase 4:** fotos a Storage (y subida de fotos desde el panel).
 
 ## 8. Dónde mirar
 
@@ -110,7 +113,7 @@ Express + Nunjucks  ──►  lib/contenido.js
 | `AVANCES.md` | Diario detallado de cada sesión (es el más al día) |
 | `PLAN-V2-MULTIIDIOMA.md` | Plan de las fases 0-4 y por qué esta arquitectura |
 | `PLAN.md` | Lista de tareas del cliente y fallos conocidos |
-| `SUPABASE-PASOS.md` | Los 5 pasos para conectar Supabase |
+| `SUPABASE-PASOS.md` | Los pasos para conectar Supabase y activar el panel (paso 6) |
 | `PARA-RICKY.md` | Mensaje listo para mandarle a Ricky con lo que falta |
 | `ESTRUCTURA-WEB.md` | **Desactualizado** (habla de 6 páginas y del CMS viejo como si siguiera ahí). Úsalo solo como contexto histórico |
 

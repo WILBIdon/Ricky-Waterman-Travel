@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel Waterman</title>
+  <link rel="stylesheet" href="/admin/app.css">
+</head>
+<body>
+
+  <main id="vista-carga" class="centrado">
+    <p class="suave">Cargando…</p>
+  </main>
+
+  <main id="vista-login" class="centrado" hidden>
+    <form id="form-login" class="tarjeta login" novalidate>
+      <h1>Panel Waterman</h1>
+      <p class="suave">Acceso para editar los textos de la web.</p>
+      <label>Email
+        <input type="email" name="email" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <p id="error-login" class="error" role="alert"></p>
+      <button class="boton" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <div id="vista-panel" hidden>
+    <header class="barra">
+      <strong>Panel Waterman</strong>
+      <span class="barra-derecha">
+        <span id="usuario" class="suave-claro"></span>
+        <button id="salir" class="boton boton-claro" type="button">Salir</button>
+      </span>
+    </header>
+
+    <section class="herramientas">
+      <label>Página
+        <select id="filtro-pagina"></select>
+      </label>
+      <label class="crece">Buscar
+        <input id="filtro-texto" type="search" placeholder="Palabra o frase…" autocomplete="off">
+      </label>
+      <label class="casilla">
+        <input id="filtro-faltan" type="checkbox"> Solo sin traducir
+      </label>
+    </section>
+
+    <p id="resumen" class="resumen" aria-live="polite"></p>
+    <p id="aviso-panel" class="error aviso-panel" role="alert" hidden></p>
+
+    <div id="lista"></div>
+
+    <div id="barra-pendientes" class="pendientes" hidden>
+      <span id="texto-pendientes"></span>
+    </div>
+  </div>
+
+  <script src="/admin/app.js"></script>
+</body>
+</html>

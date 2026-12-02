@@ -626,3 +626,140 @@ sirviendo del repo, servidor real en 200 y el bypass `%2F` en 404.
 cada bloque, qué clave va en qué variable, el icono de copiar (importante,
 por lo del truncado), qué hacer con el aviso de las claves antiguas, y cómo
 revocar la secreta si se filtra.
+
+---
+
+# Sesión 2026-12-02 · Fase 2 del Plan V2: el panel `/admin`
+
+## Lo que se hizo
+
+Ricky ya puede editar los textos de la web sin tocar código. El panel está
+**construido y probado en local contra un Supabase simulado**; está apagado en
+producción hasta que se pongan dos variables nuevas (ver `SUPABASE-PASOS.md`,
+paso 6).
+
+| Archivo | Para qué |
+|---|---|
+| `lib/admin.js` | Rutas del panel: login, sesión, listar y guardar |
+| `lib/sanitizar.js` | Saneado del HTML que se escribe desde el panel |
+| `admin/index.html`, `app.js`, `app.css` | La interfaz (sin dependencias, compatible con CSP estricta) |
+| `lib/contenido.js` | Nuevo `guardar()` (upsert) y `lecturaAlDia()` |
+| `lib/supabase-rest.js` | Nuevo `subirFilas()` |
+| `server.js` | Monta `/admin` antes del filtro de archivos; `trust proxy`; manejador de errores |
+| `package.json` | Dependencia nueva: `sanitize-html` |
+
+## Cómo funciona
+
+- **Login:** email y contraseña del usuario creado en Supabase Auth. El servidor
+  los comprueba contra Supabase y **no guarda ni la contraseña ni los tokens**.
+  Entrega una cookie firmada (HttpOnly, SameSite=Strict, 8 h); la firma sale de
+  la clave secreta que ya existe, sin un secreto nuevo.
+- **Quién entra:** solo los emails de `ADMIN_EMAILS` **y** con el email
+  confirmado en Supabase. Cualquier otro usuario de Supabase, aunque exista,
+  recibe el mismo mensaje que una contraseña mala (no se revela quién está
+  autorizado). 8 fallos desde una IP bloquean 15 minutos.
+- **Quién escribe:** solo el servidor, con la clave secreta. El navegador nunca
+  habla con Supabase.
+- **Apagado por defecto:** si falta cualquiera de `SUPABASE_URL`,
+  `SUPABASE_SERVICE_KEY`, `SUPABASE_ANON_KEY` o `ADMIN_EMAILS`, `/admin` da 404.
+- **Guardar:** upsert solo de las columnas que cambiaron, no un PATCH (si la
+  fila aún no existe en la base, un PATCH no toca nada y responde 2xx: la
+  edición se perdería sin avisar). Editar solo el alemán no pisa un español que
+  otra pestaña acabe de guardar. Tras guardar se refresca la caché y el cambio
+  se ve al instante en la web.
+
+## Hallazgo importante: el tipo de la base no sirve para decidir qué sanear
+
+La deuda anotada en la fase 1 decía que había que sanear las 81 claves `html`.
+**No bastaba.** Cruzando las plantillas con la base se vio que **16 claves
+marcadas como `texto` se insertan igualmente con `| safe`** (p. ej.
+`comun.footer.p-2`, varias de la micro tienda). Si el panel solo hubiera
+saneado el tipo `html`, esas 16 habrían sido un agujero: quien entrara al panel
+podía meter un `<script>` y ejecutarlo en el navegador de todos los visitantes.
+
+`lib/sanitizar.js` lee de las propias plantillas qué claves van sin escapar y
+sanea esas (97 en total) más las de tipo `html`. Si una plantilla cambia, el
+saneado la sigue solo.
+
+Solo se admite: negrita, cursiva, salto de línea, `span`/`small` con color,
+iconos Font Awesome y enlaces (`http`, `https`, `mailto`, `tel` y relativos).
+Probado con 22 ataques (`<script>`, `onerror`, `javascript:` con tabulador y con
+entidades, `data:`, `//host`, `style` con `url()` o `position:fixed`,
+`<iframe>`, `<form>`, `<base>`…): todos neutralizados. Los 97 textos reales de
+la web **no pierden ningún formato** al pasar por el saneador.
+
+## Otras decisiones
+
+- **El panel se niega a editar si la última lectura de Supabase falló.** Sin
+  esa lectura, la caché podría ser solo el respaldo del repo, y guardar encima
+  de textos que en la base están más nuevos los pisaría sin que nadie lo notara.
+- **El español no puede quedar vacío** (es el respaldo de los otros dos idiomas).
+  El alemán y el inglés sí: vuelven a "sin traducir" y la web muestra el español.
+- **Solo se editan claves que ya existen.** El panel no crea filas inventadas.
+- **Anti-CSRF:** además de SameSite=Strict, las peticiones que escriben exigen
+  la cabecera `X-Admin: 1` y JSON; una web ajena no puede mandarlas.
+- **`/api/sesion` responde 200 con `ok:false`** sin sesión, no 401: preguntar si
+  hay sesión no es un error y llenaba la consola de 401 en cada visita.
+- **Manejador de errores global** en `server.js`: un JSON mal formado en
+  cualquier POST hacía que Express devolviera el rastro interno del error
+  (rutas de archivos del servidor) cuando `NODE_ENV` no es `production`.
+
+## Dependencias
+
+`npm audit` marcaba 3 avisos en producción, todos de Express (`body-parser`
+alta, `proxy-addr` crítica —suplantación de IP, que afecta al cálculo de IP del
+límite de intentos—, `qs` moderada). Se aplicó `npm audit fix` **sin forzar
+cambios mayores** (Express 4.22.3): ahora **0 vulnerabilidades** en producción.
+`npm ci --omit=dev`, como lo hace el Dockerfile, funciona con el lock nuevo.
+
+## Verificado
+
+Contra un Supabase simulado que replica la pasarela real (rechaza claves nuevas
+mandadas como Bearer), PostgREST (Range, upsert que solo toca las columnas
+enviadas, CHECK de tipo) y GoTrue:
+
+- **API, 84 comprobaciones:** login (contraseña mala, usuario válido pero no
+  administrador, email sin confirmar, anti-CSRF, JSON roto sin rastro interno),
+  cookie (HttpOnly/SameSite, caducada, firma falsa, cuerpo cambiado, email fuera
+  de `ADMIN_EMAILS`), guardado (idiomas por separado, español vacío, clave
+  inexistente o con inyección, 4001 caracteres, NUL), saneado sobre claves `html`
+  y sobre claves `texto` con `| safe`, escape de las de texto plano, Supabase
+  caído / sin tabla / Auth caído o limitado, límite de intentos (el noveno
+  intento con la contraseña buena también se bloquea), `/lib`, `/server.js`,
+  `/data`, `/.env` y variantes con `%2F` y `%2e%2e` en 404, y las 8 páginas
+  públicas en 200 en todo momento.
+- **Navegador (Playwright), 30 comprobaciones:** login, filtros, edición,
+  guardado, español vacío, HTML malicioso (no se ejecuta nada ni en el panel ni
+  en la web), aviso al cambiar de filtro con cambios sin guardar, móvil de 375 px
+  sin desborde, salir, y **cero errores de consola, CSP incluida**.
+- **Panel apagado** (sin `ADMIN_EMAILS`): `/admin`, `/admin/app.js` y
+  `/admin/api/sesion` dan 404; la web pública sigue en 200.
+
+## Lo que NO se pudo comprobar
+
+**Nada se ha probado contra el Supabase real**: el SQL sigue sin ejecutarse y no
+hay claves en esta máquina. Dos supuestos descansan en el comportamiento
+documentado de Supabase y se verán la primera vez que alguien entre:
+
+1. Que la respuesta de `POST /auth/v1/token` incluye `user.email_confirmed_at`
+   (o `confirmed_at`). Si no, el login fallaría con "Email o contraseña
+   incorrectos" aunque sean buenos; el registro del servidor dice el motivo.
+2. Que Railway pone un solo proxy delante (`trust proxy` = 1). Si hubiera dos,
+   el límite de intentos agruparía a todos los visitantes en una IP.
+
+## Cifras
+
+`data/contenido.json` tiene **571 claves**, no 565 como decían los documentos:
+las seis nuevas (deportes de Los Roques) llegaron con el commit `4f1ad1e` del 15-nov.
+`SUPABASE-PASOS.md` ya lo dice bien; las entradas antiguas de este diario se
+dejan como estaban, por ser histórico.
+
+## Pendiente (lo tiene que hacer una persona)
+
+1. Pagar Railway (avisaba "subscription past due").
+2. Supabase: ejecutar `supabase/01-esquema.sql`.
+3. `npm run supabase:probar` y `npm run supabase:sembrar` con el `.env` local.
+4. Pasos 5 y 6 de `SUPABASE-PASOS.md`: variables en Railway, usuario de Ricky,
+   cerrar el registro.
+5. Decidir el plan de Supabase: el Free se pausa por inactividad, y con el
+   proyecto en pausa el panel no puede ni entrar ni guardar.

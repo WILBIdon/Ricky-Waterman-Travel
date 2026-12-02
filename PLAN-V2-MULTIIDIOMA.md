@@ -195,9 +195,15 @@ Los **565 bloques de texto** de las 8 páginas (4.699 palabras) salieron de las 
 
 ⚠️ **Para la fase 2:** 81 de las 565 claves son de tipo `html` y se insertan con `| safe`. En cuanto el panel permita escribirlas, hay que **sanear en la escritura**: si no, quien entre al panel puede inyectar un `<script>` en la web.
 
-### Fase 2 · El panel
-Login con Supabase Auth, pantalla de edición, subida de imágenes a Storage.
+### Fase 2 · El panel — ✅ **HECHA en local (2026-12-02)**, falta activarla
+Login con Supabase Auth y pantalla de edición de los textos en los tres idiomas, lado a lado, con filtro de "sin traducir". Código en `lib/admin.js`, `lib/sanitizar.js` y `admin/`. Apagado en producción hasta que existan `SUPABASE_ANON_KEY` y `ADMIN_EMAILS` en Railway (guía: `SUPABASE-PASOS.md`, paso 6). Probado contra un Supabase simulado; **sin probar aún contra el real**.
 *A partir de aquí Ricky puede cambiar textos sin ti.*
+
+**Recortes respecto al plan original, a propósito:**
+- **Subida de imágenes: no está.** Se hace con la fase 4 (Storage), que es donde el plan las lleva. Subirlas antes a `uploads/` dependería de que Railway tenga un volumen persistente montado ahí (en el panel de Railway aparece uno, `ricky-waterman-travel-volume`, pero no se ha verificado dónde está montado), y habría que rehacerlo en la fase 4.
+- **Activar/desactivar secciones y editar el número de WhatsApp: no están.** El WhatsApp es una constante en `render.js` y las secciones están en las plantillas, no en la base; moverlos es un cambio aparte.
+
+**La deuda del saneado de HTML, resuelta (y más grande de lo anotado):** no eran 81 claves, eran **97**. 16 claves marcadas como `texto` se insertan con `| safe` en las plantillas. `lib/sanitizar.js` lee de las plantillas qué claves van sin escapar en vez de fiarse de la columna `tipo`.
 
 ### Fase 3 · Los tres idiomas
 Rutas por idioma, selector, `hreflang`, sitemap ampliado, detección del idioma del navegador. Cargar las traducciones.

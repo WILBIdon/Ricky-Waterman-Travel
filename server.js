@@ -25,8 +25,18 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const CMS_ACTIVO = ADMIN_TOKEN.length >= 20;
 
 app.disable('x-powered-by');
+// Detrás del proxy de Railway: sin esto req.ip sería siempre el del proxy (el
+// límite de intentos del login bloquearía a todos a la vez) y req.secure
+// siempre falso (la cookie del panel saldría sin Secure).
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+
+/* PANEL DE ADMINISTRACIÓN (Fase 2). Va ANTES del filtro de archivos públicos,
+   que daría 404 a /admin. Si falta alguna variable de entorno, no se monta y
+   /admin responde 404 como cualquier ruta inexistente. */
+const panel = require('./lib/admin');
+if (panel.activo) app.use('/admin', panel.router);
 
 // Directorios
 const DATA_DIR = path.join(__dirname, 'data');
@@ -266,9 +276,22 @@ app.use((req, res) => {
     res.status(404).type('html').send(render('index'));
 });
 
+// Sin esto, un JSON mal formado en un POST hace que Express responda con el
+// rastro interno del error (rutas de archivos del servidor) cuando NODE_ENV
+// no es "production".
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    const estado = err.status && err.status >= 400 && err.status < 500 ? err.status : 500;
+    if (estado === 500) console.error('Error no controlado:', err);
+    res.status(estado).type('text').send(estado === 500 ? 'Error del servidor' : 'Petición no válida');
+});
+
 app.listen(PORT, () => {
     console.log('================================================');
     console.log(`🚀 Waterman Experience en el puerto ${PORT}`);
+    console.log(panel.activo
+        ? '🛠️  Panel: activo en /admin'
+        : `🛠️  Panel: apagado (faltan variables: ${panel.faltan.join(', ')})`);
     console.log(`🔒 CMS: ${CMS_ACTIVO ? 'activo (protegido con ADMIN_TOKEN)' : 'desactivado — defina ADMIN_TOKEN para habilitarlo'}`);
     console.log('================================================');
 });
