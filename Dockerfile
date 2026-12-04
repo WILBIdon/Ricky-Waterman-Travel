@@ -9,8 +9,10 @@ RUN npm ci --omit=dev
 # Copiar el resto de la aplicación
 COPY . .
 
-# Asegurar que existan los directorios que server.js escribe en runtime
-RUN mkdir -p data/backups uploads
+# El servidor ya no escribe nada en disco (los textos y las fotos viven en
+# Supabase), así que corre sin privilegios: si alguien lograra ejecutar algo
+# dentro del contenedor, no es root y no puede modificar el código.
+USER node
 
 # Railway inyecta PORT en runtime; server.js lo lee con process.env.PORT
 CMD ["node", "server.js"]
