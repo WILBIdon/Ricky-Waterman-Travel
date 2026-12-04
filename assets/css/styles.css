@@ -2372,18 +2372,20 @@ footer {
    Solo aparece si el video no arrancó solo (ahorro de datos, "reducir
    movimiento", modo de bajo consumo). Va en el flujo de la portada, justo
    encima del texto: abajo del todo lo tapaban las barras del navegador del
-   móvil, y en un lugar fijo se montaba sobre el texto en pantallas pequeñas. */
+   móvil, y en un lugar fijo se montaba sobre el texto en pantallas pequeñas.
+   Discreto: 50 px (por encima de los 44 px mínimos para el dedo), cristal
+   oscuro con trazo fino dorado. */
 .hero-play {
   position: relative;
   align-self: flex-start;
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   flex: none;
   z-index: 3;
-  width: 68px;
-  height: 68px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  background: rgba(9, 29, 48, 0.6);
+  border: 1.5px solid rgba(255, 200, 87, 0.85);
+  background: rgba(9, 29, 48, 0.4);
   backdrop-filter: blur(4px);
   cursor: pointer;
   display: flex;
@@ -2392,14 +2394,14 @@ footer {
   transition: background 0.2s, transform 0.2s;
 }
 .hero-play[hidden] { display: none; }
-.hero-play:hover { background: rgba(34, 181, 216, 0.55); transform: scale(1.06); }
+.hero-play:hover { background: rgba(255, 200, 87, 0.22); transform: scale(1.06); }
 .hero-play span {
   width: 0;
   height: 0;
-  margin-left: 5px;
+  margin-left: 3px;
   border-style: solid;
-  border-width: 12px 0 12px 19px;
-  border-color: transparent transparent transparent #fff;
+  border-width: 8px 0 8px 13px;
+  border-color: transparent transparent transparent var(--gold);
 }
 .hero-play:focus-visible { outline: 3px solid var(--gold, #ffc857); outline-offset: 3px; }
 

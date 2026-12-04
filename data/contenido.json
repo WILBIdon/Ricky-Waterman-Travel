@@ -3710,9 +3710,9 @@
     "seccion": "destinos · Los Roques"
   },
   "destinos.roques.p": {
-    "es": "Una experiencia aparte del tour de 15 días: <strong>Europa → Los Roques → Europa</strong>, con salidas en cualquier momento del año. Aguas totalmente planas, viento alisio y cayos desiertos.",
-    "de": "Ein Erlebnis abseits der 15-Tage-Tour: <strong>Europa → Los Roques → Europa</strong>, mit Abreisen zu jeder Zeit des Jahres. Völlig flaches Wasser, Passatwind und menschenleere Sandinseln.",
-    "en": "An experience apart from the 15-day tour: <strong>Europe → Los Roques → Europe</strong>, with departures at any time of year. Completely flat water, trade wind and deserted cays.",
+    "es": "Una experiencia única, con salidas en cualquier momento del año: <strong>Europa → Los Roques → Europa</strong>. Aguas totalmente planas, viento alisio y cayos desiertos.",
+    "de": "Ein einzigartiges Erlebnis mit Abreisen zu jeder Zeit des Jahres: <strong>Europa → Los Roques → Europa</strong>. Völlig flaches Wasser, Passatwind und menschenleere Sandinseln.",
+    "en": "A one-of-a-kind experience, with departures at any time of year: <strong>Europe → Los Roques → Europe</strong>. Completely flat water, trade wind and deserted cays.",
     "tipo": "html",
     "seccion": "destinos · Los Roques"
   },
@@ -3773,9 +3773,9 @@
     "seccion": "index · Aviso de destinos"
   },
   "index.destinos-aviso.p": {
-    "es": "Un tour de 15 días y cada destino por separado. Descubre tres caras de Venezuela: ciudad, naturaleza y Caribe.",
-    "de": "Eine 15-Tage-Tour und jedes Reiseziel einzeln. Entdecke drei Gesichter Venezuelas: Stadt, Natur und Karibik.",
-    "en": "A 15-day tour and each destination on its own. Discover three faces of Venezuela: city, nature and the Caribbean.",
+    "es": "Un recorrido de 15 días por Choroní, Margarita e Isla de Coche, y dos destinos más que te esperan: Caracas y Los Roques. Descubre tres caras de Venezuela: ciudad, naturaleza y Caribe.",
+    "de": "Eine 15-Tage-Reise durch Choroní, Margarita und die Isla de Coche – und zwei weitere Reiseziele, die auf dich warten: Caracas und Los Roques. Entdecke drei Gesichter Venezuelas: Stadt, Natur und Karibik.",
+    "en": "A 15-day journey through Choroní, Margarita and Isla de Coche, and two more destinations waiting for you: Caracas and Los Roques. Discover three faces of Venezuela: city, nature and the Caribbean.",
     "tipo": "texto",
     "seccion": "index · Aviso de destinos"
   },
@@ -3843,9 +3843,9 @@
     "seccion": "destinos · Metadatos (SEO)"
   },
   "destinos.meta.descripcion": {
-    "es": "Tour de 15 días por Choroní, Margarita e Isla de Coche con vuelos incluidos, y cada destino por separado: Caracas, Choroní, Margarita, Coche y Los Roques.",
-    "de": "15-Tage-Tour durch Choroní, Margarita und die Isla de Coche mit Flügen – dazu Caracas, Los Roques und bald Canaima einzeln. Reisen ab ca. € 2.580 pro Person.",
-    "en": "15-day tour through Choroní, Margarita and Isla de Coche with flights – plus Caracas, Los Roques and soon Canaima on their own. Trips from about €2,580.",
+    "es": "Tour de 15 días por Choroní, Margarita e Isla de Coche con vuelos incluidos, y viajes a Caracas, Choroní, Margarita, Coche y Los Roques.",
+    "de": "15-Tage-Tour durch Choroní, Margarita und die Isla de Coche mit Flügen – dazu Reiseziele wie Caracas, Los Roques und bald auch Canaima. Reisen ab ca. € 2.580 pro Person.",
+    "en": "15-day tour through Choroní, Margarita and Isla de Coche with flights – plus destinations like Caracas, Los Roques and, soon, Canaima. Trips from about €2,580.",
     "tipo": "texto",
     "seccion": "destinos · Metadatos (SEO)"
   },
@@ -4116,16 +4116,16 @@
     "seccion": "destinos · Más destinos"
   },
   "destinos.mas.h2": {
-    "es": "Y cada destino,<br>por separado",
-    "de": "Und jedes Reiseziel<br>einzeln",
-    "en": "And each destination<br>on its own",
+    "es": "Elige el destino<br>que te llama",
+    "de": "Wähle das Reiseziel,<br>das dich ruft",
+    "en": "Choose the destination<br>that calls to you",
     "tipo": "html",
     "seccion": "destinos · Más destinos"
   },
   "destinos.mas.p": {
-    "es": "Cada destino es también un viaje independiente. Elige el tuyo.",
-    "de": "Jedes Reiseziel ist auch eine eigenständige Reise. Such dir deine aus.",
-    "en": "Each destination is also a stand-alone trip. Choose yours.",
+    "es": "Caracas, Choroní, Margarita, Isla de Coche y Los Roques: cada uno con su propia magia. Elige el tuyo.",
+    "de": "Caracas, Choroní, Margarita, Isla de Coche und Los Roques: jedes mit seiner ganz eigenen Magie. Such dir deines aus.",
+    "en": "Caracas, Choroní, Margarita, Isla de Coche and Los Roques: each with its own magic. Find yours.",
     "tipo": "texto",
     "seccion": "destinos · Más destinos"
   },
@@ -5712,9 +5712,9 @@
     "seccion": "index · Preguntas frecuentes"
   },
   "index.faq.respuesta": {
-    "es": "Una agencia de viajes de aventura y deportes acuáticos en el Caribe venezolano, fundada por Ricky Waterman (Ricardo Parada), con base en Austria. Ofrece un tour de 15 días por Choroní, Margarita e Isla de Coche, y viajes por separado a Caracas, Choroní, Margarita, Isla de Coche y Los Roques.",
-    "de": "Ein Reisebüro für Abenteuer- und Wassersportreisen in der venezolanischen Karibik, gegründet von Ricky Waterman (Ricardo Parada), mit Sitz in Österreich. Es bietet eine 15-Tage-Tour durch Choroní, Margarita und die Isla de Coche sowie einzelne Reisen nach Caracas, Choroní, Margarita, Isla de Coche und Los Roques an.",
-    "en": "A travel agency for adventure and water sports trips in the Venezuelan Caribbean, founded by Ricky Waterman (Ricardo Parada) and based in Austria. It offers a 15-day tour through Choroní, Margarita and Isla de Coche, and separate trips to Caracas, Choroní, Margarita, Isla de Coche and Los Roques.",
+    "es": "Una agencia de viajes de aventura y deportes acuáticos en el Caribe venezolano, fundada por Ricky Waterman (Ricardo Parada), con base en Austria. Ofrece un tour de 15 días por Choroní, Margarita e Isla de Coche, y viajes a Caracas, Choroní, Margarita, Isla de Coche y Los Roques, para vivir cada destino a tu ritmo.",
+    "de": "Ein Reisebüro für Abenteuer- und Wassersportreisen in der venezolanischen Karibik, gegründet von Ricky Waterman (Ricardo Parada), mit Sitz in Österreich. Es bietet eine 15-Tage-Tour durch Choroní, Margarita und die Isla de Coche sowie Reisen nach Caracas, Choroní, Margarita, Isla de Coche und Los Roques an, um jedes Reiseziel in deinem eigenen Tempo zu erleben.",
+    "en": "A travel agency for adventure and water sports trips in the Venezuelan Caribbean, founded by Ricky Waterman (Ricardo Parada) and based in Austria. It offers a 15-day tour through Choroní, Margarita and Isla de Coche, and trips to Caracas, Choroní, Margarita, Isla de Coche and Los Roques, to enjoy each destination at your own pace.",
     "tipo": "texto",
     "seccion": "index · Preguntas frecuentes"
   },
@@ -5740,9 +5740,9 @@
     "seccion": "index · Preguntas frecuentes"
   },
   "index.faq.respuesta-3": {
-    "es": "El tour de 15 días cuesta US$4.390 por persona (≈ €4.050), con vuelos incluidos (precio de lanzamiento). Choroní, Margarita e Isla de Coche, por separado y con 7 noches: desde US$2.800, US$2.790 y US$2.990 por persona, vuelos incluidos. Los Roques, 10 días: US$6.900 (≈ €6.370).",
-    "de": "Die 15-Tage-Tour kostet US$ 4.390 pro Person (≈ € 4.050), Flüge inklusive (Einführungspreis). Choroní, Margarita und Isla de Coche einzeln mit 7 Nächten: ab US$ 2.800, US$ 2.790 bzw. US$ 2.990 pro Person, Flüge inklusive. Los Roques, 10 Tage: US$ 6.900 (≈ € 6.370).",
-    "en": "The 15-day tour costs US$4,390 per person (≈ €4,050), flights included (launch price). Choroní, Margarita and Isla de Coche on their own, 7 nights each: from US$2,800, US$2,790 and US$2,990 per person, flights included. Los Roques, 10 days: US$6,900 (≈ €6,370).",
+    "es": "El tour de 15 días cuesta US$4.390 por persona (≈ €4.050), con vuelos incluidos (precio de lanzamiento). Choroní, Margarita e Isla de Coche, en viajes de 7 noches: desde US$2.800, US$2.790 y US$2.990 por persona, vuelos incluidos. Los Roques, 10 días: US$6.900 (≈ €6.370).",
+    "de": "Die 15-Tage-Tour kostet US$ 4.390 pro Person (≈ € 4.050), Flüge inklusive (Einführungspreis). Choroní, Margarita und Isla de Coche mit jeweils 7 Nächten: ab US$ 2.800, US$ 2.790 bzw. US$ 2.990 pro Person, Flüge inklusive. Los Roques, 10 Tage: US$ 6.900 (≈ € 6.370).",
+    "en": "The 15-day tour costs US$4,390 per person (≈ €4,050), flights included (launch price). Choroní, Margarita and Isla de Coche, 7 nights each: from US$2,800, US$2,790 and US$2,990 per person, flights included. Los Roques, 10 days: US$6,900 (≈ €6,370).",
     "tipo": "texto",
     "seccion": "index · Preguntas frecuentes"
   },

@@ -952,6 +952,11 @@ Fuentes e iconos propios (sin Google Fonts ni Font Awesome), compresión brotli/
 - Verificado en producción con iPhone 13 y Pixel 5 emulados (normal y con movimiento reducido) en los 3 idiomas.
 - **Aviso honesto:** los logos de lettering se recrearon a partir de `assets/logo.png` porque los archivos enviados no llegaron como ficheros. Si quieres usar tus originales, súbelos a `assets/` con esos mismos nombres (`logo-movil-blanco.webp` y `logo-movil-turquesa.webp`, cuadrados y con fondo transparente).
 
+## 7 · Retoque de textos y botón de reproducir (a petición del dueño)
+- Se quitó la idea de «destinos por separado / einzeln / on its own» y se nombran los destinos, con un tono más cálido: bloque «Conoce nuestros destinos» del Inicio, bloque «Más destinos» de Tours y Destinos (ahora «Elige el destino que te llama»), la descripción para Google, la frase de Los Roques y 2 preguntas frecuentes. Es/de/en. Cambios mínimos: la estructura y el resto de textos no se tocaron.
+- Botón de reproducir del vídeo: 50 px (antes 68), cristal oscuro con trazo fino dorado.
+- Pendiente de decisión del dueño: hay otros textos del sitio redactados de forma literal; se puede hacer una pasada de revisión de tono página por página.
+
 ## Límites
 - Respaldo en el Supabase **real** (verificado tras el despliegue): el almacén `respaldos` se creó privado, subió la primera copia (110 KB) y su simulación de restauración la leyó bien. Sin ejecutar: `restaurar.js --aplicar` y el borrado de copias viejas (solo probados contra el Supabase simulado).
 - Alemán e inglés siguen sin revisión de una persona nativa.
