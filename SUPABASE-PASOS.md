@@ -207,9 +207,12 @@ email y la contraseña de 6.1.
 - **Textos:** editar los 571 textos en español, alemán e inglés. Se ven con su
   formato (negrita, colores, iconos) y **sin código**: solo se tocan las palabras.
   Se ve cuáles faltan por traducir, y los cambios aparecen al instante en la web.
-- **Fotos:** cambiar cualquiera de las 47 fotos de la web. Se elige el archivo, se
-  ve cómo queda y se confirma. El navegador la reduce y la pasa a WebP antes de
-  subirla. Se puede volver a la original con un botón. Las fotos nuevas se guardan
+- **Fotos:** cambiar cualquiera de las 47 fotos de la web. Se elige el archivo y
+  se **encuadra**: el recuadro tiene la forma que esa foto tiene en la web (cuadrada,
+  panorámica o vertical), así que siempre encaja. Se mueve y se hace zoom; después
+  se ve cómo queda y se confirma. El tamaño y el peso se ajustan solos (WebP, máximo
+  1920 px, unos 450 KB). Se rechazan archivos que no son foto o demasiado pequeños
+  (menos de 400 px). Se puede volver a la original con un botón. Las fotos nuevas se guardan
   en Supabase Storage (almacén `medios`, que se crea solo la primera vez).
   Las descripciones de las fotos (`alt`) son textos normales: están en la pestaña
   Textos, en los tres idiomas.

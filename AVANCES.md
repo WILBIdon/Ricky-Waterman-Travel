@@ -781,7 +781,8 @@ Al pasar el panel a `main`, la web pública estuvo **caída unos 8-10 minutos** 
 | Archivo | Para qué |
 |---|---|
 | `admin/editor.js` (nuevo) | Editor visual: negrita/cursiva/enlace con botones; iconos como pieza; pegar solo texto; Intro = `<br>` |
-| `admin/fotos.js` (nuevo) | Pestaña de fotos: elegir, reducir y pasar a WebP en el navegador, vista previa, subir, volver a la original, arrastrar y soltar |
+| `admin/fotos.js` (nuevo) | Pestaña de fotos: elegir, encuadrar, vista previa, subir, volver a la original, arrastrar y soltar |
+| `admin/recorte.js` (nuevo) | Micro editor de fotos: recuadro con la forma que la foto tiene en la web, mover y zoom, salida estándar (WebP, ≤1920 px, ~450 KB) |
 | `admin/app.js`, `app.css`, `index.html` | Rehechos: páginas con progreso, nombres en español, borradores, "Guardar todo", traducciones plegables, móvil |
 | `lib/medios.js` (nuevo) | Inventario de fotos (se lee de las plantillas), Storage, sustitución al servir |
 | `lib/admin.js` | Rutas `GET/PUT/DELETE /api/medios`; CSP deja ver Supabase y `blob:` |
@@ -795,16 +796,28 @@ Al pasar el panel a `main`, la web pública estuvo **caída unos 8-10 minutos** 
 - El bucket `medios` (público, solo imágenes) se creó en el Supabase real el 2026-12-04 al probar la API de Storage; el código también lo crea solo si falta. La tabla `medios` ya venía en `supabase/01-esquema.sql`: **no hace falta SQL nuevo**.
 - Las descripciones (`alt`) ya eran textos del panel en 3 idiomas: no se duplicaron.
 
+## Editor de encuadre (micro editor de fotos)
+Pedido por el cliente: "estandarizar todas para que no se pueda subir cosas erradas, que se recorte y se vuelva web al subir".
+
+**Decisión que se aparta de lo pedido, con motivo:** *no* se fuerza 1:1 a todas. De las 47 fotos de la web solo **9 son cuadradas**; hay 20 verticales, 6 en 16:9 y varias panorámicas ~3:1 (cabeceras). Forzar un cuadrado deformaría o cortaría las cabeceras. En su lugar, el recuadro **toma la forma que esa foto tiene en la web** (se mide al cargar la miniatura): panorámica → recuadro panorámico, cuadrada → cuadrado, vertical → vertical. Así sigue siendo imposible subir una forma equivocada.
+
+- Se elige el archivo → se abre una ventana "Ajusta la foto" con el recuadro; se arrastra la foto, zoom con deslizador, rueda o teclas `+`/`-`, flechas para mover, "Centrar", Esc cancela.
+- Aviso si la zona elegida mide menos de 1000 px de lado largo ("puede verse borrosa").
+- Se rechaza **antes** de abrir el editor: archivos que no son JPG/PNG/WebP, ilegibles o con el lado largo < 400 px, con el motivo y las medidas.
+- La salida es siempre **WebP**, lado largo ≤ **1920 px**, peso objetivo **≤ 450 KB** (baja calidad y tamaño por pasos hasta lograrlo). Muestra "Así quedaría", medidas, peso y cuánto pesaba la original. Si el navegador no sabe crear WebP, cae a JPEG.
+- El servidor sigue validando de todos modos (bytes reales, ≤ 8 MB, ruta del inventario): el editor es comodidad, no seguridad.
+
 ## Sobre "los estilos se rompen"
 Se comprobó con los 81 textos con formato: **ninguno perdía color ni negrita al guardar** (14 con `style`, 0 perdidos). El problema real era que Ricky veía `<span style="color:#fff">` y podía romperlo escribiendo encima. Ahora se ve el texto con su formato y el código no se muestra. Los colores claros (blanco, dorado) llevan un fondo oscuro de cortesía solo en el panel, para poder leerse.
 
 ## Verificado
 Contra un Supabase simulado (ampliado con Storage y `medios`), Node 22:
-- Panel: **76/76** en navegador real (Chromium): login, nombres, borradores entre páginas, formato, iconos, Intro, pegar, texto escrito como `<img onerror>` queda escapado, validaciones, traducciones, búsqueda, "Guardar todo", Ctrl+S, fotos (subir/cancelar/volver), móvil sin scroll horizontal, **consola sin errores ni violaciones de CSP**.
-- API de fotos: **56/56** (sin sesión, rutas trampa `../server.js`, HTML disfrazado de foto → 415, >8 MB → 413, restaurar, Supabase caído, tabla ausente).
+- Panel: **77/77** en navegador real (Chromium): login, nombres, borradores entre páginas, formato, iconos, Intro, pegar, texto escrito como `<img onerror>` queda escapado, validaciones, traducciones, búsqueda, "Guardar todo", Ctrl+S, fotos (subir/cancelar/volver), móvil sin scroll horizontal, **consola sin errores ni violaciones de CSP**.
+- Editor de encuadre: **27/27** en Chromium: la forma del recuadro coincide con la de la web (panorámica, cuadrada, vertical, ±3 %) y la salida la mantiene (±1 %); zoom ×3 reduce la zona a 1/3; arrastrar, Centrar, teclado, rueda, Cancelar y Esc no suben nada; foto de 3600×2400 con ruido sale ≤ 1920 px y ≤ 460 KB y es WebP real; foto de 300×200 y archivo que no es foto se rechazan sin abrir el editor; ventana cabe en móvil de 390 px; consola sin errores ni CSP.
+- API de fotos: **58/58** (sin sesión, rutas trampa `../server.js`, HTML disfrazado de foto → 415, >8 MB → 413, restaurar, Supabase caído, tabla ausente).
 - API de textos y seguridad: **84/84** (sin regresión). Sanitizador: todo OK.
 - Las 8 páginas públicas salen **byte a byte iguales** a `main` mientras no se cambie ninguna foto.
-- Con Supabase real: se probó la API de Storage con la clave secreta (crear bucket, subir, leer sin clave, borrar). **No** se ha subido una foto desde el panel real en el navegador.
+- Con Supabase real: se probó la API de Storage con la clave secreta (crear bucket, subir, leer sin clave, borrar). **No** se ha subido una foto desde el panel real en el navegador, ni se ha probado el editor de encuadre contra el Supabase real (solo contra el simulado). Tampoco en móvil real: solo emulado a 390 px.
 
 ## Dos hallazgos de las pruebas, ya corregidos
 - Intro en el editor metía un `\n` (en la web, un simple espacio) en vez de `<br>`.

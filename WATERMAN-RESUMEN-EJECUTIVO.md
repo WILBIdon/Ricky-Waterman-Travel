@@ -72,7 +72,7 @@ Express + Nunjucks  ──►  lib/contenido.js
 ### El panel `/admin`: en marcha (2026-12-04)
 Login con el usuario de Supabase Auth (solo los emails de `ADMIN_EMAILS`, con email confirmado). Dos pestañas:
 - **Textos:** editor visual (se ve el formato, no el código), nombres claros en vez de claves técnicas, páginas con barra de progreso de traducción, borradores que no se pierden, "Guardar todo". Español / alemán / inglés. Cambios visibles al instante.
-- **Fotos:** cambiar cualquiera de las 47 fotos de la web, con vista previa y botón de volver a la original. Se guardan en Supabase Storage.
+- **Fotos:** cambiar cualquiera de las 47 fotos de la web. Micro editor de encuadre (el recuadro tiene la forma que esa foto tiene en la web; mover y zoom), tamaño y peso estándar automáticos (WebP, ≤1920 px, ~450 KB), vista previa y botón de volver a la original. Se guardan en Supabase Storage.
 No toca diseño ni CSS. Detalle en `AVANCES.md` (sesión 2026-12-04).
 
 ### No existe todavía

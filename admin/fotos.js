@@ -1,16 +1,15 @@
-/* La pestaña de fotos. Cambiar una foto de la web en tres pasos: elegirla,
-   ver cómo queda, confirmar.
+/* La pestaña de fotos. Cambiar una foto de la web en cuatro pasos: elegirla,
+   encuadrarla (admin/recorte.js), ver cómo queda y confirmar.
 
-   Qué hace el navegador antes de subir: reduce la foto (lado largo máximo
-   2400 px) y la pasa a WebP. Una foto de móvil pesa 4-8 MB y la web no la
-   necesita así; con esto pasa a unos 200-500 KB sin que se note. Ricky no
-   tiene que saber de tamaños ni de formatos.
+   El encuadre tiene SIEMPRE la forma que ya tiene esa foto en la web, y lo que
+   sale es WebP de lado largo máximo 1920 px y unos 450 KB. Una foto de móvil
+   pesa 4-8 MB y la web no la necesita así. Ricky no tiene que saber de
+   tamaños, formatos ni proporciones.
 
    Todo lo que viene del servidor se pinta con textContent, nunca con innerHTML. */
 (function () {
   'use strict';
 
-  var MAX_LADO = 2400;
   var env = null;        // { api, el, $, irATexto }
   var fotos = [];
   var maxMb = 8;
@@ -22,53 +21,14 @@
     ['destino-roques', 'Los Roques'], ['comun', 'Menú y pie']
   ];
 
-  /* --------------------------- preparar la foto --------------------------- */
-  function pesoBonito(bytes) {
-    return bytes < 1024 * 1024 ? Math.max(1, Math.round(bytes / 1024)) + ' KB' : (bytes / 1024 / 1024).toFixed(1) + ' MB';
-  }
-
-  function aBlob(canvas, tipo, calidad) {
-    return new Promise(function (ok) { canvas.toBlob(ok, tipo, calidad); });
-  }
-
-  async function preparar(archivo) {
-    if (!/^image\/(jpeg|png|webp)$/.test(archivo.type)) {
-      throw new Error('Esa no es una foto JPG, PNG o WebP. Elige otra.');
-    }
-    var bmp;
-    try {
-      bmp = await createImageBitmap(archivo);
-    } catch (e) {
-      throw new Error('No se pudo abrir esa foto. Puede estar dañada; prueba con otra.');
-    }
-    var escala = Math.min(1, MAX_LADO / Math.max(bmp.width, bmp.height));
-    var ancho = Math.round(bmp.width * escala);
-    var alto = Math.round(bmp.height * escala);
-
-    // Si ya es una WebP razonable, se sube tal cual: pasarla otra vez por el
-    // compresor solo le quitaría calidad.
-    var blob = archivo;
-    if (!(archivo.type === 'image/webp' && escala === 1 && archivo.size <= 2 * 1024 * 1024)) {
-      var canvas = document.createElement('canvas');
-      canvas.width = ancho;
-      canvas.height = alto;
-      canvas.getContext('2d').drawImage(bmp, 0, 0, ancho, alto);
-      blob = await aBlob(canvas, 'image/webp', 0.85);
-      // Un navegador sin soporte devuelve PNG: vale, pero puede pesar mucho.
-      if (!blob) throw new Error('No se pudo preparar la foto. Prueba con otra.');
-      if (blob.size > maxMb * 1024 * 1024 && blob.type === 'image/webp') blob = await aBlob(canvas, 'image/webp', 0.7);
-    }
-    if (bmp.close) bmp.close();
-    if (blob.size > maxMb * 1024 * 1024) {
-      throw new Error('La foto pesa demasiado (' + pesoBonito(blob.size) + '; máximo ' + maxMb + ' MB). Prueba con una más pequeña.');
-    }
-    return { blob: blob, ancho: ancho, alto: alto, original: archivo.size };
-  }
+  function pesoBonito(bytes) { return window.Recorte.peso(bytes); }
 
   /* ------------------------------ una tarjeta ------------------------------ */
   function crearTarjeta(f) {
     var el = env.el;
     var caja = el('article', 'foto');
+    var pendiente = null; // { blob, url }
+    var forma = null;
     var marco = el('div', 'foto-marco');
     var img = document.createElement('img');
     img.alt = f.alt || 'Foto de la web';
@@ -76,6 +36,12 @@
     img.decoding = 'async';
     img.src = f.vista;
     marco.appendChild(img);
+    // La forma de la foto de la web: es la que se respeta al encuadrar la nueva.
+    img.addEventListener('load', function () {
+      if (pendiente || !img.naturalWidth || !img.naturalHeight) return;
+      f.ratio = img.naturalWidth / img.naturalHeight;
+      forma.textContent = 'Forma: ' + window.Recorte.nombreForma(f.ratio) + ' · ' + img.naturalWidth + '×' + img.naturalHeight + ' px';
+    });
     var insignia = el('span', 'insignia', '✓ Cambiada');
     marco.appendChild(insignia);
     var aviso = el('div', 'foto-sobre', '');
@@ -90,6 +56,8 @@
 
     var donde = el('p', 'foto-donde', 'Se ve en: ' + f.usos.map(function (u) { return u.nombre; }).join(' · '));
     cuerpo.appendChild(donde);
+    forma = el('p', 'foto-forma');
+    cuerpo.appendChild(forma);
     if (f.rol === 'hover') cuerpo.appendChild(el('p', 'foto-nota', 'Es la que aparece al pasar el ratón por encima.'));
     if (f.rol === 'otro') cuerpo.appendChild(el('p', 'foto-nota', 'Imagen de apoyo (por ejemplo, la que se ve mientras carga el vídeo).'));
 
@@ -126,7 +94,6 @@
     }
     caja.appendChild(cuerpo);
 
-    var pendiente = null; // { blob, url }
     var ocupada = false;
 
     function pintar() {
@@ -154,31 +121,23 @@
     async function recibir(archivo) {
       if (!archivo || ocupada) return;
       estado.className = 'estado';
-      estado.textContent = 'Preparando la foto…';
+      estado.textContent = 'Abriendo la foto…';
       try {
-        var p = await preparar(archivo);
-        // La forma de la foto ACTUAL, medida antes de enseñar la nueva.
-        var anterior = { w: img.naturalWidth, h: img.naturalHeight };
-        if (pendiente) { URL.revokeObjectURL(pendiente.url); anterior = { w: 0, h: 0 }; }
-        pendiente = { blob: p.blob, url: URL.createObjectURL(p.blob) };
+        // El encuadre respeta la forma de la foto actual de la web.
+        var ratio = f.ratio || (img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 4 / 3);
+        var r = await window.Recorte.abrir({
+          archivo: archivo, ratio: ratio, maxMb: maxMb,
+          titulo: (f.alt || f.nombre) + ' · ' + f.usos.map(function (u) { return u.nombre; }).join(' · ')
+        });
+        if (!r) { estado.textContent = ''; return; }   // cancelado
+        if (pendiente) URL.revokeObjectURL(pendiente.url);
+        pendiente = { blob: r.blob, url: URL.createObjectURL(r.blob) };
         img.src = pendiente.url;
-
-        var texto = p.ancho + '×' + p.alto + ' px · ' + pesoBonito(p.blob.size);
-        if (archivo.size > p.blob.size * 1.3) texto += ' (la original pesaba ' + pesoBonito(archivo.size) + ')';
+        var texto = r.ancho + '×' + r.alto + ' px · ' + pesoBonito(r.blob.size);
+        if (r.origen > r.blob.size * 1.3) texto += ' (el archivo original pesaba ' + pesoBonito(r.origen) + ')';
         estado.textContent = texto + '. Mira cómo queda y confirma.';
-        // Si la forma cambia mucho, la web la recortará para que encaje.
-        if (anterior.w && anterior.h) {
-          var rel = (p.ancho / p.alto) / (anterior.w / anterior.h);
-          if (rel > 1.15 || rel < 0.87) {
-            estado.textContent += rel > 1
-              ? ' Ojo: esta foto es más ancha que la actual; la web puede recortarla por los lados.'
-              : ' Ojo: esta foto es más alta que la actual; la web puede recortarla por arriba y por abajo.';
-          }
-        }
         pintar();
       } catch (e) {
-        soltarVista();
-        pendiente = null;
         estado.className = 'estado mal';
         estado.textContent = e.message;
         pintar();

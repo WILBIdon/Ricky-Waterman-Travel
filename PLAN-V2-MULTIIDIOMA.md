@@ -210,7 +210,7 @@ Rutas por idioma, selector, `hreflang`, sitemap ampliado, detección del idioma 
 *Esta es la fase que depende de que lleguen los textos traducidos.*
 
 ### Fase 4 · Fotos a Storage — 🟡 **PARCIAL (2026-12-04)**
-**Hecho:** pestaña *Fotos* del panel. Las 47 fotos que salen en las plantillas se pueden cambiar desde el panel; la foto nueva va a Supabase Storage (bucket público `medios`) y la web la sustituye al servir la página (`lib/medios.js`), sin tocar plantillas ni diseño. Las del repo siguen como respaldo: si Supabase falla, la web no se rompe.
+**Hecho:** pestaña *Fotos* del panel, con micro editor de encuadre y salida estándar (WebP, ≤1920 px, ~450 KB). Las 47 fotos que salen en las plantillas se pueden cambiar desde el panel; la foto nueva va a Supabase Storage (bucket público `medios`) y la web la sustituye al servir la página (`lib/medios.js`), sin tocar plantillas ni diseño. Las del repo siguen como respaldo: si Supabase falla, la web no se rompe.
 **Falta:** mover **todas** las fotos originales a Storage y servirlas desde ahí (hoy solo se suben las que Ricky cambia); retirar `uploads/`; fotos que no salen de una plantilla (vídeos, las 2 del CSS, las de la tienda).
 
 **Orden recomendado:** 0 → 1 → 2 → 3 → 4. La 3 es la más larga y la que depende de terceros; conviene tener el panel (fase 2) listo antes, para cargar las traducciones con él en vez de a mano.
