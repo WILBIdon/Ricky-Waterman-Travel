@@ -837,7 +837,9 @@ Una tanda de la prueba de API salió con 1 fallo la primera vez y no se reproduj
 
 # Sesión 2026-12-04 (2) · Tours y Destinos, Caracas, Canaima, precios en US$ y €, alemán e inglés
 
-Rama `claude/awesome-lamport-iq95ih`. **Nada de esto está en `main` todavía**: se sube cuando el dueño del proyecto diga que sí.
+Rama `claude/awesome-lamport-iq95ih`. **Ya está en `main` y en producción** (commit `e8c6265`, autorizado por el dueño del proyecto). Supabase sincronizado el mismo día con `scripts/sincronizar-contenido.js`: 571 filas previas (ninguna editada por Ricky), +256 nuevas, 19 textos de fábrica actualizados, 85 filas sin uso borradas, 486 traducciones DE y 486 EN rellenadas; segunda pasada sin cambios.
+
+**Incidente de minutos:** entre el despliegue y la sincronización, 5 páginas mostraron «€3.499 ≈ €4.050 · vuelos no incluidos» (el texto viejo guardado en Supabase ganaba al nuevo). Si se repite un despliegue que cambia textos, correr la sincronización **inmediatamente** después (SUPABASE-PASOS.md, paso 7).
 
 ## Qué pidió Ricky (documento `Ajuste_Web_RICKY.docx`)
 Reorganizar la web alrededor de **Tours y Destinos** y corregir textos y precios. Se omitieron las notas dirigidas a "Kiki", las tablas de costos y los márgenes (nada de eso se publica).
@@ -865,8 +867,7 @@ Reorganizar la web alrededor de **Tours y Destinos** y corregir textos y precios
 - Los textos de la camiseta estampada ("18–25 NUDOS") son parte del diseño y siguen en español.
 
 ## Pendiente / preguntas abiertas
-1. Subir a `main` (solo con un "sí" explícito).
-2. **Después** de desplegar: correr `scripts/sincronizar-contenido.js` (primero sin `--aplicar`). Nunca antes del despliegue.
+1. ~~Subir a `main` y sincronizar Supabase~~ (hecho).
 3. Correo de contacto: definir `EMAIL_CONTACTO` en Railway cuando Ricky diga cuál.
 4. Los Roques US$ 6.900: ¿por persona y con vuelo incluido? El documento no lo aclara; hoy solo dice "10 días".
 5. Día 3 (plan B): la frase del documento sobre navegar/surfear es ambigua; se publicó tal cual, corregida de ortografía.
