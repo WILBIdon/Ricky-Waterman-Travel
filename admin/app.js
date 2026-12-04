@@ -173,21 +173,113 @@
   function mostrarPestana(cual) {
     var textos = cual === 'textos';
     $('tab-textos').hidden = !textos;
-    $('tab-fotos').hidden = textos;
-    [['textos', true], ['fotos', false]].forEach(function (p) {
-      var b = $('pestana-' + p[0]);
-      var activa = p[1] === textos;
+    $('tab-fotos').hidden = cual !== 'fotos';
+    $('tab-respaldo').hidden = cual !== 'respaldo';
+    ['textos', 'fotos', 'respaldo'].forEach(function (nombre) {
+      var b = $('pestana-' + nombre);
+      var activa = nombre === cual;
       b.classList.toggle('activa', activa);
       b.setAttribute('aria-pressed', String(activa));
     });
     // La barra de "cambios sin guardar" solo tiene sentido con los textos.
     actualizarPendientes();
-    if (!textos && fotosViejas) {
+    if (cual === 'fotos' && fotosViejas) {
       fotosViejas = false;
       window.Fotos.cargar();
     }
-    try { window.history.replaceState(null, '', textos ? '#textos' : '#fotos'); } catch (e) { /* da igual */ }
+    if (cual === 'respaldo') cargarRespaldo();
+    try { window.history.replaceState(null, '', '#' + cual); } catch (e) { /* da igual */ }
     window.scrollTo(0, 0);
+  }
+
+  /* ------------------------------ respaldo ------------------------------ */
+  function fechaLegible(iso) {
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d.getTime())) return '';
+    return d.toLocaleString('es', { dateStyle: 'long', timeStyle: 'short' });
+  }
+  function pesoLegible(b) {
+    if (!b) return '';
+    return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  }
+  async function cargarRespaldo() {
+    var estadoEl = $('estado-respaldo');
+    var aviso = $('aviso-respaldo');
+    aviso.hidden = true;
+    estadoEl.textContent = 'Mirando…';
+    try {
+      var r = await api('GET', '/respaldo');
+      $('mantiene-respaldo').textContent = String(r.mantiene || 30);
+      $('crear-respaldo').disabled = !r.activo || Boolean(r.problema && !r.sinAlmacen);
+      if (!r.activo) {
+        estadoEl.textContent = 'Las copias automáticas no están activas: ' + r.problema;
+      } else if (r.problema) {
+        estadoEl.textContent = 'Hay un problema con las copias automáticas.';
+        aviso.hidden = false;
+        aviso.textContent = r.problema;
+      } else if (r.sinAlmacen || !r.cantidad) {
+        estadoEl.textContent = 'Todavía no hay ninguna copia en la nube. La primera se hace sola en unas horas, o pulsa «Crear una copia ahora».';
+      } else {
+        var cuando = r.ultimo && fechaLegible(r.ultimo.fecha);
+        estadoEl.textContent = 'Copias guardadas: ' + r.cantidad + '. La última' + (cuando ? ' es del ' + cuando : '') + (r.ultimo && r.ultimo.bytes ? ' (' + pesoLegible(r.ultimo.bytes) + ')' : '') + '.';
+      }
+      if (r.intento && r.intento.resultado === 'error') {
+        aviso.hidden = false;
+        aviso.textContent = 'El último intento de copia' + (fechaLegible(r.intento.fecha) ? ' (' + fechaLegible(r.intento.fecha) + ')' : '') + ' falló: ' + r.intento.detalle;
+      }
+    } catch (e) {
+      estadoEl.textContent = '';
+      aviso.hidden = false;
+      aviso.textContent = e.message;
+    }
+  }
+  // Se baja con fetch (no con un enlace directo) para poder mostrar el motivo si falla.
+  async function descargarRespaldo(ev) {
+    ev.preventDefault();
+    var b = $('descargar-respaldo'), msg = $('resultado-descarga');
+    if (b.getAttribute('aria-busy') === 'true') return;
+    b.setAttribute('aria-busy', 'true');
+    msg.textContent = 'Preparando la copia… (puede tardar unos segundos)';
+    try {
+      var res;
+      try { res = await fetch('/admin/api/respaldo/descargar', { credentials: 'same-origin', headers: { 'X-Admin': '1' } }); }
+      catch (e) { throw new Error('No hay conexión con el servidor. Revisa tu internet y vuelve a probar.'); }
+      if (!res.ok) {
+        var d = {};
+        try { d = await res.json(); } catch (e) { /* sin cuerpo */ }
+        throw new Error(d.error || 'Algo ha fallado (' + res.status + ').');
+      }
+      var nombre = (/filename="([^"]+)"/.exec(res.headers.get('content-disposition') || '') || [])[1] || 'respaldo-waterman.zip';
+      var blob = await res.blob();
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = nombre;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      msg.textContent = 'Listo ✓ Se ha descargado ' + nombre + ' (' + pesoLegible(blob.size) + '). Guárdalo en un lugar seguro.';
+    } catch (e) {
+      msg.textContent = 'No se pudo: ' + e.message;
+    } finally {
+      b.removeAttribute('aria-busy');
+    }
+  }
+  async function crearRespaldo() {
+    var b = $('crear-respaldo'), msg = $('resultado-respaldo');
+    b.disabled = true;
+    msg.textContent = 'Creando la copia… (puede tardar unos segundos)';
+    try {
+      var d = await api('POST', '/respaldo/crear', {});
+      var r = d.resultado;
+      msg.textContent = r.estado === 'creado'
+        ? 'Copia creada ✓ (' + r.conteo.contenido + ' textos, ' + r.conteo.fotos + ' fotos, ' + pesoLegible(r.bytes) + ').'
+        : 'No hacía falta: no ha cambiado nada desde la última copia.';
+      if (r.avisos && r.avisos.length) msg.textContent += ' Ojo: ' + r.avisos[0];
+      cargarRespaldo();
+    } catch (e) {
+      msg.textContent = 'No se pudo: ' + e.message;
+    } finally {
+      b.disabled = false;
+    }
   }
 
   function actualizarPendientes() {
@@ -730,6 +822,9 @@
     $('guardar-todo').addEventListener('click', guardarTodo);
     $('pestana-textos').addEventListener('click', function () { mostrarPestana('textos'); });
     $('pestana-fotos').addEventListener('click', function () { mostrarPestana('fotos'); });
+    $('pestana-respaldo').addEventListener('click', function () { mostrarPestana('respaldo'); });
+    $('crear-respaldo').addEventListener('click', crearRespaldo);
+    $('descargar-respaldo').addEventListener('click', descargarRespaldo);
     $('ver-clave').addEventListener('click', function () {
       var c = $('form-login').password;
       var ver = c.type === 'password';
@@ -754,7 +849,7 @@
       actualizarPendientes();
       mostrar('panel');
       refrescar();
-      mostrarPestana(window.location.hash === '#fotos' ? 'fotos' : 'textos');
+      mostrarPestana({ '#fotos': 'fotos', '#respaldo': 'respaldo' }[window.location.hash] || 'textos');
     } catch (e) {
       if (e.status === 401) return mostrar('login');
       mostrar('panel');

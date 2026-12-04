@@ -216,5 +216,11 @@ app.listen(PORT, () => {
     console.log(panel.activo
         ? '🛠️  Panel: activo en /admin'
         : `🛠️  Panel: apagado (faltan variables: ${panel.faltan.join(', ')})`);
+    // Respaldo automático: cada 6 h guarda una copia en el almacén privado
+    // `respaldos` de Supabase (solo si hubo cambios). Ver lib/respaldo.js.
+    const respaldo = require('./lib/respaldo');
+    console.log(respaldo.iniciarAutomatico()
+        ? '💾 Respaldo automático: activo (cada 6 h, solo si hay cambios)'
+        : '💾 Respaldo automático: apagado (faltan las claves de Supabase)');
     console.log('================================================');
 });

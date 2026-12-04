@@ -9,3 +9,6 @@ material-cliente/
 *.zip
 *.docx
 generado/
+
+# Copias de seguridad hechas en este ordenador (pueden contener todos los textos)
+respaldos-locales/

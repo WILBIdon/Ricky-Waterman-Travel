@@ -38,6 +38,7 @@
       <nav class="pestanas" aria-label="Qué quieres cambiar">
         <button id="pestana-textos" class="pestana activa" type="button" aria-pressed="true"><span aria-hidden="true">✏️</span> Textos</button>
         <button id="pestana-fotos" class="pestana" type="button" aria-pressed="false"><span aria-hidden="true">🖼️</span> Fotos</button>
+        <button id="pestana-respaldo" class="pestana" type="button" aria-pressed="false"><span aria-hidden="true">💾</span> Respaldo</button>
       </nav>
       <div class="barra-derecha">
         <span id="usuario" class="usuario"></span>
@@ -124,6 +125,30 @@
       <div id="filtro-fotos-paginas" class="chips" role="group" aria-label="Filtrar por página"></div>
       <p id="resumen-fotos" class="resumen" aria-live="polite"></p>
       <div id="lista-fotos" class="rejilla-fotos"></div>
+    </section>
+
+    <!-- ================= RESPALDO ================= -->
+    <section id="tab-respaldo" class="zona" hidden>
+      <div class="fotos-cabecera">
+        <h2>Copia de seguridad</h2>
+        <p class="ayuda">Una copia de todos tus textos (en los tres idiomas) y de las fotos que has cambiado. Es lo único que vive solo en Supabase;
+          el código y las fotos originales ya están a salvo en GitHub. Las claves y contraseñas nunca van en la copia.</p>
+      </div>
+      <p id="aviso-respaldo" class="aviso-error" role="alert" hidden></p>
+      <div class="tarjeta-respaldo">
+        <h3>Descargar a tu ordenador</h3>
+        <p class="ayuda">Un archivo .zip con todo, hecho ahora mismo. Guárdalo donde tú quieras (tu disco, Drive, un pendrive): así tu copia no depende solo de Supabase.
+          Dentro hay un archivo para Excel o Google Sheets con todos los textos.</p>
+        <p><a id="descargar-respaldo" class="boton" href="/admin/api/respaldo/descargar" download>Descargar copia completa</a></p>
+        <p id="resultado-descarga" class="resumen" aria-live="polite"></p>
+      </div>
+      <div class="tarjeta-respaldo">
+        <h3>Copias automáticas en la nube</h3>
+        <p id="estado-respaldo" class="resumen" aria-live="polite">Mirando…</p>
+        <p class="ayuda">Cada pocas horas el servidor guarda una copia en un almacén privado de Supabase, pero solo si algo cambió. Se conservan las últimas <span id="mantiene-respaldo">30</span>.</p>
+        <p><button id="crear-respaldo" class="boton boton-borde" type="button">Crear una copia ahora</button></p>
+        <p id="resultado-respaldo" class="resumen" aria-live="polite"></p>
+      </div>
     </section>
 
     <div id="barra-pendientes" class="pendientes" hidden>

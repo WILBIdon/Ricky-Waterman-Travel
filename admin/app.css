@@ -108,6 +108,7 @@ input[type=email], input[type=password], input[type=text], input[type=search] {
 .pestana {
   background: transparent; color: #fff; border: 0; border-radius: 999px;
   padding: 8px 18px; font: inherit; font-weight: 700; cursor: pointer;
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
 .pestana:hover { background: rgba(255, 255, 255, .12); }
 .pestana.activa { background: var(--gold); color: var(--ink); }
@@ -119,6 +120,15 @@ input[type=email], input[type=password], input[type=text], input[type=search] {
   margin-bottom: 14px; padding: 12px 16px; border-radius: 12px;
   background: #fdecea; color: var(--error); font-size: .95rem;
 }
+
+/* ---------- respaldo ---------- */
+.tarjeta-respaldo {
+  background: #fff; border: 1.5px solid var(--borde); border-radius: var(--radio);
+  padding: 18px 20px; margin: 16px 0; max-width: 760px; display: grid; gap: 10px; box-shadow: var(--sombra);
+}
+.tarjeta-respaldo h3 { font-size: 1.15rem; }
+.tarjeta-respaldo .resumen:empty { display: none; }
+a.boton { display: inline-block; text-decoration: none; min-height: 44px; line-height: 24px; }
 
 /* ---------- textos: páginas a la izquierda, contenido a la derecha ---------- */
 .textos-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 26px; align-items: start; }
@@ -356,7 +366,7 @@ textarea.editor[data-vacio]:placeholder-shown { background: #fffaf0; }
 @media (max-width: 640px) {
   .barra { padding: 10px 14px; gap: 10px; }
   .pestanas { order: 3; width: 100%; margin: 0; }
-  .pestana { flex: 1; }
+  .pestana { flex: 1; padding: 8px 6px; white-space: nowrap; }
   .usuario { display: none; }
   .zona { padding: 16px 14px 110px; }
   .idiomas { grid-template-columns: 1fr; }
