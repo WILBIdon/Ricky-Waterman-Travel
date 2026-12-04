@@ -38,6 +38,10 @@ app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 const panel = require('./lib/admin');
 if (panel.activo) app.use('/admin', panel.router);
 
+// Qué fotos cambió Ricky: se lee ya al arrancar, para que la primera visita tras
+// un despliegue no vea un instante la foto antigua. Si Supabase falla, no pasa nada.
+require('./lib/medios').recargar();
+
 // Directorios
 const DATA_DIR = path.join(__dirname, 'data');
 const UPLOADS_DIR = path.join(__dirname, 'uploads');

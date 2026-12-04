@@ -69,12 +69,15 @@ Express + Nunjucks  ──►  lib/contenido.js
 
 **Consecuencia práctica:** hoy la web lee **solo del JSON del repo**. Supabase no aporta nada visible hasta que se ejecute el SQL y se siembre.
 
-### El panel `/admin`: construido, apagado
-Login con el usuario de Supabase Auth (solo los emails de `ADMIN_EMAILS`, con email confirmado), edición de textos en español / alemán / inglés lado a lado, filtro de "sin traducir", cambios visibles al instante. No toca diseño ni CSS. El HTML que se escribe se sanea (se encontró que 16 textos "de texto plano" se insertan sin escapar). Sin las 4 variables de entorno, `/admin` da 404. **Ricky no puede usarlo hasta completar los pasos de abajo.** Detalle en `AVANCES.md` (sesión 2026-12-02).
+### El panel `/admin`: en marcha (2026-12-04)
+Login con el usuario de Supabase Auth (solo los emails de `ADMIN_EMAILS`, con email confirmado). Dos pestañas:
+- **Textos:** editor visual (se ve el formato, no el código), nombres claros en vez de claves técnicas, páginas con barra de progreso de traducción, borradores que no se pierden, "Guardar todo". Español / alemán / inglés. Cambios visibles al instante.
+- **Fotos:** cambiar cualquiera de las 47 fotos de la web, con vista previa y botón de volver a la original. Se guardan en Supabase Storage.
+No toca diseño ni CSS. Detalle en `AVANCES.md` (sesión 2026-12-04).
 
 ### No existe todavía
 - **Alemán e inglés** (Fase 3). Las columnas `de` y `en` están vacías.
-- **Fotos en Supabase Storage** (Fase 4). Siguen en `assets/` y `uploads/`.
+- **Todas las fotos originales en Supabase Storage** (Fase 4, parcial). Las que Ricky cambia ya van a Storage; el resto sigue en `assets/` y `uploads/`.
 - **Dominio propio.** `rickywaterman.com` y `watermanexperiencetour.com` no existen; el sitio vive en la URL de Railway. `sitemap.xml` y `robots.txt` apuntan a un dominio inexistente.
 
 ## 5. Riesgos, sin adornos
@@ -104,7 +107,7 @@ Login con el usuario de Supabase Auth (solo los emails de `ADMIN_EMAILS`, con em
 4. **Activar el panel** (paso 6 de `SUPABASE-PASOS.md`), en este orden: crear el usuario de Ricky con el email confirmado → cerrar el registro en Supabase → en Railway añadir `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SUPABASE_ANON_KEY` y `ADMIN_EMAILS` → Deploy.
 5. **Probar el panel real** entrando en `/admin`. Es la primera vez que corre contra el Supabase de verdad; dos supuestos están anotados en `AVANCES.md`.
 6. **Fase 3:** rutas `/de/ /en/ /es/`, `hreflang`, traducciones. Necesita dominio y traductor.
-7. **Fase 4:** fotos a Storage (y subida de fotos desde el panel).
+7. **Fase 4 (resto):** mover todas las fotos originales a Storage y retirar `uploads/`. La subida desde el panel ya está.
 
 ## 8. Dónde mirar
 

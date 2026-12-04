@@ -200,7 +200,7 @@ Login con Supabase Auth y pantalla de edición de los textos en los tres idiomas
 *A partir de aquí Ricky puede cambiar textos sin ti.*
 
 **Recortes respecto al plan original, a propósito:**
-- **Subida de imágenes: no está.** Se hace con la fase 4 (Storage), que es donde el plan las lleva. Subirlas antes a `uploads/` dependería de que Railway tenga un volumen persistente montado ahí (en el panel de Railway aparece uno, `ricky-waterman-travel-volume`, pero no se ha verificado dónde está montado), y habría que rehacerlo en la fase 4.
+- ~~**Subida de imágenes: no está.**~~ **Hecha el 2026-12-04** como parte de la fase 4 (ver abajo): se suben a Supabase Storage, no a `uploads/` (que dependería de un volumen de Railway no verificado).
 - **Activar/desactivar secciones y editar el número de WhatsApp: no están.** El WhatsApp es una constante en `render.js` y las secciones están en las plantillas, no en la base; moverlos es un cambio aparte.
 
 **La deuda del saneado de HTML, resuelta (y más grande de lo anotado):** no eran 81 claves, eran **97**. 16 claves marcadas como `texto` se insertan con `| safe` en las plantillas. `lib/sanitizar.js` lee de las plantillas qué claves van sin escapar en vez de fiarse de la columna `tipo`.
@@ -209,8 +209,9 @@ Login con Supabase Auth y pantalla de edición de los textos en los tres idiomas
 Rutas por idioma, selector, `hreflang`, sitemap ampliado, detección del idioma del navegador. Cargar las traducciones.
 *Esta es la fase que depende de que lleguen los textos traducidos.*
 
-### Fase 4 · Fotos a Storage
-Mover las imágenes a Supabase Storage y servirlas desde CDN. Retirar `uploads/`.
+### Fase 4 · Fotos a Storage — 🟡 **PARCIAL (2026-12-04)**
+**Hecho:** pestaña *Fotos* del panel. Las 47 fotos que salen en las plantillas se pueden cambiar desde el panel; la foto nueva va a Supabase Storage (bucket público `medios`) y la web la sustituye al servir la página (`lib/medios.js`), sin tocar plantillas ni diseño. Las del repo siguen como respaldo: si Supabase falla, la web no se rompe.
+**Falta:** mover **todas** las fotos originales a Storage y servirlas desde ahí (hoy solo se suben las que Ricky cambia); retirar `uploads/`; fotos que no salen de una plantilla (vídeos, las 2 del CSS, las de la tienda).
 
 **Orden recomendado:** 0 → 1 → 2 → 3 → 4. La 3 es la más larga y la que depende de terceros; conviene tener el panel (fase 2) listo antes, para cargar las traducciones con él en vez de a mano.
 

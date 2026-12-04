@@ -13,52 +13,110 @@
     <p class="suave">Cargando…</p>
   </main>
 
-  <main id="vista-login" class="centrado" hidden>
+  <main id="vista-login" class="centrado fondo-login" hidden>
     <form id="form-login" class="tarjeta login" novalidate>
-      <h1>Panel Waterman</h1>
-      <p class="suave">Acceso para editar los textos de la web.</p>
-      <label>Email
+      <div class="login-marca" aria-hidden="true">🌊</div>
+      <h1>¡Hola! Entra a tu panel</h1>
+      <p class="suave">Desde aquí cambias los textos y las fotos de tu web.</p>
+      <label>Tu email
         <input type="email" name="email" autocomplete="username" required>
       </label>
-      <label>Contraseña
-        <input type="password" name="password" autocomplete="current-password" required>
+      <label>Tu contraseña
+        <span class="campo-clave">
+          <input type="password" name="password" autocomplete="current-password" required>
+          <button type="button" id="ver-clave" class="enlace" aria-pressed="false">Mostrar</button>
+        </span>
       </label>
       <p id="error-login" class="error" role="alert"></p>
-      <button class="boton" type="submit">Entrar</button>
+      <button class="boton grande" type="submit">Entrar</button>
     </form>
   </main>
 
   <div id="vista-panel" hidden>
     <header class="barra">
-      <strong>Panel Waterman</strong>
-      <span class="barra-derecha">
-        <span id="usuario" class="suave-claro"></span>
+      <div class="barra-marca"><span aria-hidden="true">🌊</span> Waterman <small>Panel</small></div>
+      <nav class="pestanas" aria-label="Qué quieres cambiar">
+        <button id="pestana-textos" class="pestana activa" type="button" aria-pressed="true"><span aria-hidden="true">✏️</span> Textos</button>
+        <button id="pestana-fotos" class="pestana" type="button" aria-pressed="false"><span aria-hidden="true">🖼️</span> Fotos</button>
+      </nav>
+      <div class="barra-derecha">
+        <span id="usuario" class="usuario"></span>
         <button id="salir" class="boton boton-claro" type="button">Salir</button>
-      </span>
+      </div>
     </header>
 
-    <section class="herramientas">
-      <label>Página
-        <select id="filtro-pagina"></select>
-      </label>
-      <label class="crece">Buscar
-        <input id="filtro-texto" type="search" placeholder="Palabra o frase…" autocomplete="off">
-      </label>
-      <label class="casilla">
-        <input id="filtro-faltan" type="checkbox"> Solo sin traducir
-      </label>
+    <!-- ================= TEXTOS ================= -->
+    <section id="tab-textos" class="zona">
+      <p id="aviso-panel" class="aviso-error" role="alert" hidden></p>
+
+      <div class="textos-layout">
+        <aside class="paginas" aria-label="Páginas de la web">
+          <h2 class="paginas-titulo">Páginas</h2>
+          <div id="lista-paginas" class="paginas-lista"></div>
+        </aside>
+
+        <div class="textos-principal">
+          <div class="cabecera-pagina">
+            <h2 id="titulo-pagina">Inicio</h2>
+            <a id="ver-pagina" class="enlace-boton" href="/" target="_blank" rel="noopener">Ver esta página en la web ↗</a>
+          </div>
+          <p id="ayuda-pagina" class="ayuda">Cambia el texto y pulsa <strong>Guardar</strong>. Se ve en la web al instante.</p>
+
+          <div class="herramientas">
+            <label class="busqueda">
+              <span class="visualmente-oculto">Buscar un texto</span>
+              <input id="filtro-texto" type="search" placeholder="🔍  Buscar una palabra o frase en toda la web…" autocomplete="off">
+            </label>
+            <label class="interruptor">
+              <input id="ver-traducciones" type="checkbox">
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span>Mostrar traducciones</span>
+            </label>
+            <label class="interruptor">
+              <input id="filtro-faltan" type="checkbox">
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span>Solo lo que falta traducir</span>
+            </label>
+          </div>
+
+          <p id="resumen" class="resumen" aria-live="polite"></p>
+          <div id="lista"></div>
+        </div>
+      </div>
     </section>
 
-    <p id="resumen" class="resumen" aria-live="polite"></p>
-    <p id="aviso-panel" class="error aviso-panel" role="alert" hidden></p>
-
-    <div id="lista"></div>
+    <!-- ================= FOTOS ================= -->
+    <section id="tab-fotos" class="zona" hidden>
+      <div class="fotos-cabecera">
+        <h2>Fotos de la web</h2>
+        <p class="ayuda">Elige una foto, sube la nueva y mira cómo queda antes de confirmar. Se ve en la web al instante.
+          No hace falta que la reduzcas: el panel la ajusta solo. También puedes arrastrar una foto encima de la que quieras cambiar.</p>
+      </div>
+      <p id="aviso-fotos" class="aviso-error" role="alert" hidden></p>
+      <div class="herramientas">
+        <label class="busqueda">
+          <span class="visualmente-oculto">Buscar una foto</span>
+          <input id="buscar-fotos" type="search" placeholder="🔍  Buscar una foto…" autocomplete="off">
+        </label>
+        <label class="interruptor">
+          <input id="solo-cambiadas" type="checkbox">
+          <span class="interruptor-pista" aria-hidden="true"></span>
+          <span>Solo las que he cambiado</span>
+        </label>
+      </div>
+      <div id="filtro-fotos-paginas" class="chips" role="group" aria-label="Filtrar por página"></div>
+      <p id="resumen-fotos" class="resumen" aria-live="polite"></p>
+      <div id="lista-fotos" class="rejilla-fotos"></div>
+    </section>
 
     <div id="barra-pendientes" class="pendientes" hidden>
       <span id="texto-pendientes"></span>
+      <button id="guardar-todo" class="boton boton-claro" type="button">Guardar todo</button>
     </div>
   </div>
 
+  <script src="/admin/editor.js"></script>
+  <script src="/admin/fotos.js"></script>
   <script src="/admin/app.js"></script>
 </body>
 </html>

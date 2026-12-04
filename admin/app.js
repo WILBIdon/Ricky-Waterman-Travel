@@ -1,10 +1,10 @@
 /* Panel Waterman. Sin dependencias. Los textos de la base se pintan siempre
-   con textContent / .value, nunca con innerHTML: lo que venga de la base no
-   debe poder ejecutarse en esta página. */
+   con textContent / .value / el editor (que reconstruye el HTML pieza a pieza),
+   nunca con innerHTML: lo que venga de la base no debe poder ejecutarse aquí. */
 (function () {
   'use strict';
 
-  var IDIOMAS = [['es', 'Español (base)'], ['de', 'Deutsch'], ['en', 'English']];
+  var IDIOMAS = [['es', 'Español', '🇪🇸'], ['de', 'Alemán', '🇩🇪'], ['en', 'Inglés', '🇬🇧']];
   var PAGINAS = [
     ['index', 'Inicio', '/'],
     ['ricky', 'Sobre Ricky', '/ricky.html'],
@@ -14,12 +14,19 @@
     ['destino-margarita', 'Margarita', '/destino-margarita.html'],
     ['destino-coche', 'Isla de Coche', '/destino-coche.html'],
     ['destino-roques', 'Los Roques', '/destino-roques.html'],
-    ['comun', 'Menú y pie (en todas las páginas)', '/']
+    ['comun', 'Menú y pie de página', '/']
   ];
-  var MAX_RENDER = 150;
+  var MAX_ABIERTOS = 120;
 
   var filas = [];
-  var sucias = new Set();
+  var porClave = {};
+  // Lo escrito y aún sin guardar: clave → { es:…, de:… }. Vive aquí, no en las
+  // tarjetas, para que cambiar de página no pierda nada.
+  var borradores = new Map();
+  var estado = { pagina: 'index', texto: '', faltan: false, traducciones: false };
+  var fotosViejas = true;
+
+  try { estado.traducciones = window.localStorage.getItem('wx_traducciones') === '1'; } catch (e) { /* sin almacenamiento: da igual */ }
 
   function $(id) { return document.getElementById(id); }
   function el(tag, clase, texto) {
@@ -32,7 +39,10 @@
   /* ------------------------------ red ------------------------------ */
   async function api(metodo, ruta, cuerpo) {
     var op = { method: metodo, headers: { 'X-Admin': '1' }, credentials: 'same-origin' };
-    if (cuerpo !== undefined) {
+    if (typeof Blob !== 'undefined' && cuerpo instanceof Blob) {
+      op.headers['Content-Type'] = cuerpo.type || 'application/octet-stream';
+      op.body = cuerpo;
+    } else if (cuerpo !== undefined) {
       op.headers['Content-Type'] = 'application/json';
       op.body = JSON.stringify(cuerpo);
     }
@@ -40,208 +50,391 @@
     try {
       res = await fetch('/admin/api' + ruta, op);
     } catch (e) {
-      throw new Error('No hay conexión con el servidor.');
+      throw new Error('No hay conexión con el servidor. Revisa tu internet y vuelve a probar.');
     }
     var datos = {};
     try { datos = await res.json(); } catch (e) { /* sin cuerpo */ }
     if (!res.ok) {
-      var err = new Error(datos.error || 'Error ' + res.status);
+      var err = new Error(datos.error || 'Algo ha fallado (' + res.status + ').');
       err.status = res.status;
       throw err;
     }
     return datos;
   }
 
+  /* --------------------- nombres que se entienden --------------------- */
+  // Las claves ("index.transition.p-2") son para el código; aquí se traducen a
+  // lo que es ese texto para una persona.
+  var NOMBRES = [
+    [/^h1/, 'Título principal'], [/^h2/, 'Título de sección'], [/^h3/, 'Subtítulo'], [/^h4/, 'Subtítulo pequeño'],
+    [/^p/, 'Párrafo'], [/^span/, 'Texto corto'], [/^div/, 'Texto'], [/^li/, 'Punto de lista'],
+    [/^a-aria-label/, 'Descripción del enlace (para lectores de pantalla)'],
+    [/^button-aria-label/, 'Descripción del botón (para lectores de pantalla)'],
+    [/^a-title/, 'Texto al pasar el ratón por el enlace'],
+    [/^a/, 'Botón o enlace'], [/^button/, 'Botón'], [/^summary/, 'Pregunta desplegable'],
+    [/^strong/, 'Texto destacado'], [/^blockquote/, 'Cita'], [/^img-alt/, 'Descripción de la foto'],
+    [/^titulo/, 'Título para Google'], [/^descripcion/, 'Descripción para Google'],
+    [/^og_titulo/, 'Título al compartir en redes'], [/^og_desc/, 'Descripción al compartir en redes']
+  ];
+  // Los que empiezan igual: el orden de NOMBRES importa (a-aria-label antes que a).
+  function nombreDe(f) {
+    var partes = f.clave.split('.');
+    var etiqueta = partes.slice(2).join('.') || partes[1] || f.clave;
+    var m = /^(.*?)-(\d+)$/.exec(etiqueta);
+    var base = m ? m[1] : etiqueta;
+    var num = m ? m[2] : '';
+    for (var i = 0; i < NOMBRES.length; i++) {
+      if (NOMBRES[i][0].test(base)) return NOMBRES[i][1] + (num ? ' ' + num : '');
+    }
+    var t = base.replace(/[-_.]+/g, ' ');
+    return t.charAt(0).toUpperCase() + t.slice(1) + (num ? ' ' + num : '');
+  }
+
+  function paginaDe(f) { return f.clave.split('.')[0]; }
+  function nombrePagina(c) {
+    var p = PAGINAS.filter(function (x) { return x[0] === c; })[0];
+    return p ? p[1] : c;
+  }
+  // Nombres de sección del código → lo que son para una persona.
+  var SECCIONES = {
+    'hero': 'Portada (lo primero que se ve)', 'hero tienda': 'Portada de la tienda',
+    'transition': 'Frase de transición', 'gallery': 'Galería de fotos',
+    'cta': 'Cierre: invitación a contactar', 'info grid': 'Información en cuadrícula',
+    'deportes nauticos': 'Deportes náuticos', 'quote': 'Cita',
+    'metadatos (seo)': 'Cómo sale en Google y al compartir',
+    'nav': 'Menú de arriba', 'menu-movil': 'Menú en el móvil', 'footer': 'Pie de página',
+    'base': 'Textos generales', 'general': 'Textos generales'
+  };
+  var PROPIOS = { ricky: 'Ricky', 'choroní': 'Choroní', choroni: 'Choroní', coche: 'Coche', margarita: 'Margarita',
+    roques: 'Roques', waterman: 'Waterman', canaima: 'Canaima', 'venezuela': 'Venezuela', 'europa': 'Europa' };
+  function propios(t) {
+    return t.replace(/[\wáéíóúñ]+/gi, function (w) { return PROPIOS[w.toLowerCase()] || w; });
+  }
+  function nombreSeccion(f) {
+    var partes = f.seccion.split(' · ');
+    var s = partes.length > 1 ? partes.slice(1).join(' · ') : f.seccion;
+    var clave = s.toLowerCase();
+    if (SECCIONES[clave]) return SECCIONES[clave];
+    var historia = /^ricky's story about (.+)$/i.exec(s);
+    if (historia) return 'La historia de Ricky sobre ' + propios(historia[1].toLowerCase());
+    // "RICKY BANNER" → "Ricky banner"; lo que ya viene en minúsculas no se toca.
+    if (s === s.toUpperCase()) {
+      s = propios(s.toLowerCase()).replace(/\bcta\b/g, 'CTA').replace(/\bseo\b/g, 'SEO');
+      s = s.charAt(0).toUpperCase() + s.slice(1);
+    }
+    return s;
+  }
+  function falta(f, idioma) { return !f[idioma].trim(); }
+
   /* ------------------------------ vistas ------------------------------ */
   function mostrar(cual) {
     ['carga', 'login', 'panel'].forEach(function (v) { $('vista-' + v).hidden = v !== cual; });
   }
 
-  function paginaDe(f) { return f.clave.split('.')[0]; }
-  function etiquetaSeccion(f) {
-    var partes = f.seccion.split(' · ');
-    return partes.length > 1 ? partes.slice(1).join(' · ') : f.seccion;
+  function mostrarPestana(cual) {
+    var textos = cual === 'textos';
+    $('tab-textos').hidden = !textos;
+    $('tab-fotos').hidden = textos;
+    [['textos', true], ['fotos', false]].forEach(function (p) {
+      var b = $('pestana-' + p[0]);
+      var activa = p[1] === textos;
+      b.classList.toggle('activa', activa);
+      b.setAttribute('aria-pressed', String(activa));
+    });
+    // La barra de "cambios sin guardar" solo tiene sentido con los textos.
+    actualizarPendientes();
+    if (!textos && fotosViejas) {
+      fotosViejas = false;
+      window.Fotos.cargar();
+    }
+    try { window.history.replaceState(null, '', textos ? '#textos' : '#fotos'); } catch (e) { /* da igual */ }
+    window.scrollTo(0, 0);
   }
-  function faltaIdioma(f, idioma) { return !f[idioma].trim(); }
 
   function actualizarPendientes() {
-    var n = sucias.size;
-    $('barra-pendientes').hidden = n === 0;
-    $('texto-pendientes').textContent = n === 1 ? '1 texto con cambios sin guardar' : n + ' textos con cambios sin guardar';
+    var n = borradores.size;
+    var visible = n > 0 && !$('tab-textos').hidden;
+    $('barra-pendientes').hidden = !visible;
+    if (n > 0) $('texto-pendientes').textContent = n === 1 ? '● 1 texto con cambios sin guardar' : '● ' + n + ' textos con cambios sin guardar';
   }
 
-  function actualizarResumen(visibles) {
-    var sinDe = filas.filter(function (f) { return faltaIdioma(f, 'de'); }).length;
-    var sinEn = filas.filter(function (f) { return faltaIdioma(f, 'en'); }).length;
-    $('resumen').textContent = 'Mostrando ' + visibles + ' de ' + filas.length + ' textos · Sin traducir: ' +
-      sinDe + ' al alemán, ' + sinEn + ' al inglés. Mientras falte una traducción, la web muestra el español.';
+  /* ------------------ la barra lateral de páginas ------------------ */
+  function resumenPagina(clave) {
+    var propias = filas.filter(function (f) { return paginaDe(f) === clave; });
+    var sinDe = propias.filter(function (f) { return falta(f, 'de'); }).length;
+    var sinEn = propias.filter(function (f) { return falta(f, 'en'); }).length;
+    var total = propias.length * 2;
+    return { n: propias.length, faltan: sinDe + sinEn, sinDe: sinDe, sinEn: sinEn, hecho: total ? 1 - (sinDe + sinEn) / total : 1 };
+  }
+
+  function pintarPaginas() {
+    var cont = $('lista-paginas');
+    cont.replaceChildren();
+    PAGINAS.forEach(function (p) {
+      var r = resumenPagina(p[0]);
+      if (r.n === 0) return;
+      var activa = !estado.texto && estado.pagina === p[0];
+      var b = el('button', 'pagina' + (activa ? ' activa' : ''));
+      b.type = 'button';
+      b.setAttribute('aria-current', activa ? 'page' : 'false');
+      b.appendChild(el('span', 'pagina-nombre', p[1]));
+      b.appendChild(el('span', 'pagina-n', r.n + ' textos'));
+      var barra = el('span', 'progreso');
+      barra.setAttribute('aria-hidden', 'true');
+      var relleno = el('i');
+      relleno.style.width = Math.round(r.hecho * 100) + '%';
+      barra.appendChild(relleno);
+      b.appendChild(barra);
+      b.appendChild(el('span', 'pagina-trad', r.faltan === 0 ? 'Todo traducido ✓' : 'Faltan ' + r.faltan + ' traducciones'));
+      b.addEventListener('click', function () {
+        estado.pagina = p[0];
+        estado.texto = '';
+        $('filtro-texto').value = '';
+        refrescar();
+        window.scrollTo(0, 0);
+      });
+      cont.appendChild(b);
+    });
   }
 
   function filtradas() {
-    var pagina = $('filtro-pagina').value;
-    var q = $('filtro-texto').value.trim().toLowerCase();
-    var soloFaltan = $('filtro-faltan').checked;
+    var q = estado.texto.trim().toLowerCase();
     return filas.filter(function (f) {
-      if (pagina && paginaDe(f) !== pagina) return false;
-      if (soloFaltan && !faltaIdioma(f, 'de') && !faltaIdioma(f, 'en')) return false;
-      if (q && (f.clave + ' ' + f.es + ' ' + f.de + ' ' + f.en).toLowerCase().indexOf(q) === -1) return false;
+      if (!q && paginaDe(f) !== estado.pagina) return false;
+      if (estado.faltan && !falta(f, 'de') && !falta(f, 'en')) return false;
+      if (q && (f.clave + ' ' + nombreDe(f) + ' ' + f.es + ' ' + f.de + ' ' + f.en).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
   }
 
-  /* ------------------------------ una fila ------------------------------ */
-  function ajustarAltura(t) {
-    t.style.height = 'auto';
-    t.style.height = Math.max(64, t.scrollHeight + 2) + 'px';
+  /* ------------------------------ guardar ------------------------------ */
+  // Mensaje de por qué no se puede guardar, o '' si todo bien.
+  function problema(cambios) {
+    if (Object.prototype.hasOwnProperty.call(cambios, 'es') && !cambios.es.replace(/<[^>]*>/g, '').trim() && !/<i /.test(cambios.es)) {
+      return 'El español no puede quedar vacío: es el texto que se muestra si falta una traducción.';
+    }
+    return '';
   }
 
-  function crearFila(f) {
+  async function guardarClave(f, cambios) {
+    var r = await api('PUT', '/contenido/' + encodeURIComponent(f.clave), cambios);
+    Object.keys(r.valores).forEach(function (i) { f[i] = r.valores[i]; });
+    borradores.delete(f.clave);
+    if (/\.img-alt/.test(f.clave)) fotosViejas = true;
+    return r;
+  }
+
+  /* ------------------------------ una tarjeta ------------------------------ */
+  function crearTarjeta(f, conPagina) {
     var caja = el('article', 'texto');
-    var cab = el('div', 'texto-cabecera');
-    cab.appendChild(el('code', '', f.clave));
-    if (f.html) cab.appendChild(el('span', 'etiqueta', 'Admite formato'));
-    var chips = el('span', '');
+    var nombre = nombreDe(f);
+    var borrador = borradores.get(f.clave) || {};
+
+    var cab = el('header', 'texto-cab');
+    cab.appendChild(el('h3', 'texto-nombre', nombre));
+    if (conPagina) cab.appendChild(el('span', 'chip-pagina', nombrePagina(paginaDe(f))));
+    var chips = el('span', 'chips-idioma');
     cab.appendChild(chips);
-    var pag = PAGINAS.filter(function (p) { return p[0] === paginaDe(f); })[0];
-    if (pag) {
-      var enlace = el('a', '', 'Ver en la web ↗');
-      enlace.href = pag[2];
-      enlace.target = '_blank';
-      enlace.rel = 'noopener';
-      cab.appendChild(enlace);
-    }
     caja.appendChild(cab);
 
+    var abiertos = { es: true, de: estado.traducciones, en: estado.traducciones };
+    var editores = {};
+    var envolturas = {};
+
+    function esMio(n) {
+      return Boolean(n && n.classList && n.classList.contains('editor-formato') && caja.contains(n));
+    }
+    if (f.html) caja.appendChild(window.Editor.barra(esMio));
+
     var rejilla = el('div', 'idiomas');
-    var campos = {};
     IDIOMAS.forEach(function (par) {
       var idioma = par[0];
-      var l = el('label', '', par[1]);
-      var t = document.createElement('textarea');
-      t.value = f[idioma];
-      t.spellcheck = true;
-      t.lang = idioma;
-      t.maxLength = 4000;
-      if (idioma !== 'es') t.placeholder = 'Sin traducir: la web muestra el español';
-      l.appendChild(t);
-      rejilla.appendChild(l);
-      campos[idioma] = t;
+      var w = el('div', 'idioma idioma-' + idioma);
+      var et = el('div', 'idioma-etiqueta');
+      et.appendChild(el('span', 'bandera', par[2]));
+      et.appendChild(el('span', '', par[1]));
+      w.appendChild(et);
+
+      var ed = window.Editor.crear({
+        html: f.html, valor: f[idioma], lang: idioma,
+        etiqueta: nombre + ' (' + par[1] + ')', alCambiar: marcar
+      });
+      if (borrador[idioma] !== undefined) ed.poner(borrador[idioma]);
+      if (idioma !== 'es') ed.nodo.dataset.vacio = 'Sin traducir. Mientras tanto, la web muestra el español.';
+      w.appendChild(ed.nodo);
+
+      rejilla.appendChild(w);
+      editores[idioma] = ed;
+      envolturas[idioma] = w;
     });
     caja.appendChild(rejilla);
-    if (f.html) {
-      caja.appendChild(el('p', 'nota-html',
-        'Formato permitido: <strong>negrita</strong>, <em>cursiva</em>, <br> (salto de línea) y enlaces <a href="…">. Lo demás se elimina al guardar.'));
-    }
 
-    var acciones = el('div', 'acciones');
+    var pie = el('footer', 'texto-pie');
     var boton = el('button', 'boton', 'Guardar');
     boton.type = 'button';
     boton.disabled = true;
-    var estado = el('span', 'estado');
-    estado.setAttribute('aria-live', 'polite');
-    acciones.appendChild(boton);
-    acciones.appendChild(estado);
-    caja.appendChild(acciones);
+    var msg = el('span', 'estado');
+    msg.setAttribute('aria-live', 'polite');
+    pie.appendChild(boton);
+    pie.appendChild(msg);
+    var clave = el('code', 'clave-tecnica', f.clave);
+    clave.title = 'Nombre interno de este texto (por si hace falta pasárselo a quien programa la web)';
+    pie.appendChild(clave);
+    caja.appendChild(pie);
 
-    function pintarChips() {
+    function pintarEstructura() {
+      IDIOMAS.forEach(function (par) { envolturas[par[0]].hidden = !abiertos[par[0]]; });
       chips.replaceChildren();
-      ['de', 'en'].forEach(function (i) {
-        if (faltaIdioma(f, i)) chips.appendChild(el('span', 'etiqueta falta', 'Falta ' + i.toUpperCase()));
+      [['de', 'Alemán'], ['en', 'Inglés']].forEach(function (par) {
+        var idioma = par[0];
+        var sin = falta(f, idioma) && editores[idioma].vacio();
+        var b = el('button', 'chip-idioma' + (sin ? ' falta' : ' hecho'),
+          sin ? 'Falta ' + par[1].toLowerCase() : par[1] + ' ✓');
+        b.type = 'button';
+        b.setAttribute('aria-expanded', String(abiertos[idioma]));
+        b.title = abiertos[idioma] ? 'Ocultar este idioma' : (sin ? 'Escribir la traducción' : 'Ver o editar este idioma');
+        b.addEventListener('click', function () {
+          abiertos[idioma] = !abiertos[idioma];
+          pintarEstructura();
+          ajustarTodo();
+          if (abiertos[idioma]) editores[idioma].enfocar();
+        });
+        chips.appendChild(b);
       });
+      // Un idioma con cambios sin guardar nunca se oculta.
+      caja.classList.toggle('con-traducciones', abiertos.de || abiertos.en);
     }
-    pintarChips();
+
+    function ajustarTodo() {
+      IDIOMAS.forEach(function (p) { if (editores[p[0]].ajustar) editores[p[0]].ajustar(); });
+    }
 
     function cambios() {
       var c = {};
       IDIOMAS.forEach(function (par) {
-        if (campos[par[0]].value !== f[par[0]]) c[par[0]] = campos[par[0]].value;
+        if (editores[par[0]].cambiado()) c[par[0]] = editores[par[0]].valor();
       });
       return c;
     }
+
     function marcar() {
-      var hay = Object.keys(cambios()).length > 0;
+      var c = cambios();
+      var hay = Object.keys(c).length > 0;
       boton.disabled = !hay;
       caja.classList.toggle('sucio', hay);
-      if (hay) sucias.add(f.clave); else sucias.delete(f.clave);
-      if (hay) { estado.textContent = ''; estado.className = 'estado'; }
+      if (hay) {
+        borradores.set(f.clave, c);
+        msg.textContent = 'Sin guardar';
+        msg.className = 'estado pendiente';
+      } else {
+        borradores.delete(f.clave);
+        msg.textContent = '';
+        msg.className = 'estado';
+      }
       actualizarPendientes();
     }
 
-    IDIOMAS.forEach(function (par) {
-      var t = campos[par[0]];
-      t.addEventListener('input', function () { ajustarAltura(t); marcar(); });
-      t.addEventListener('keydown', function (e) {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-          e.preventDefault();
-          if (!boton.disabled) boton.click();
-        }
-      });
-    });
+    // Si ya había un borrador, se abre el idioma donde estaba escrito.
+    Object.keys(borrador).forEach(function (i) { abiertos[i] = true; });
+    pintarEstructura();
+    if (Object.keys(borrador).length) marcar();
 
     boton.addEventListener('click', async function () {
       var c = cambios();
-      if (Object.prototype.hasOwnProperty.call(c, 'es') && !c.es.trim()) {
-        estado.textContent = 'El español no puede quedar vacío.';
-        estado.className = 'estado mal';
-        return;
-      }
+      var p = problema(c);
+      if (p) { msg.textContent = p; msg.className = 'estado mal'; return; }
       boton.disabled = true;
-      estado.textContent = 'Guardando…';
-      estado.className = 'estado';
+      msg.textContent = 'Guardando…';
+      msg.className = 'estado';
       try {
-        var r = await api('PUT', '/contenido/' + encodeURIComponent(f.clave), c);
+        var r = await guardarClave(f, c);
         Object.keys(r.valores).forEach(function (i) {
-          f[i] = r.valores[i];
-          campos[i].value = r.valores[i];
-          ajustarAltura(campos[i]);
+          editores[i].poner(r.valores[i]);
+          editores[i].reiniciarBase();
         });
-        pintarChips();
-        marcar();
-        estado.textContent = r.ajustado
-          ? 'Guardado. Se quitó formato no permitido (revisa el texto).'
+        caja.classList.remove('sucio');
+        pintarEstructura();
+        msg.textContent = r.ajustado
+          ? 'Guardado. Se quitó formato que no está permitido: revisa cómo quedó.'
           : 'Guardado ✓ Ya se ve en la web.';
-        estado.className = 'estado ok';
-        actualizarResumen(filtradas().length);
+        msg.className = 'estado ok';
+        actualizarPendientes();
+        pintarPaginas();
+        pintarResumen(filtradas().length);
       } catch (e) {
         boton.disabled = false;
-        estado.className = 'estado mal';
-        estado.textContent = e.status === 401
+        msg.className = 'estado mal';
+        msg.textContent = e.status === 401
           ? 'La sesión caducó. Copia tu texto, recarga la página y vuelve a entrar.'
           : e.message;
       }
     });
 
-    caja._ajustar = function () { IDIOMAS.forEach(function (p) { ajustarAltura(campos[p[0]]); }); };
+    caja.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        if (!boton.disabled) boton.click();
+      }
+    });
+
+    caja._ajustar = ajustarTodo;
     return caja;
   }
 
   /* ------------------------------ la lista ------------------------------ */
+  function pintarResumen(visibles) {
+    var q = estado.texto.trim();
+    if (q) {
+      $('titulo-pagina').textContent = 'Resultados de la búsqueda';
+      $('ver-pagina').hidden = true;
+      $('ayuda-pagina').hidden = true;
+      $('resumen').textContent = visibles + (visibles === 1 ? ' texto encontrado' : ' textos encontrados') + ' para «' + q + '» en toda la web.';
+      return;
+    }
+    var p = PAGINAS.filter(function (x) { return x[0] === estado.pagina; })[0];
+    $('titulo-pagina').textContent = p[1];
+    $('ver-pagina').hidden = false;
+    $('ver-pagina').href = p[2];
+    $('ayuda-pagina').hidden = false;
+    var r = resumenPagina(estado.pagina);
+    $('resumen').textContent = (estado.faltan ? 'Mostrando ' + visibles + ' de ' + r.n + ' textos. ' : r.n + ' textos en esta página. ') +
+      (r.faltan === 0
+        ? 'Todo está traducido.'
+        : 'Sin traducir: ' + r.sinDe + ' al alemán y ' + r.sinEn + ' al inglés. Mientras falte una traducción, la web muestra el español.');
+  }
+
   function pintarLista() {
     var lista = $('lista');
     lista.replaceChildren();
     var visibles = filtradas();
-    actualizarResumen(visibles.length);
+    pintarResumen(visibles.length);
 
     if (visibles.length === 0) {
-      lista.appendChild(el('p', 'suave', 'No hay textos con ese filtro.'));
+      lista.appendChild(el('p', 'suave vacio', estado.texto
+        ? 'No encontré ningún texto con esas palabras. Prueba con otra.'
+        : 'No hay textos que enseñar con ese filtro.'));
       return;
     }
 
+    var conPagina = Boolean(estado.texto.trim());
     var grupos = new Map();
     visibles.forEach(function (f) {
-      if (!grupos.has(f.seccion)) grupos.set(f.seccion, []);
-      grupos.get(f.seccion).push(f);
+      var k = (conPagina ? paginaDe(f) + '|' : '') + f.seccion;
+      if (!grupos.has(k)) grupos.set(k, []);
+      grupos.get(k).push(f);
     });
 
-    // Con una página elegida o una búsqueda, las secciones salen abiertas; con
-    // "todas las páginas" y sin búsqueda, cerradas, para no pintar cientos de campos.
-    var abrir = Boolean($('filtro-pagina').value || $('filtro-texto').value.trim() || $('filtro-faltan').checked);
+    // Con búsqueda o filtro las secciones salen abiertas; en la vista normal,
+    // solo la primera (hay hasta ~170 textos por página).
+    var abrirTodo = Boolean(estado.texto.trim() || estado.faltan);
     var pintados = 0;
+    var primera = true;
 
-    grupos.forEach(function (items, seccion) {
+    grupos.forEach(function (items) {
       var d = el('details', 'seccion');
       var s = el('summary', '');
-      s.appendChild(el('span', '', etiquetaSeccion(items[0])));
+      var titulo = (conPagina ? nombrePagina(paginaDe(items[0])) + ' · ' : '') + nombreSeccion(items[0]);
+      s.appendChild(el('span', 'seccion-nombre', titulo));
       s.appendChild(el('span', 'cuenta', items.length + (items.length === 1 ? ' texto' : ' textos')));
       d.appendChild(s);
 
@@ -250,66 +443,96 @@
       function llenar() {
         if (lleno) return;
         lleno = true;
-        items.forEach(function (f) {
-          var fila = crearFila(f);
-          cuerpo.appendChild(fila);
-        });
+        items.forEach(function (f) { cuerpo.appendChild(crearTarjeta(f, conPagina)); });
         Array.prototype.forEach.call(cuerpo.children, function (c) { if (c._ajustar) c._ajustar(); });
       }
       d.appendChild(cuerpo);
       d.addEventListener('toggle', function () { if (d.open) llenar(); });
 
-      if (abrir && pintados < MAX_RENDER) {
+      // Una sección con borradores se abre siempre: lo escrito no se esconde.
+      var conBorrador = items.some(function (f) { return borradores.has(f.clave); });
+      if ((abrirTodo && pintados < MAX_ABIERTOS) || (primera && !abrirTodo) || conBorrador) {
         d.open = true;
         pintados += items.length;
       }
+      primera = false;
       lista.appendChild(d);
     });
-
-    if (abrir && pintados >= MAX_RENDER) {
-      lista.appendChild(el('p', 'suave', 'Hay muchas secciones: las que no se abrieron solas se abren pulsando en ellas.'));
-    }
   }
 
-  /* El filtro redibuja la lista y descartaría lo escrito sin guardar. */
-  function confirmarDescarte() {
-    if (sucias.size === 0) return true;
-    if (!window.confirm('Tienes cambios sin guardar. Si sigues, se pierden. ¿Continuar?')) return false;
-    sucias.clear();
-    actualizarPendientes();
-    return true;
+  function refrescar() {
+    pintarPaginas();
+    pintarLista();
   }
 
-  function prepararFiltros() {
-    var sel = $('filtro-pagina');
-    sel.replaceChildren();
-    var todas = el('option', '', 'Todas las páginas');
-    todas.value = '';
-    sel.appendChild(todas);
-    PAGINAS.forEach(function (p) {
-      var o = el('option', '', p[1]);
-      o.value = p[0];
-      sel.appendChild(o);
-    });
-    sel.value = 'index';
+  function irATexto(clave) {
+    estado.texto = clave;
+    estado.faltan = false;
+    $('filtro-faltan').checked = false;
+    $('filtro-texto').value = clave;
+    mostrarPestana('textos');
+    refrescar();
+  }
 
-    var previo = { pagina: sel.value, texto: '', faltan: false };
-    function alCambiar() {
-      if (!confirmarDescarte()) {
-        sel.value = previo.pagina;
-        $('filtro-texto').value = previo.texto;
-        $('filtro-faltan').checked = previo.faltan;
-        return;
+  /* ------------------------------ guardar todo ------------------------------ */
+  async function guardarTodo() {
+    var lote = Array.from(borradores.entries());
+    if (lote.length === 0) return;
+    var boton = $('guardar-todo');
+    boton.disabled = true;
+    var fallos = [];
+    for (var i = 0; i < lote.length; i++) {
+      $('texto-pendientes').textContent = 'Guardando ' + (i + 1) + ' de ' + lote.length + '…';
+      var f = porClave[lote[i][0]];
+      var p = problema(lote[i][1]);
+      if (!f || p) { fallos.push(nombreDe(f || { clave: lote[i][0] }) + ': ' + (p || 'ya no existe')); continue; }
+      try {
+        await guardarClave(f, lote[i][1]);
+      } catch (e) {
+        fallos.push(nombreDe(f) + ': ' + e.message);
+        if (e.status === 401) break;
       }
-      previo = { pagina: sel.value, texto: $('filtro-texto').value, faltan: $('filtro-faltan').checked };
-      pintarLista();
     }
-    sel.addEventListener('change', alCambiar);
-    $('filtro-faltan').addEventListener('change', alCambiar);
-    var temporizador;
-    $('filtro-texto').addEventListener('input', function () {
-      clearTimeout(temporizador);
-      temporizador = setTimeout(alCambiar, 250);
+    boton.disabled = false;
+    refrescar();
+    actualizarPendientes();
+    if (fallos.length) {
+      window.alert('No se pudo guardar todo:\n\n' + fallos.join('\n') + '\n\nLo que no se guardó sigue escrito en su sitio.');
+    } else {
+      var t = $('texto-pendientes');
+      $('barra-pendientes').hidden = false;
+      t.textContent = '✓ Todo guardado. Ya se ve en la web.';
+      setTimeout(actualizarPendientes, 2500);
+    }
+  }
+
+  /* ------------------------------ filtros ------------------------------ */
+  function prepararFiltros() {
+    var t;
+    $('filtro-texto').addEventListener('input', function (e) {
+      clearTimeout(t);
+      var v = e.target.value;
+      t = setTimeout(function () { estado.texto = v; refrescar(); }, 250);
+    });
+    $('filtro-faltan').addEventListener('change', function (e) {
+      estado.faltan = e.target.checked;
+      pintarLista();
+    });
+    $('ver-traducciones').checked = estado.traducciones;
+    $('ver-traducciones').addEventListener('change', function (e) {
+      estado.traducciones = e.target.checked;
+      try { window.localStorage.setItem('wx_traducciones', estado.traducciones ? '1' : '0'); } catch (x) { /* da igual */ }
+      pintarLista();
+    });
+    $('guardar-todo').addEventListener('click', guardarTodo);
+    $('pestana-textos').addEventListener('click', function () { mostrarPestana('textos'); });
+    $('pestana-fotos').addEventListener('click', function () { mostrarPestana('fotos'); });
+    $('ver-clave').addEventListener('click', function () {
+      var c = $('form-login').password;
+      var ver = c.type === 'password';
+      c.type = ver ? 'text' : 'password';
+      this.textContent = ver ? 'Ocultar' : 'Mostrar';
+      this.setAttribute('aria-pressed', String(ver));
     });
   }
 
@@ -319,17 +542,21 @@
     try {
       var datos = await api('GET', '/contenido');
       filas = datos.filas;
+      porClave = {};
+      filas.forEach(function (f) { porClave[f.clave] = f; });
       $('usuario').textContent = datos.email;
       $('aviso-panel').hidden = true;
-      sucias.clear();
+      borradores.clear();
       actualizarPendientes();
       mostrar('panel');
-      pintarLista();
+      refrescar();
+      mostrarPestana(window.location.hash === '#fotos' ? 'fotos' : 'textos');
     } catch (e) {
       if (e.status === 401) return mostrar('login');
       mostrar('panel');
       filas = [];
       $('lista').replaceChildren();
+      $('lista-paginas').replaceChildren();
       $('resumen').textContent = '';
       $('aviso-panel').hidden = false;
       $('aviso-panel').textContent = e.message;
@@ -339,9 +566,10 @@
   $('form-login').addEventListener('submit', async function (ev) {
     ev.preventDefault();
     var f = ev.target;
-    var boton = f.querySelector('button');
+    var boton = f.querySelector('button[type=submit]');
     $('error-login').textContent = '';
     boton.disabled = true;
+    boton.textContent = 'Entrando…';
     try {
       await api('POST', '/login', { email: f.email.value, password: f.password.value });
       f.password.value = '';
@@ -350,22 +578,33 @@
       $('error-login').textContent = e.message;
     } finally {
       boton.disabled = false;
+      boton.textContent = 'Entrar';
     }
   });
 
   $('salir').addEventListener('click', async function () {
-    if (!confirmarDescarte()) return;
+    if (borradores.size > 0 && !window.confirm('Tienes textos sin guardar. Si sales, se pierden. ¿Salir de todos modos?')) return;
     try { await api('POST', '/logout', {}); } catch (e) { /* da igual: se vuelve al login */ }
     filas = [];
+    borradores.clear();
     $('lista').replaceChildren();
     mostrar('login');
   });
 
   window.addEventListener('beforeunload', function (e) {
-    if (sucias.size > 0) { e.preventDefault(); e.returnValue = ''; }
+    if (borradores.size > 0) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      // Fuera de una tarjeta, Ctrl+S guarda todo en vez de abrir "Guardar página".
+      var dentro = document.activeElement && document.activeElement.closest && document.activeElement.closest('.texto');
+      if (!dentro && !$('tab-textos').hidden) { e.preventDefault(); guardarTodo(); }
+    }
   });
 
   prepararFiltros();
+  window.Fotos.iniciar({ api: api, el: el, $: $, irATexto: irATexto });
   api('GET', '/sesion').then(
     function (d) { if (d.ok) cargarPanel(); else mostrar('login'); },
     function () { mostrar('login'); }

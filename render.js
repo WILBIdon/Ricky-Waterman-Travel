@@ -8,6 +8,7 @@ const nunjucks = require('nunjucks');
 const fs = require('fs');
 const path = require('path');
 const contenido = require('./lib/contenido');
+const medios = require('./lib/medios');
 
 const VERSION_CSS = '3.3';
 const VERSION_SHOP = '1.0';
@@ -58,7 +59,9 @@ function render(clave, idioma) {
     version_shop: VERSION_SHOP
   });
   ctx.cuerpo = env.render('paginas/' + clave + '.njk', ctx);
-  return env.render('base.njk', ctx);
+  // Las fotos que Ricky cambió en el panel se sustituyen aquí, en el HTML ya
+  // hecho: las plantillas y el diseño no se tocan (ver lib/medios.js).
+  return medios.aplicar(env.render('base.njk', ctx));
 }
 
 module.exports = { render: render, claves: Object.keys(paginas) };

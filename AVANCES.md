@@ -763,3 +763,59 @@ dejan como estaban, por ser histórico.
    cerrar el registro.
 5. Decidir el plan de Supabase: el Free se pausa por inactividad, y con el
    proyecto en pausa el panel no puede ni entrar ni guardar.
+
+---
+
+# Sesión 2026-12-04 · Panel v2: editor visual, fotos y cara amable
+
+## Qué pidió Ricky (vía el dueño del proyecto)
+1. Que los estilos de los textos (negrita, colores, mayúsculas) **no se rompan ni se vean como código**.
+2. Poder **administrar y cambiar las fotos**, guardándolas en Supabase.
+3. Un panel **más humano e intuitivo**, no "plano y robot".
+
+## Antes de nada: un incidente
+Al pasar el panel a `main`, la web pública estuvo **caída unos 8-10 minutos** (502). Causa: `sanitize-html` exige Node ≥ 22.12 y el `Dockerfile` usaba `node:18-alpine`; con Node 18 el servidor moría al arrancar (`ERR_REQUIRE_ESM`). Se había probado todo con Node 22 y no con el de Railway. **Arreglo:** `node:22-alpine` y `engines` ≥ 22.12 (commit `ddd4247`). Lección: probar también con la versión de Node del Dockerfile.
+
+## Lo que se hizo
+
+| Archivo | Para qué |
+|---|---|
+| `admin/editor.js` (nuevo) | Editor visual: negrita/cursiva/enlace con botones; iconos como pieza; pegar solo texto; Intro = `<br>` |
+| `admin/fotos.js` (nuevo) | Pestaña de fotos: elegir, reducir y pasar a WebP en el navegador, vista previa, subir, volver a la original, arrastrar y soltar |
+| `admin/app.js`, `app.css`, `index.html` | Rehechos: páginas con progreso, nombres en español, borradores, "Guardar todo", traducciones plegables, móvil |
+| `lib/medios.js` (nuevo) | Inventario de fotos (se lee de las plantillas), Storage, sustitución al servir |
+| `lib/admin.js` | Rutas `GET/PUT/DELETE /api/medios`; CSP deja ver Supabase y `blob:` |
+| `render.js` | Una línea: `medios.aplicar(...)` sobre el HTML final |
+
+## Cómo funciona lo de las fotos
+- La web sigue pidiendo `assets/roques-g1.webp` en sus plantillas. Si Ricky la cambió, al servir la página se sustituye **esa ruta** por la de Supabase Storage (`?v=fecha` para romper cachés). Las plantillas y el diseño no se tocan.
+- Sin cambios, o si Supabase falla: se sirven las del repo. Nunca una foto rota.
+- Solo se pueden cambiar las **47 fotos que salen en las plantillas** (la lista se lee de ahí, no hay lista que mantener). No: vídeos, las 2 imágenes del CSS, fotos de la tienda.
+- El servidor comprueba los primeros bytes (WebP/PNG/JPG real; el tipo que dice el navegador no se cree), máximo 8 MB, y solo acepta rutas del inventario.
+- El bucket `medios` (público, solo imágenes) se creó en el Supabase real el 2026-12-04 al probar la API de Storage; el código también lo crea solo si falta. La tabla `medios` ya venía en `supabase/01-esquema.sql`: **no hace falta SQL nuevo**.
+- Las descripciones (`alt`) ya eran textos del panel en 3 idiomas: no se duplicaron.
+
+## Sobre "los estilos se rompen"
+Se comprobó con los 81 textos con formato: **ninguno perdía color ni negrita al guardar** (14 con `style`, 0 perdidos). El problema real era que Ricky veía `<span style="color:#fff">` y podía romperlo escribiendo encima. Ahora se ve el texto con su formato y el código no se muestra. Los colores claros (blanco, dorado) llevan un fondo oscuro de cortesía solo en el panel, para poder leerse.
+
+## Verificado
+Contra un Supabase simulado (ampliado con Storage y `medios`), Node 22:
+- Panel: **76/76** en navegador real (Chromium): login, nombres, borradores entre páginas, formato, iconos, Intro, pegar, texto escrito como `<img onerror>` queda escapado, validaciones, traducciones, búsqueda, "Guardar todo", Ctrl+S, fotos (subir/cancelar/volver), móvil sin scroll horizontal, **consola sin errores ni violaciones de CSP**.
+- API de fotos: **56/56** (sin sesión, rutas trampa `../server.js`, HTML disfrazado de foto → 415, >8 MB → 413, restaurar, Supabase caído, tabla ausente).
+- API de textos y seguridad: **84/84** (sin regresión). Sanitizador: todo OK.
+- Las 8 páginas públicas salen **byte a byte iguales** a `main` mientras no se cambie ninguna foto.
+- Con Supabase real: se probó la API de Storage con la clave secreta (crear bucket, subir, leer sin clave, borrar). **No** se ha subido una foto desde el panel real en el navegador.
+
+## Dos hallazgos de las pruebas, ya corregidos
+- Intro en el editor metía un `\n` (en la web, un simple espacio) en vez de `<br>`.
+- El navegador copia estilos en línea al aplicar negrita y la CSP del panel lo bloqueaba (error en consola): los colores del editor ahora se ven con clases CSS.
+
+## Sin explicar
+Una tanda de la prueba de API salió con 1 fallo la primera vez y no se reprodujo en 5 repeticiones posteriores (84/84 siempre). Sospecha: la primera lectura de la caché justo tras arrancar. No se pudo confirmar.
+
+## Pendiente
+1. Subir esta versión a `main` (está en la rama `claude/awesome-lamport-iq95ih`).
+2. Probar en producción: entrar, cambiar un texto, cambiar una foto.
+3. Mover **todas** las fotos originales a Storage y retirar `uploads/` (resto de la fase 4).
+4. Fase 3: rutas `/de/ /en/ /es/` y traducciones.
+5. Plan de Supabase: el Free se pausa por inactividad.

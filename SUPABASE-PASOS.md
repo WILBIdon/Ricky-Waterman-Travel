@@ -204,14 +204,24 @@ email y la contraseña de 6.1.
 
 ### Qué puede y qué no puede hacer el panel
 
-- **Sí:** editar los 571 textos en español, alemán e inglés, uno al lado del
-  otro; ver cuáles faltan por traducir; los cambios se ven al instante en la web.
-- **No:** tocar el diseño, el CSS ni la estructura de las páginas. Tampoco
-  subir fotos todavía (eso es la fase 4).
+- **Textos:** editar los 571 textos en español, alemán e inglés. Se ven con su
+  formato (negrita, colores, iconos) y **sin código**: solo se tocan las palabras.
+  Se ve cuáles faltan por traducir, y los cambios aparecen al instante en la web.
+- **Fotos:** cambiar cualquiera de las 47 fotos de la web. Se elige el archivo, se
+  ve cómo queda y se confirma. El navegador la reduce y la pasa a WebP antes de
+  subirla. Se puede volver a la original con un botón. Las fotos nuevas se guardan
+  en Supabase Storage (almacén `medios`, que se crea solo la primera vez).
+  Las descripciones de las fotos (`alt`) son textos normales: están en la pestaña
+  Textos, en los tres idiomas.
+- **No:** tocar el diseño, el CSS ni la estructura de las páginas. Tampoco se
+  pueden cambiar desde aquí los vídeos, las dos imágenes que cita el CSS ni las
+  fotos de la tienda (las pinta JavaScript).
 - Si falta una traducción, la web muestra el español: nunca queda un hueco.
 - El español no puede quedar vacío (es el respaldo de los otros dos idiomas).
 - En los textos con formato solo se admite negrita, cursiva, salto de línea,
   iconos y enlaces. Lo demás se elimina al guardar.
+- Lo escrito y sin guardar no se pierde al cambiar de página; hay un botón
+  **Guardar todo** abajo.
 
 ### Si algo falla
 
@@ -223,6 +233,8 @@ email y la contraseña de 6.1.
 | "No es seguro editar" al cargar | El servidor no pudo leer la base. Casi siempre es la pausa, o el SQL del paso 3 sin ejecutar |
 | "Demasiados intentos" | 8 fallos desde la misma conexión: se desbloquea solo a los 15 minutos |
 | "Falta ejecutar el SQL" al guardar | Falta el paso 3 |
+| "Falta la tabla de fotos" | Falta el paso 3 (la tabla `medios` va en el mismo SQL) |
+| Una foto nueva no se ve en la web | Espera hasta 1 minuto y recarga con Ctrl+F5: el navegador puede tener la antigua |
 
 ---
 
