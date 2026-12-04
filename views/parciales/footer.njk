@@ -7,7 +7,10 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html">
-          <img width="80" height="80" decoding="async" src="assets/logo-nav.webp" alt="{{ t('comun.footer.img-alt') }}">
+          <picture>
+            <source media="(max-width: 860px)" srcset="assets/logo-movil-turquesa.webp" width="384" height="384">
+            <img width="80" height="80" decoding="async" src="assets/logo-nav.webp" alt="{{ t('comun.footer.img-alt') }}">
+          </picture>
           <span class="name">{{ t('comun.footer.span') }}</span>
         </a>
         <p>{{ t('comun.footer.p') }}</p>

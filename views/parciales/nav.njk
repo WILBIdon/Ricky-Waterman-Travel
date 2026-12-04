@@ -6,7 +6,10 @@
 <header class="nav-floating" id="main-nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
-        <img width="80" height="80" decoding="async" src="assets/logo-nav.webp" alt="{{ t('comun.nav.img-alt') }}">
+        <picture>
+          <source media="(max-width: 860px)" srcset="assets/logo-movil-blanco.webp" width="384" height="384">
+          <img width="80" height="80" decoding="async" src="assets/logo-nav.webp" alt="{{ t('comun.nav.img-alt') }}">
+        </picture>
         <div class="nav-logo-text">{{ t('comun.nav.div') | safe }}</div>
       </a>
       <div class="nav-links">

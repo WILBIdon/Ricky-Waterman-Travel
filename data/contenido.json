@@ -2071,6 +2071,13 @@
     "tipo": "texto",
     "seccion": "index · HERO"
   },
+  "index.hero.reproducir": {
+    "es": "Reproducir el vídeo de fondo",
+    "de": "Hintergrundvideo abspielen",
+    "en": "Play background video",
+    "tipo": "texto",
+    "seccion": "index · HERO"
+  },
   "index.transition.p": {
     "es": "A <strong style=\"color: #fff; font-weight: 800;\">8.000 km</strong> de la lluvia y el gris, te espera <strong style=\"color: var(--gold); font-weight: 800;\">otra temperatura de vida.</strong>",
     "de": "<strong style=\"color: #fff; font-weight: 800;\">8.000 km</strong> entfernt von Regen und Grau wartet <strong style=\"color: var(--gold); font-weight: 800;\">eine andere Temperatur des Lebens</strong> auf dich.",

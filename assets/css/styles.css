@@ -1967,12 +1967,17 @@ footer {
   .nav-floating { padding: 12px 20px; }
   .nav-floating.scrolled { padding: 10px 20px; }
   .nav-logo { gap: 10px; }
-  .nav-logo img { height: 72px; }
+  /* En móvil se usa el logo solo con el lettering (sin el texto del anillo,
+     que a este tamaño no se lee). Grande arriba, compacto al bajar. */
+  .nav-logo img { height: 84px; transition: height 0.3s, transform 0.3s; }
+  .nav-floating.scrolled .nav-logo img { height: 56px; }
+  .footer-brand img { height: 56px; }
   .nav-logo-text { font-size: 0.78rem; white-space: normal; line-height: 1.2; }
   .shop-hero { padding-top: 140px; min-height: 48vh; }
 }
 @media (max-width: 600px) {
-  .nav-logo img { height: 60px; }
+  .nav-logo img { height: 76px; }
+  .nav-floating.scrolled .nav-logo img { height: 52px; }
   /* El logo ya dice "Ricky Waterman": el wordmark repetido no cabe ni aporta. */
   .nav-logo-text { display: none; }
   .shop-hero { padding-top: 125px; }
@@ -2362,3 +2367,36 @@ footer {
 /* Los logos llevan width/height en el HTML (evita saltos de página); aquí se
    queda la proporción original al darles altura por CSS. */
 .nav-logo img, .footer-brand img { width: auto; }
+
+/* ---------- Botón de reproducir el video de portada ----------
+   Solo aparece si el video no arrancó solo (ahorro de datos, "reducir
+   movimiento", modo de bajo consumo). 52 px: cómodo con el dedo. */
+.hero-play {
+  position: absolute;
+  left: 20px;
+  bottom: 28px;
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  background: rgba(9, 29, 48, 0.6);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+.hero-play[hidden] { display: none; }
+.hero-play:hover { background: rgba(34, 181, 216, 0.55); transform: scale(1.06); }
+.hero-play span {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent #fff;
+}
+.hero-play:focus-visible { outline: 3px solid var(--gold, #ffc857); outline-offset: 3px; }
+
