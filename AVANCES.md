@@ -913,3 +913,36 @@ Rama `claude/awesome-lamport-iq95ih`, subida a `main` por orden del dueño del p
 ## Pendiente
 Igual que antes (EMAIL_CONTACTO, Roques, día 3, Margarita+Coche, arena, legal, foto real de Caracas, Supabase Free) y además: **definir `SITIO_URL` cuando exista el dominio**.
 
+---
+
+# Sesión 2026-12-04 (4) · Los 5 puntos: tripulación, traducción automática, móvil, SEO/GEO, respaldo y seguridad
+
+Plan en `PLAN-SIGUIENTE.md` (aprobado por el dueño con "sí"), seguimiento en `PROGRESO.md`. Rama `claude/awesome-lamport-iq95ih`.
+
+## 1 · «La tripulación» en el menú
+El enlace del menú (escritorio, móvil y pie) ya no dice «Sobre nosotros»: «La tripulación» / «Die Crew» / «The Crew». Es un texto editable del panel.
+
+## 2 · Traducción automática en el panel
+Al guardar un texto en un idioma, el servidor traduce los otros dos con Claude (`lib/traducir.js`, clave `ANTHROPIC_API_KEY`; opcional `TRADUCTOR_MODELO`). Sin clave el panel lo dice y guarda solo lo escrito.
+- Interruptor «Traducir a los otros idiomas al guardar», «Deshacer la traducción», marca «por revisar» (solo en el navegador), «Traducir lo que falta» (rellena huecos sin pisar nada).
+- Antes de guardar una traducción se comprueban etiquetas HTML, números, enlaces y largo; si algo no cuadra, ese idioma no se toca y se avisa. Tope de 200 traducciones por hora. El HTML traducido pasa por el mismo sanitizador que lo escrito a mano.
+- Es traducción **automática**, no revisada por una persona nativa.
+- Pruebas: `node scripts/probar-traduccion.js` (36) y el recorrido completo con servidores falsos (66 API + 38 panel + 8 sin clave). **No se llamó a la API real de Anthropic** (se probó con un servidor falso con la misma forma).
+
+## 3 · Móvil
+A 390 px: 334 zonas de toque menores de 44 px → 0; 117 textos menores de 14 px → 0 (quedan 8 del dibujo SVG de las camisas); párrafos de lectura de 15–16 px; WhatsApp flotante más pequeño; el aviso de idioma ya no tapa el botón; el menú móvil tiene scroll propio.
+
+## 4 · SEO/GEO (Europa, DE/EN) y velocidad
+Fuentes e iconos propios (sin Google Fonts ni Font Awesome), compresión brotli/gzip, caché larga, fotos pesadas reducidas, favicon, imágenes 1200×630 para compartir, metadatos DE/EN con palabras clave, «Datos clave» + preguntas frecuentes en 3 idiomas, JSON-LD (agencia, web, migas, viajes con precio, destinos, persona, FAQ), `llms.txt` / `llms-full.txt`, `robots.txt` con rastreadores de IA y sitemap con `lastmod`. Lighthouse móvil: Inicio 69 → 90, Destinos 67 → 80, Roques 71 → 96; SEO 100. `node scripts/probar-seo.js` (916 comprobaciones). **No hay garantía de posiciones ni de que un asistente de IA cite la web**: esto solo quita obstáculos.
+
+## 5 · Seguridad y respaldo
+- **Fallo real encontrado y corregido** (ya estaba en producción): `/assets/..%2fserver.js`, `/assets/..%2fpackage.json` y `/de/..%2fserver.js` devolvían el archivo del servidor (el filtro miraba el prefijo y `express.static` normalizaba después). Ahora se normaliza la ruta ya decodificada y se rechaza cualquier cosa que cambie, además de `\` y NUL.
+- Cabeceras en todas las respuestas (`lib/seguridad.js`): CSP, HSTS (solo por https), anti-marcos, `nosniff`, Referrer-Policy, Permissions-Policy, COOP. La CSP permite estilos y scripts «en línea» porque la web los usa; corta terceros, objetos, marcos y formularios ajenos. El panel mantiene su CSP estricta propia.
+- CMS antiguo retirado del servidor (API sin autenticación, `multer`, `ADMIN_TOKEN`, `data/cms_db.json`, `data/backups/`); Docker corre como usuario `node`; `npm audit` sin vulnerabilidades; sin secretos en el árbol ni en el historial.
+- **Respaldo** (`RESPALDO.md`): copia automática cada 6 h al almacén **privado** `respaldos` de Supabase (solo si hubo cambios, últimas 30; se niega a subir si el almacén es público); pestaña **Respaldo** en el panel (estado, «Crear una copia ahora», descarga completa); `scripts/respaldo-completo.js` (con el código en un `git bundle`) y `scripts/restaurar.js` (simulación por defecto, `--aplicar` guarda antes lo que hay, comprueba huellas SHA-256, no borra nada). Zip propio sin dependencias (`lib/zip.js`). Pruebas: `node scripts/probar-respaldo.js` (81) + panel en navegador (38).
+- Auditoría en navegador real de las 11 páginas × 3 idiomas × escritorio/móvil: 0 violaciones de CSP, 0 desbordes, 0 fotos rotas, menú móvil funcionando. Único aviso: las 3 tarjetas de la tripulación cargan el mismo vídeo de relleno (`hero-video.mp4`, 6 MB) y Chrome corta las peticiones repetidas (inofensivo, pero pesa; ver `PENDIENTES.md`).
+
+## Límites
+- El respaldo y la restauración se probaron contra un Supabase simulado; no contra el real (hasta el cierre de esta sesión). Los detalles de la API de Storage (listar, borrar varios, descarga autenticada) están escritos según su documentación.
+- Alemán e inglés siguen sin revisión de una persona nativa.
+

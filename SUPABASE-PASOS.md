@@ -265,6 +265,11 @@ Reglas: lo que Ricky haya escrito (español, alemán o inglés) **nunca se pisa*
 
 El script también actualiza ahora el **alemán y el inglés** cuando siguen siendo los de fábrica (antes solo rellenaba los vacíos); si Ricky los corrigió, se respetan.
 
+**Versión «los 5 puntos» (tripulación, traducción automática, móvil, SEO/GEO, respaldo):** además de lo anterior cambia **3 textos en español** de metadatos, **varios metadatos en alemán/inglés** y añade **unas 60 claves** (SEO: datos clave, preguntas frecuentes, descripciones; menú «La tripulación»). Mismo procedimiento: simulación y luego `--aplicar`, con `--antes` = `git show 17c1228:data/contenido.json` si no se sincronizó nada desde entonces.
+
+### El almacén `respaldos` (nuevo)
+No hay que crearlo a mano: el servidor lo crea **privado** al hacer la primera copia (en unas horas, o al pulsar «Crear una copia ahora» en `/admin` → Respaldo). Para comprobarlo: Supabase → Storage → debe aparecer `respaldos` **sin** la etiqueta «Public». Si algún día aparece como público, el servidor deja de subir copias y el panel avisa en rojo. Ver `RESPALDO.md`.
+
 ## Y después de esto, ¿qué?
 
 La **fase 2** (el panel) queda lista con el paso 6 y la **fase 3** (los tres idiomas) está hecha. Sigue la **fase 4** (mover todas las fotos a Storage). Cuando exista el dominio propio, define `SITIO_URL` en Railway (por ejemplo `https://watermanexperiencetour.com`) para que `canonical`, `hreflang` y el sitemap usen ese dominio y no el de Railway.

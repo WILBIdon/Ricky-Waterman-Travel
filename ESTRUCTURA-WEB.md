@@ -53,16 +53,17 @@ PAGINA WEB WATERMAN RICKY/
 ├── assets/
 │   ├── css/styles.css      ← TODO el diseño vive aquí
 │   ├── js/hover-swap.js    ← Cambia la foto al pasar el mouse
-│   ├── js/admin.js         ← (LEGADO, ya no se usa — ver sección 8)
 │   ├── hero-video.mp4      ← Video de fondo del inicio (5,7 MB)
 │   ├── logo.png, logo-full-services.png, ricky-portrait.png
 │   └── *.webp / *.JPG      ← Fotos del sitio (~34 MB en total)
 │
-├── uploads/                ← Fotos originales sin optimizar (~52 MB, no se usan en la web)
-├── data/cms_db.json        ← (LEGADO, ver sección 8)
+├── uploads/                ← Fotos originales sin optimizar (~7 MB). Ya NO se sirven desde la web (solo archivo)
+├── data/contenido.json     ← Todos los textos (es/de/en): lo que Supabase no tenga, sale de aquí
+├── lib/                    ← Textos, idiomas, SEO, panel (admin.js), traducción (traducir.js), respaldo (respaldo.js), seguridad…
+├── admin/                  ← Archivos del panel /admin (Textos, Fotos, Respaldo)
 │
-├── server.js               ← Servidor Express (sirve archivos + API legado)
-├── package.json            ← Dependencias: express, cors, multer
+├── server.js               ← Servidor Express (páginas, idiomas, sitemap, panel, respaldo automático)
+├── package.json            ← Dependencias: express, nunjucks, compression, @anthropic-ai/sdk
 ├── Dockerfile              ← Para desplegar en Railway
 ├── nginx.conf              ← (sin uso actual: se despliega con Node, no con nginx)
 └── robots.txt              ← Permite Google y bots de IA (ChatGPT, Claude, Perplexity)
@@ -160,35 +161,26 @@ Express en el puerto `3000` (o el `PORT` que dé Railway). Hace dos cosas:
 - Un `app.get('*')` final: si el archivo pedido existe lo manda, si no, manda
   `index.html`.
 
-**Lo que ya no se usa (API del CMS antiguo):**
-`/api/cms`, `/api/backups`, `/api/upload`, `/api/status` — ver sección siguiente.
+**Lo que se retiró (CMS antiguo):** `/api/cms`, `/api/backups`, `/api/upload`, `/api/status` ya no existen (se borraron en el paso de seguridad, 2026-12-04). Ver sección siguiente.
 
 ---
 
-## 8. ⚠️ Lo importante de saber: hay código legado
+## 8. El código legado: qué hubo y qué se retiró
 
-Esto es lo que más confunde al entrar al proyecto por primera vez, así que conviene
-tenerlo claro:
+Existió una versión anterior de la web (v2.0) con un panel editable propio (CMS), sobre **Los Roques**.
+Se fue retirando por pasos; **hoy ya no queda nada de aquello en funcionamiento**:
 
-**Existió una versión anterior de la web (v2.0) con un panel de administración
-editable (CMS).** Esa versión era sobre **Los Roques**, no sobre Choroní/Margarita/Coche.
-Esa versión ya no existe, pero **sus archivos siguen en el repositorio**:
-
-| Archivo | Estado |
+| Antes | Hoy |
 |---|---|
-| `assets/js/admin.js` (1.423 líneas) | **Huérfano.** El `admin.html` que lo cargaba ya no existe. |
-| `data/cms_db.json` | Contenido de la web vieja (Los Roques, Caracas, Canaima, estadísticas…). Ninguna página lo lee. |
-| API `/api/cms`, `/api/upload`, `/api/backups` en `server.js` | Vivas en el servidor, pero **ningún `.html` las llama**. |
-| `nginx.conf` | Config de nginx, pero el despliegue usa Node. |
-| `uploads/` (52 MB) | Fotos originales. Las que se usan están optimizadas en `assets/`. |
+| `assets/js/admin.js` (con la contraseña escrita en el código) | Borrado. |
+| `data/cms_db.json` y `data/backups/` | Borrados del repositorio (siguen en el historial de git). |
+| API `/api/cms`, `/api/upload`, `/api/backups` en `server.js` (sin autenticación, **explotable**) | Borradas del servidor. `multer` y `ADMIN_TOKEN` ya no existen. |
+| `uploads/` servido por la web | Ya no se sirve (`/uploads/…` da 404). La carpeta queda como archivo de fotos originales. |
+| `nginx.conf` | Sigue en el repo pero sin uso: se despliega con Node. |
 
-**Conclusión práctica:** las 6 páginas HTML actuales tienen **el contenido escrito
-a mano dentro del HTML**. Para cambiar un texto, se edita el HTML. No hay panel.
-
-> Dato de seguridad a tener en cuenta: `admin.js` tiene la contraseña escrita en el
-> código (`ADMIN_PASS = 'waterman2026'`) y las APIs de `server.js` **no piden
-> autenticación**. Como el panel ya no existe no se está usando, pero cualquiera que
-> conozca `/api/cms` podría sobrescribir `cms_db.json` en el servidor.
+**Cómo se edita hoy:** los textos viven en Supabase y se cambian desde `/admin` (pestaña Textos; al guardar en un idioma
+se traducen solos los otros dos si hay `ANTHROPIC_API_KEY`), las fotos desde la pestaña Fotos, y la copia de seguridad
+está en la pestaña Respaldo (ver `RESPALDO.md`). El diseño y la estructura se cambian en el código (`views/`, `assets/css/`).
 
 ---
 
