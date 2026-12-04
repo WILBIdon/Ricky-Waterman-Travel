@@ -10,7 +10,7 @@ Enlace para revisar en móvil (producción): https://ricky-waterman-travel.up.ra
 - [x] 0. Plan aprobado y guardado (`PLAN-SIGUIENTE.md`)
 - [x] 1. "La tripulación" (3 claves ES/DE/EN + nombre en panel) — HECHO (comprobado en el menú móvil)
 - [x] 2. Móvil — HECHO: 334 → 0 toques < 44 px (ES/DE/EN a 390 px); texto < 14 px: 117 → 0 (quedan solo 8 textos del dibujo SVG de las camisas); párrafos de lectura ≥ 15–16 px; WhatsApp flotante más pequeño; aviso de idioma sin tapar el botón; menú móvil con scroll interno. Imágenes pesadas: se tratan en el paso 3 (velocidad).
-- [ ] 3. SEO/GEO + velocidad
+- [x] 3. SEO/GEO + velocidad — HECHO (rama): Lighthouse móvil (antes → después): Inicio 69 → 90, Destinos 67 → 80, Roques 71 → 96, Ricky 95; SEO 100; buenas prácticas 96 → 100; peso 2,9 MB → 2,4 MB (Inicio) y 2,6 → 1,7 MB (Destinos). Fuentes e iconos propios (sin Google/Font Awesome), compresión brotli/gzip, caché larga, fotos pesadas reducidas (6,3 MB → 0,3 MB), favicon, imágenes 1200×630 para compartir, metadatos DE/EN con palabras clave, Datos clave + FAQ en 3 idiomas (Inicio, Destinos, Roques), JSON-LD (agencia, web, migas, viajes con precio, destinos, persona, FAQ), llms.txt / llms-full.txt, robots.txt con rastreadores de IA, sitemap con lastmod. Pruebas nuevas: `node scripts/probar-seo.js` (916 comprobaciones).
 - [ ] 4. Traducción automática en el panel
 - [ ] 5. Respaldo + seguridad
 - [ ] 6. CIERRE: pruebas completas → `main` → esperar despliegue → Supabase (simulación, luego `--aplicar`; `--antes` = `git show 17c1228:data/contenido.json`) → crear almacén `respaldos` → verificar producción (`scratchpad/verificar-prod.sh`) → avisar + `PENDIENTES.md`

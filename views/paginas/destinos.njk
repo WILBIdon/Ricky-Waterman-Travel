@@ -1,3 +1,4 @@
+{% from "parciales/bloques-seo.njk" import datos_clave, faq %}
 
   <main>
     <!-- ============ PORTADA ============ -->
@@ -63,6 +64,8 @@
         </div>
       </div>
     </section>
+
+    {{ datos_clave(t, pagina, n_datos) }}
 
     <!-- ============ ITINERARIO ============ -->
     <section class="itin itin-tour reveal" id="itinerario">
@@ -300,6 +303,8 @@
     </div>
 
     <!-- ============ CTA: TOUR A TU MEDIDA ============ -->
+    {{ faq(t, pagina, n_faq) }}
+
     <section class="cta-dark reveal">
       <div class="cta-dark-inner">
         <span class="dest-kicker">{{ t('destinos.cta-tour-a-tu-medida.span') }}</span>

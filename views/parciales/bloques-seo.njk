@@ -1,0 +1,42 @@
+{#
+  Bloques que ayudan a buscadores y a los asistentes de IA (y a las personas) a
+  entender la oferta de un vistazo: "Datos clave" y "Preguntas frecuentes".
+  Todo el texto sale de la base (editable en el panel, en los tres idiomas):
+
+    <página>.datos.span / .h2 / .dato, .valor, .dato-2, .valor-2 ...
+    <página>.faq.span   / .h2 / .pregunta, .respuesta, .pregunta-2, .respuesta-2 ...
+
+  `n` = cuántas filas hay (lo calcula lib/seo.js). Los datos estructurados de la
+  página (FAQPage) se arman con estos mismos textos, así que lo que ve el
+  visitante y lo que lee Google no pueden contradecirse.
+#}
+{% macro datos_clave(t, pagina, n, oscuro) %}
+<section class="seo-bloque seo-datos reveal{% if oscuro %} seo-oscuro{% endif %}" id="datos-clave" aria-labelledby="datos-clave-t">
+  <div class="seo-inner">
+    <span class="dest-kicker">{{ t(pagina ~ '.datos.span') }}</span>
+    <h2 id="datos-clave-t">{{ t(pagina ~ '.datos.h2') }}</h2>
+    <dl class="seo-dl">
+    {% for i in range(1, n + 1) %}{% set suf = '' if i == 1 else '-' ~ i %}
+      <div><dt>{{ t(pagina ~ '.datos.dato' ~ suf) }}</dt><dd>{{ t(pagina ~ '.datos.valor' ~ suf) }}</dd></div>
+    {% endfor %}
+    </dl>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro faq(t, pagina, n, oscuro) %}
+<section class="seo-bloque seo-faq reveal{% if oscuro %} seo-oscuro{% endif %}" id="preguntas-frecuentes" aria-labelledby="faq-t">
+  <div class="seo-inner">
+    <span class="dest-kicker">{{ t(pagina ~ '.faq.span') }}</span>
+    <h2 id="faq-t">{{ t(pagina ~ '.faq.h2') }}</h2>
+    <div class="faq-lista">
+    {% for i in range(1, n + 1) %}{% set suf = '' if i == 1 else '-' ~ i %}
+      <details class="faq-item">
+        <summary>{{ t(pagina ~ '.faq.pregunta' ~ suf) }}</summary>
+        <p>{{ t(pagina ~ '.faq.respuesta' ~ suf) }}</p>
+      </details>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+{% endmacro %}

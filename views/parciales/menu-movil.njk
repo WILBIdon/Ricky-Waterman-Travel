@@ -4,7 +4,7 @@
 #}
 <div id="mobile-menu" class="mobile-menu-overlay" onclick="closeMobileMenu(event)">
     <div class="mobile-menu-panel" onclick="event.stopPropagation()">
-      <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+      <button class="mobile-menu-close" onclick="toggleMobileMenu()" aria-label="{{ t('comun.idioma.cerrar') }}">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div class="mobile-lang" role="group" aria-label="{{ t('comun.idioma.etiqueta') }}">

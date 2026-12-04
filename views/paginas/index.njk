@@ -1,3 +1,4 @@
+{% from "parciales/bloques-seo.njk" import faq %}
 
 
 
@@ -130,6 +131,8 @@
     </section>
 
     <!-- ============ CTA: TOUR A TU MEDIDA ============ -->
+    {{ faq(t, pagina, n_faq) }}
+
     <section class="cta-dark reveal">
       <div class="cta-dark-inner">
         <span class="dest-kicker">{{ t('index.cta-tour-a-tu-medida.span') }}</span>

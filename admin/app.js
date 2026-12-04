@@ -79,6 +79,8 @@
     [/^descripcion-ficha/, 'Descripción de la empresa para buscadores (no se ve en la página)'],
     [/^etiqueta/, 'Nombre del selector de idioma (para lectores de pantalla)'],
     [/^sugerencia/, 'Aviso: esta página también está en otro idioma'], [/^cerrar/, 'Botón de cerrar el aviso'],
+    [/^pregunta/, 'Pregunta frecuente'], [/^respuesta/, 'Respuesta a la pregunta frecuente'],
+    [/^dato/, 'Datos clave: nombre del dato'], [/^valor/, 'Datos clave: texto del dato'],
     [/^titulo/, 'Título para Google'], [/^descripcion/, 'Descripción para Google'],
     [/^og_titulo/, 'Título al compartir en redes'], [/^og_desc/, 'Descripción al compartir en redes']
   ];

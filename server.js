@@ -1,9 +1,11 @@
 const express = require('express');
 const multer = require('multer');
+const compression = require('compression');
 const path = require('path');
 const fs = require('fs');
 const { render, claves, paginas } = require('./render');
 const idiomas = require('./lib/idiomas');
+const seo = require('./lib/seo');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -41,6 +43,9 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const CMS_ACTIVO = ADMIN_TOKEN.length >= 20;
 
 app.disable('x-powered-by');
+// Compresión (gzip/brotli según el navegador) de HTML, CSS, JS, JSON y XML. Las
+// fotos y los vídeos ya vienen comprimidos y el filtro por defecto no los toca.
+app.use(compression());
 // Detrás del proxy de Railway: sin esto req.ip sería siempre el del proxy (el
 // límite de intentos del login bloquearía a todos a la vez) y req.secure
 // siempre falso (la cookie del panel saldría sin Secure).
@@ -115,6 +120,8 @@ app.use((req, res, next) => {
 function servir(clave, idioma) {
     return function (req, res) {
         try {
+            // Páginas: siempre se revalidan (ETag), pero sin volver a descargarlas si no cambiaron.
+            res.set('Cache-Control', 'public, max-age=0, must-revalidate');
             res.type('html').send(render(clave, idioma, { origen: origenDe(req) }));
         } catch (err) {
             console.error('Error renderizando ' + clave + ' (' + idioma + '):', err);
@@ -153,6 +160,7 @@ app.get(/^\/es(\/.*)?$/, function (req, res) {
 app.get('/sitemap.xml', function (req, res) {
     const origen = origenDe(req);
     const indexables = claves.filter(function (c) { return !/noindex/i.test(paginas[c].robots || ''); });
+    const lastmod = seo.ultimaModificacion();
     const xml = [];
     xml.push('<?xml version="1.0" encoding="UTF-8"?>');
     xml.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
@@ -160,6 +168,7 @@ app.get('/sitemap.xml', function (req, res) {
         idiomas.IDIOMAS.forEach(function (lang) {
             xml.push('  <url>');
             xml.push('    <loc>' + origen + idiomas.ruta(clave, lang) + '</loc>');
+            xml.push('    <lastmod>' + lastmod + '</lastmod>');
             idiomas.IDIOMAS.forEach(function (otro) {
                 xml.push('    <xhtml:link rel="alternate" hreflang="' + otro + '" href="' + origen + idiomas.ruta(clave, otro) + '"/>');
             });
@@ -180,8 +189,32 @@ app.get('/robots.txt', function (req, res) {
     res.type('text/plain').send(txt);
 });
 
+/* llms.txt y llms-full.txt: resumen de la web para asistentes de IA (ChatGPT,
+   Claude, Perplexity, Gemini…), generado desde los mismos textos de la web.
+   Honestidad: es un formato propuesto, barato y sin coste, pero NO está probado
+   que los buscadores o los modelos lo usen; no sustituye a una buena web. */
+function servirTexto(generar) {
+    return function (req, res) {
+        try {
+            res.set('Cache-Control', 'public, max-age=3600');
+            res.type('text/plain; charset=utf-8').send(generar(origenDe(req), paginas));
+        } catch (err) {
+            console.error('Error generando texto para IA:', err);
+            res.status(500).type('text').send('Error');
+        }
+    };
+}
+app.get('/llms.txt', servirTexto(seo.llmsTxt));
+app.get('/llms-full.txt', servirTexto(seo.llmsFull));
+
 app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '90d', immutable: true }));
-app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '7d' }));
+/* Caché de recursos: lo que lleva ?v= en la dirección (CSS y JS) o es una fuente
+   no cambia nunca bajo esa misma dirección, así que se guarda un año. El resto
+   (fotos y vídeos, que conservan su nombre) 30 días. */
+app.use('/assets', function (req, res, next) {
+    if (req.query.v || /\.woff2$/i.test(req.path)) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    next();
+}, express.static(path.join(__dirname, 'assets'), { maxAge: '30d' }));
 app.use(express.static(__dirname, { maxAge: '0', etag: false, dotfiles: 'deny' }));
 
 /* ================================ LA API ================================= */

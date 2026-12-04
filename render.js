@@ -10,8 +10,9 @@ const path = require('path');
 const contenido = require('./lib/contenido');
 const medios = require('./lib/medios');
 const idiomas = require('./lib/idiomas');
+const seo = require('./lib/seo');
 
-const VERSION_CSS = '3.5';
+const VERSION_CSS = '3.7';
 const VERSION_SHOP = '1.1';
 const WHATSAPP = '4367764216757';
 // Correo de contacto. Opcional: si no hay variable EMAIL_CONTACTO en Railway, los botones
@@ -60,20 +61,6 @@ function textosTienda(t) {
   }).replace(/</g, '\\u003c');
 }
 
-/* Datos estructurados (Schema.org): la descripción sigue el idioma de la página. */
-function jsonLd(cfg, t, lang, origen, clave) {
-  if (!cfg.jsonld) return '';
-  try {
-    const obj = JSON.parse(cfg.jsonld);
-    obj.description = t('index.datos-estructurados.descripcion-ficha') || obj.description;
-    obj.inLanguage = lang;
-    if (origen) obj.url = origen + idiomas.ruta(clave, lang);
-    return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
-  } catch (err) {
-    return cfg.jsonld;
-  }
-}
-
 /* Se renderiza en dos pasos: primero el cuerpo de la página, después la base
    con ese cuerpo ya resuelto. Hace falta porque base.njk inserta el cuerpo con
    `| safe`, y nunjucks no vuelve a procesar una cadena insertada: si el cuerpo
@@ -118,7 +105,11 @@ function render(clave, idioma, opciones) {
     sugerencia_de: lang === idiomas.IDIOMA_RAIZ ? { href: idiomas.ruta(clave, 'de'), t: contenido.textos('de') } : null,
     sugerencia_en: lang === idiomas.IDIOMA_RAIZ ? { href: idiomas.ruta(clave, 'en'), t: contenido.textos('en') } : null,
     wa_mensaje: encodeURIComponent(t(cfg.wa_clave)),
-    jsonld: jsonLd(cfg, t, lang, origen, clave),
+    // Datos estructurados (Schema.org) de la página, en su idioma (lib/seo.js).
+    jsonld: seo.jsonLd(clave, lang, origen, cfg),
+    n_datos: seo.contarBloques(clave).n_datos,
+    n_faq: seo.contarBloques(clave).n_faq,
+    og_imagen_defecto: seo.IMAGEN_DEFECTO,
     tienda_js: cfg.usa_shop ? textosTienda(t) : '',
     whatsapp: WHATSAPP,
     email: EMAIL,
@@ -132,7 +123,7 @@ function render(clave, idioma, opciones) {
   // La imagen al compartir en redes tiene que ser una dirección completa. Va después
   // de aplicar las fotos cambiadas, que la reconocen mientras sea relativa.
   if (origen) {
-    html = html.replace(/(<meta property="og:image" content=")([^"]*)"/, function (todo, abre, valor) {
+    html = html.replace(/(<meta (?:property="og:image"|name="twitter:image") content=")([^"]*)"/g, function (todo, abre, valor) {
       return /^https?:/i.test(valor) ? todo : abre + origen + '/' + valor.replace(/^\/+/, '') + '"';
     });
   }

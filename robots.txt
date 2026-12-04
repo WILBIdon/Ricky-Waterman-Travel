@@ -1,6 +1,8 @@
 # ==========================================================================
-# ROBOTS.TXT — The Waterman Experience (Los Roques, Venezuela)
-# SEO, GEO & AI Search Indexing Configuration
+# ROBOTS.TXT — Waterman Experience Tour
+# Buscadores y asistentes de IA: todo el contenido público es bienvenido.
+# Lo que no se rastrea: la API antigua, los datos internos y las subidas.
+# El panel de administración no se lista aquí (no es público y no se indexa).
 # ==========================================================================
 
 User-agent: *
@@ -9,8 +11,24 @@ Disallow: /api/
 Disallow: /data/
 Disallow: /uploads/
 
-# Allow major AI Bots for GEO / AI Search (ChatGPT, Claude, Gemini, Perplexity)
+# Buscadores clásicos
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Asistentes de IA y buscadores con IA (búsqueda, respuestas y entrenamiento)
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
@@ -19,17 +37,41 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
-User-agent: Googlebot
+User-agent: Applebot-Extended
 Allow: /
 
-User-agent: Bingbot
+User-agent: Bytespider
 Allow: /
 
-# Sitemap Location
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+# Mapa del sitio y resumen para IA
 Sitemap: https://watermanexperiencetour.com/sitemap.xml
