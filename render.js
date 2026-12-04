@@ -12,8 +12,19 @@ const medios = require('./lib/medios');
 const idiomas = require('./lib/idiomas');
 const seo = require('./lib/seo');
 
-const VERSION_CSS = '3.7';
-const VERSION_SHOP = '1.1';
+/* Versión de los archivos que el navegador guarda un año (CSS y JS, ver server.js).
+   Sale del PROPIO CONTENIDO del archivo: cuando se cambia el CSS o el JS cambia sola,
+   y los móviles que ya tenían la web piden el nuevo. Antes era un número a mano
+   ('3.7') que nadie subía, y los móviles se quedaban con el CSS viejo durante un año. */
+function versionDe(archivos) {
+  const h = require('crypto').createHash('sha1');
+  archivos.forEach(function (f) {
+    try { h.update(fs.readFileSync(path.join(__dirname, f))); } catch (e) { h.update(f); }
+  });
+  return h.digest('hex').slice(0, 10);
+}
+const VERSION_CSS = versionDe(['assets/css/styles.css', 'assets/css/iconos.css']);
+const VERSION_SHOP = versionDe(['assets/js/shop.js']);
 const WHATSAPP = '4367764216757';
 // Correo de contacto. Opcional: si no hay variable EMAIL_CONTACTO en Railway, los botones
 // "Escríbenos por correo" no se muestran (así nunca sale un enlace vacío).
