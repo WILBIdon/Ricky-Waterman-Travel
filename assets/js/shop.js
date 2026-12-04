@@ -81,17 +81,19 @@
     if (!pedir) return;
 
     pedir.addEventListener('click', function () {
-      var modelo = card.getAttribute('data-model') || 'Camisa Waterman';
+      // Los textos vienen de la página (en su idioma); estos son solo el respaldo.
+      var tx = window.WATERMAN_TIENDA || {};
+      var modelo = card.getAttribute('data-model') || tx.camisa || 'Camisa Waterman';
       var precio = card.getAttribute('data-price') || '';
       var talla = seleccionado(card, '.shirt-size') || 'M';
       var color = seleccionado(card, '.shirt-color', 'data-name') || '';
 
-      var msg = 'Hola! Quiero pedir una camisa del Waterman Experience Tour.\n\n'
-              + 'Modelo: ' + modelo + '\n'
-              + 'Talla: ' + talla + '\n'
-              + 'Color: ' + color + '\n'
-              + (precio ? 'Precio de referencia: ' + precio + '\n' : '')
-              + '\n¿Me confirmas disponibilidad y envío?';
+      var msg = (tx.saludo || 'Hola! Quiero pedir una camisa del Waterman Experience Tour.') + '\n\n'
+              + (tx.modelo || 'Modelo') + ': ' + modelo + '\n'
+              + (tx.talla || 'Talla') + ': ' + talla + '\n'
+              + (tx.color || 'Color') + ': ' + color + '\n'
+              + (precio ? (tx.precio || 'Precio de referencia') + ': ' + precio + '\n' : '')
+              + '\n' + (tx.cierre || '¿Me confirmas disponibilidad y envío?');
 
       window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
     });

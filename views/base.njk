@@ -7,18 +7,22 @@
 
   Variables por página: pagina, inicio, titulo, descripcion, og_imagen,
   og_titulo, og_desc, jsonld, estilo_propio, cuerpo, usa_shop, usa_hover.
+  Idioma: idioma, versiones (selector), canonical, hreflang, origen.
 #}<!DOCTYPE html>
-<html lang="es">
+<html lang="{{ idioma }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ titulo }}</title>
   <meta name="description" content="{{ descripcion }}">
 {% if robots %}  <meta name="robots" content="{{ robots }}">
-{% endif %}
+{% endif %}{% if canonical %}  <link rel="canonical" href="{{ canonical }}">
+{% for h in hreflang %}  <link rel="alternate" hreflang="{{ h.codigo }}" href="{{ h.href }}">
+{% endfor %}{% endif %}
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ og_locale }}">
   <meta property="og:title" content="{{ og_titulo or titulo }}">
   <meta property="og:description" content="{{ og_desc or descripcion }}">
   <meta property="og:image" content="{{ og_imagen or 'assets/dest-roques.webp' }}">
@@ -55,6 +59,23 @@
 
   {% include "parciales/footer.njk" %}
 
+{% if sugerencia_de %}
+  <!-- ============ AVISO DE IDIOMA (solo páginas en español) ============
+       Se muestra, solo en el navegador, a quien lo tiene en alemán o inglés y
+       no ha elegido idioma antes. No redirige: Google ve siempre el español. -->
+  <div class="lang-banner" id="lang-banner" hidden>
+    <div class="lang-banner-msg" data-lang="de" hidden>
+      <span>{{ sugerencia_de.t('comun.idioma.sugerencia') }}</span>
+      <a href="{{ sugerencia_de.href }}" data-idioma="de" lang="de" hreflang="de">Deutsch</a>
+      <button type="button" class="lang-banner-x" aria-label="{{ sugerencia_de.t('comun.idioma.cerrar') }}" data-cerrar-aviso>&times;</button>
+    </div>
+    <div class="lang-banner-msg" data-lang="en" hidden>
+      <span>{{ sugerencia_en.t('comun.idioma.sugerencia') }}</span>
+      <a href="{{ sugerencia_en.href }}" data-idioma="en" lang="en" hreflang="en">English</a>
+      <button type="button" class="lang-banner-x" aria-label="{{ sugerencia_en.t('comun.idioma.cerrar') }}" data-cerrar-aviso>&times;</button>
+    </div>
+  </div>
+{% endif %}
   <!-- ============ WHATSAPP FLOAT ============ -->
   <a href="https://wa.me/{{ whatsapp }}?text={{ wa_mensaje }}" target="_blank" class="whatsapp-float" title="{{ t('comun.base.a-title') }}" aria-label="{{ t('comun.base.a-aria-label') }}">
     <i class="fa-brands fa-whatsapp"></i>
@@ -75,6 +96,33 @@
       if (e.target === document.getElementById('mobile-menu')) toggleMobileMenu();
     }
 
+    // Idioma: se recuerda lo que el visitante elige para no volver a sugerírselo.
+    (function () {
+      function guardar(codigo) { try { localStorage.setItem('idioma-elegido', codigo); } catch (e) {} }
+      document.querySelectorAll('[data-idioma]').forEach(function (a) {
+        a.addEventListener('click', function () { guardar(a.getAttribute('data-idioma')); });
+      });
+      // Cierra el desplegable del selector al pulsar fuera o con Escape.
+      document.addEventListener('click', function (e) {
+        document.querySelectorAll('details.lang-sel[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') document.querySelectorAll('details.lang-sel[open]').forEach(function (d) { d.removeAttribute('open'); });
+      });
+      var aviso = document.getElementById('lang-banner');
+      if (!aviso) return;
+      try {
+        if (localStorage.getItem('idioma-elegido')) return;
+        var mio = (navigator.language || '').slice(0, 2).toLowerCase();
+        var msg = aviso.querySelector('[data-lang="' + mio + '"]');
+        if (!msg) return;
+        msg.hidden = false; aviso.hidden = false;
+        aviso.querySelectorAll('[data-cerrar-aviso]').forEach(function (b) {
+          b.addEventListener('click', function () { guardar('es'); aviso.hidden = true; });
+        });
+      } catch (e) {}
+    })();
+
     // Scroll reveal (IntersectionObserver)
     const reveals = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
@@ -91,6 +139,7 @@
 {% if scripts_propios %}  <script>{{ scripts_propios | safe }}</script>
 {% endif %}
 {% if usa_hover %}  <script src="assets/js/hover-swap.js"></script>
-{% endif %}{% if usa_shop %}  <script src="assets/js/shop.js?v={{ version_shop }}"></script>
+{% endif %}{% if usa_shop %}  <script>window.WATERMAN_TIENDA = {{ tienda_js | safe }};</script>
+  <script src="assets/js/shop.js?v={{ version_shop }}"></script>
 {% endif %}</body>
 </html>

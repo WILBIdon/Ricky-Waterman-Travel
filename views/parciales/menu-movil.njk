@@ -7,6 +7,10 @@
       <button class="mobile-menu-close" onclick="toggleMobileMenu()">
         <i class="fa-solid fa-xmark"></i>
       </button>
+      <div class="mobile-lang" role="group" aria-label="{{ t('comun.idioma.etiqueta') }}">
+        {% for v in versiones %}<a href="{{ v.href }}" lang="{{ v.codigo }}" hreflang="{{ v.codigo }}" data-idioma="{{ v.codigo }}"{% if v.actual %} class="is-current" aria-current="true"{% endif %}>{{ v.nombre }}</a>
+        {% endfor %}
+      </div>
       <div class="mobile-menu-links">
         {% if pagina != "index" %}<a href="index.html">{{ t('comun.menu-movil.a') }}</a>
         {% endif %}<a href="ricky.html"{% if pagina == "ricky" %} style="color:var(--coral);"{% endif %}>{{ t('comun.menu-movil.a-2') }}</a>

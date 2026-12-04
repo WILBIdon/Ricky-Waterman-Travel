@@ -23,7 +23,8 @@
      - Español = el de fábrica     -> se actualiza al nuevo (nadie lo había tocado).
      - Español distinto            -> SE CONSERVA (lo editó Ricky). Se avisa.
      - Alemán / inglés vacío       -> se rellena con el del repo.
-     - Alemán / inglés escrito     -> SE CONSERVA.
+     - Alemán / inglés = el de fábrica y el repo lo cambió -> se actualiza (nadie lo había tocado).
+     - Alemán / inglés distinto    -> SE CONSERVA (lo escribió o corrigió Ricky).
      - tipo y sección              -> siempre los del repo (los marca la plantilla).
      - Clave que ya no existe      -> se borra solo si nadie la había tocado
                                       (español de fábrica y sin alemán/inglés);
@@ -79,7 +80,7 @@ async function borrar(claves) {
   filas.forEach(function (f) { enBase[f.clave] = f; });
 
   const subir = [];                // filas completas a escribir (upsert)
-  const resumen = { crear: 0, esActualizado: 0, esConservado: [], deRelleno: 0, enRelleno: 0, tipoSeccion: 0 };
+  const resumen = { crear: 0, esActualizado: 0, esConservado: [], deRelleno: 0, enRelleno: 0, deActualizado: 0, enActualizado: 0, tipoSeccion: 0 };
 
   Object.keys(nuevo).forEach(function (clave) {
     const n = nuevo[clave];
@@ -100,8 +101,17 @@ async function borrar(claves) {
         resumen.esConservado.push(clave);
       }
     }
-    if (vacio(fila.de) && !vacio(n.de)) { fila.de = n.de; resumen.deRelleno++; cambia = true; }
-    if (vacio(fila.en) && !vacio(n.en)) { fila.en = n.en; resumen.enRelleno++; cambia = true; }
+    // Alemán e inglés: vacío -> se rellena; igual al de fábrica anterior y el repo lo
+    // cambió -> se actualiza; cualquier otro caso es de Ricky y se respeta.
+    [['de', 'deRelleno', 'deActualizado'], ['en', 'enRelleno', 'enActualizado']].forEach(function (c) {
+      const idioma = c[0];
+      if (vacio(n[idioma])) return;
+      if (vacio(fila[idioma])) { fila[idioma] = n[idioma]; resumen[c[1]]++; cambia = true; return; }
+      const defabrica = antes[clave] ? antes[clave][idioma] : null;
+      if (fila[idioma] !== n[idioma] && defabrica && fila[idioma] === defabrica) {
+        fila[idioma] = n[idioma]; resumen[c[2]]++; cambia = true;
+      }
+    });
     if ((f.tipo || 'texto') !== fila.tipo || (f.seccion || '') !== fila.seccion) { resumen.tipoSeccion++; cambia = true; }
     if (cambia) subir.push(fila);
   });
@@ -125,6 +135,8 @@ async function borrar(claves) {
   console.log('  español editado por Ricky -> se conserva .. ' + resumen.esConservado.length);
   console.log('  alemán rellenado .......................... ' + resumen.deRelleno);
   console.log('  inglés rellenado .......................... ' + resumen.enRelleno);
+  console.log('  alemán de fábrica -> se actualiza ......... ' + resumen.deActualizado);
+  console.log('  inglés de fábrica -> se actualiza ......... ' + resumen.enActualizado);
   console.log('  tipo/sección corregidos ................... ' + resumen.tipoSeccion);
   console.log('  filas que ya no se usan y se borran ....... ' + borrables.length);
   if (resumen.esConservado.length) {

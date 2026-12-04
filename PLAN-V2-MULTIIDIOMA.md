@@ -205,9 +205,15 @@ Login con Supabase Auth y pantalla de edición de los textos en los tres idiomas
 
 **La deuda del saneado de HTML, resuelta (y más grande de lo anotado):** no eran 81 claves, eran **97**. 16 claves marcadas como `texto` se insertan con `| safe` en las plantillas. `lib/sanitizar.js` lee de las plantillas qué claves van sin escapar en vez de fiarse de la columna `tipo`.
 
-### Fase 3 · Los tres idiomas
-Rutas por idioma, selector, `hreflang`, sitemap ampliado, detección del idioma del navegador. Cargar las traducciones.
-*Esta es la fase que depende de que lleguen los textos traducidos.*
+### Fase 3 · Los tres idiomas — ✅ **HECHA (2026-12-04)**
+Rutas por idioma, selector, `hreflang`, sitemap ampliado, aviso según el idioma del navegador y traducciones cargadas (742 + los textos nuevos, DE y EN).
+
+**Decisiones que se apartan del plan original, a propósito:**
+- **El español se queda en la raíz** (`/destinos.html`), no en `/es/…`: son las direcciones que ya están compartidas e indexadas. `/es/…` redirige a la raíz. Alemán e inglés: `/de/…` y `/en/…`.
+- **Sin redirección automática desde `/` según el navegador** (el plan decía `/` → `/de/`): Googlebot rastrea con navegador en inglés y no vería la portada en español. En su lugar hay un aviso discreto, solo en el navegador, para quien llega con navegador en alemán o inglés.
+- `x-default` apunta al **inglés** (el idioma que más gente entiende entre quienes no hablan ninguno de los tres).
+- Las rutas no se traducen (`/de/destinos.html`, no `/de/reiseziele`): una sola dirección por página en los tres idiomas simplifica el panel y los enlaces.
+Detalle y verificación: `AVANCES.md`, sesión 2026-12-04 (3). Pendiente de la fase: revisión de las traducciones por personas nativas.
 
 ### Fase 4 · Fotos a Storage — 🟡 **PARCIAL (2026-12-04)**
 **Hecho:** pestaña *Fotos* del panel, con micro editor de encuadre y salida estándar (WebP, ≤1920 px, ~450 KB). Las 47 fotos que salen en las plantillas se pueden cambiar desde el panel; la foto nueva va a Supabase Storage (bucket público `medios`) y la web la sustituye al servir la página (`lib/medios.js`), sin tocar plantillas ni diseño. Las del repo siguen como respaldo: si Supabase falla, la web no se rompe.

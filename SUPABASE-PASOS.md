@@ -261,7 +261,10 @@ Se lee el resumen: filas nuevas, textos de fábrica que se actualizan, textos qu
 
 Reglas: lo que Ricky haya escrito (español, alemán o inglés) **nunca se pisa**; solo se borran claves que ya no existen **y** que nadie tocó.
 
+**Esta versión (fase 3 + fotos del tour) cambia 1 texto existente** (el título de "Tour aventura intensa", que ahora lleva color, en español, alemán e inglés) **y añade 36 claves** (fotos del tour, mensajes de WhatsApp, selector de idioma, pedido de camisas). Las claves nuevas se ven aunque no se sincronice (caen al JSON), pero el título del tour **no** hasta sincronizar: hazlo justo después del despliegue, con `--antes` = el `data/contenido.json` de la versión anterior a esta (`git show 17c1228:data/contenido.json`). Resultado esperado de la simulación: 36 filas por crear, 1 español, 1 alemán y 1 inglés de fábrica por actualizar, 0 borradas.
+
+El script también actualiza ahora el **alemán y el inglés** cuando siguen siendo los de fábrica (antes solo rellenaba los vacíos); si Ricky los corrigió, se respetan.
+
 ## Y después de esto, ¿qué?
 
-La **fase 2** (el panel) queda lista con el paso 6. Siguen la **fase 3** (rutas
-`/de/ /en/ /es/` y cargar las traducciones) y la **fase 4** (fotos a Storage).
+La **fase 2** (el panel) queda lista con el paso 6 y la **fase 3** (los tres idiomas) está hecha. Sigue la **fase 4** (mover todas las fotos a Storage). Cuando exista el dominio propio, define `SITIO_URL` en Railway (por ejemplo `https://watermanexperiencetour.com`) para que `canonical`, `hreflang` y el sitemap usen ese dominio y no el de Railway.

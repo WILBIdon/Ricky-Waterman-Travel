@@ -5255,5 +5255,194 @@
     "en": "Email us",
     "tipo": "texto",
     "seccion": "comun · Contacto"
+  },
+  "comun.whatsapp.canaima-primeros": {
+    "es": "Hola! Quiero ser de los primeros en viajar a Canaima cuando se abra el paquete",
+    "de": "Hallo! Ich möchte zu den Ersten gehören, die nach Canaima reisen, sobald das Paket startet",
+    "en": "Hi! I'd like to be among the first to travel to Canaima when the package opens",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.caracas": {
+    "es": "Hola! Quiero información sobre Caracas en el tour",
+    "de": "Hallo! Ich möchte Informationen zu Caracas auf der Tour",
+    "en": "Hi! I'd like information about Caracas on the tour",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.casa-choroni": {
+    "es": "Hola! Quiero saber más sobre la Casa Ricky Waterman Experience en Choroní",
+    "de": "Hallo! Ich möchte mehr über das Casa Ricky Waterman Experience in Choroní erfahren",
+    "en": "Hi! I'd like to know more about the Casa Ricky Waterman Experience in Choroní",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.reservar-choroni": {
+    "es": "Hola! Quiero reservar mi lugar en el tour (me interesa Choroní)",
+    "de": "Hallo! Ich möchte meinen Platz auf der Tour reservieren (mich interessiert Choroní)",
+    "en": "Hi! I'd like to book my spot on the tour (I'm interested in Choroní)",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.reservar-coche": {
+    "es": "Hola! Quiero reservar mi lugar en el tour (me interesa Isla de Coche)",
+    "de": "Hallo! Ich möchte meinen Platz auf der Tour reservieren (mich interessiert die Isla de Coche)",
+    "en": "Hi! I'd like to book my spot on the tour (I'm interested in Isla de Coche)",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.reservar-margarita": {
+    "es": "Hola! Quiero reservar mi lugar en el tour (me interesa Margarita)",
+    "de": "Hallo! Ich möchte meinen Platz auf der Tour reservieren (mich interessiert Margarita)",
+    "en": "Hi! I'd like to book my spot on the tour (I'm interested in Margarita)",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.roques-info": {
+    "es": "Hola! Quiero información y precio de la experiencia de 10 días en Los Roques",
+    "de": "Hallo! Ich möchte Informationen und den Preis für das 10-Tage-Erlebnis auf Los Roques",
+    "en": "Hi! I'd like information and the price for the 10-day experience in Los Roques",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.reservar-tour": {
+    "es": "Hola! Quiero reservar mi lugar en el Waterman Experience Tour",
+    "de": "Hallo! Ich möchte meinen Platz bei der Waterman Experience Tour reservieren",
+    "en": "Hi! I'd like to book my spot on the Waterman Experience Tour",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.tour-a-medida": {
+    "es": "Hola! Quiero armar un tour a mi medida",
+    "de": "Hallo! Ich möchte eine Tour nach meinen Wünschen zusammenstellen",
+    "en": "Hi! I'd like to put together a tour tailored to me",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.ricky-saber-mas": {
+    "es": "Hola Ricky! Quiero saber más del Waterman Experience Tour",
+    "de": "Hallo Ricky! Ich möchte mehr über die Waterman Experience Tour erfahren",
+    "en": "Hi Ricky! I'd like to know more about the Waterman Experience Tour",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.actividades-ricky": {
+    "es": "Hola! Quiero saber más sobre las actividades con Ricky",
+    "de": "Hallo! Ich möchte mehr über die Aktivitäten mit Ricky erfahren",
+    "en": "Hi! I'd like to know more about the activities with Ricky",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.cultura-pedro": {
+    "es": "Hola! Quiero saber más sobre la cultura con Pedro",
+    "de": "Hallo! Ich möchte mehr über die Kultur mit Pedro erfahren",
+    "en": "Hi! I'd like to know more about the culture with Pedro",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.logistica-carlos": {
+    "es": "Hola! Quiero saber más sobre la logística con Carlos",
+    "de": "Hallo! Ich möchte mehr über die Logistik mit Carlos erfahren",
+    "en": "Hi! I'd like to know more about the logistics with Carlos",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.me-interesa-tour": {
+    "es": "Hola! Me interesa el Waterman Experience Tour",
+    "de": "Hallo! Mich interessiert die Waterman Experience Tour",
+    "en": "Hi! I'm interested in the Waterman Experience Tour",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.me-interesa-roques": {
+    "es": "Hola! Me interesa la experiencia de 10 días en Los Roques",
+    "de": "Hallo! Mich interessiert das 10-Tage-Erlebnis auf Los Roques",
+    "en": "Hi! I'm interested in the 10-day experience in Los Roques",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.whatsapp.me-interesa-canaima": {
+    "es": "Hola! Quiero ser de los primeros en viajar a Canaima",
+    "de": "Hallo! Ich möchte zu den Ersten gehören, die nach Canaima reisen",
+    "en": "Hi! I'd like to be among the first to travel to Canaima",
+    "tipo": "texto",
+    "seccion": "comun · Mensajes de WhatsApp"
+  },
+  "comun.idioma.etiqueta": {
+    "es": "Idioma",
+    "de": "Sprache",
+    "en": "Language",
+    "tipo": "texto",
+    "seccion": "comun · Idioma"
+  },
+  "comun.idioma.sugerencia": {
+    "es": "Esta página también está disponible en español",
+    "de": "Diese Seite gibt es auch auf Deutsch",
+    "en": "This page is also available in English",
+    "tipo": "texto",
+    "seccion": "comun · Idioma"
+  },
+  "comun.idioma.cerrar": {
+    "es": "Cerrar",
+    "de": "Schließen",
+    "en": "Close",
+    "tipo": "texto",
+    "seccion": "comun · Idioma"
+  },
+  "tienda.pedido.saludo": {
+    "es": "Hola! Quiero pedir una camisa del Waterman Experience Tour.",
+    "de": "Hallo! Ich möchte ein Shirt der Waterman Experience Tour bestellen.",
+    "en": "Hi! I'd like to order a shirt from the Waterman Experience Tour.",
+    "tipo": "texto",
+    "seccion": "tienda · Pedido por WhatsApp"
+  },
+  "tienda.pedido.modelo": {
+    "es": "Modelo",
+    "de": "Modell",
+    "en": "Model",
+    "tipo": "texto",
+    "seccion": "tienda · Pedido por WhatsApp"
+  },
+  "tienda.pedido.talla": {
+    "es": "Talla",
+    "de": "Größe",
+    "en": "Size",
+    "tipo": "texto",
+    "seccion": "tienda · Pedido por WhatsApp"
+  },
+  "tienda.pedido.color": {
+    "es": "Color",
+    "de": "Farbe",
+    "en": "Color",
+    "tipo": "texto",
+    "seccion": "tienda · Pedido por WhatsApp"
+  },
+  "tienda.pedido.precio": {
+    "es": "Precio de referencia",
+    "de": "Richtpreis",
+    "en": "Reference price",
+    "tipo": "texto",
+    "seccion": "tienda · Pedido por WhatsApp"
+  },
+  "tienda.pedido.cierre": {
+    "es": "¿Me confirmas disponibilidad y envío?",
+    "de": "Kannst du mir Verfügbarkeit und Versand bestätigen?",
+    "en": "Can you confirm availability and shipping?",
+    "tipo": "texto",
+    "seccion": "tienda · Pedido por WhatsApp"
+  },
+  "tienda.pedido.camisa-generica": {
+    "es": "Camisa Waterman",
+    "de": "Waterman-Shirt",
+    "en": "Waterman shirt",
+    "tipo": "texto",
+    "seccion": "tienda · Pedido por WhatsApp"
+  },
+  "index.datos-estructurados.descripcion-ficha": {
+    "es": "Expediciones de turismo de aventura y deportes acuáticos en Venezuela: Choroní, Margarita e Isla de Coche.",
+    "de": "Abenteuerreisen und Wassersport-Expeditionen in Venezuela: Choroní, Margarita und Isla de Coche.",
+    "en": "Adventure travel and water sports expeditions in Venezuela: Choroní, Margarita and Isla de Coche.",
+    "tipo": "texto",
+    "seccion": "index · Datos estructurados"
   }
 }

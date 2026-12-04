@@ -1,6 +1,7 @@
 {#
   Cabecera extraída de index.html. Antes copiada en los 8 archivos.
-  Variables: whatsapp, wa_mensaje, inicio (prefijo de anclas), pagina (activa).
+  Variables: whatsapp, wa_mensaje, inicio (prefijo de anclas), pagina (activa),
+  idioma y versiones (selector).
 #}
 <header class="nav-floating" id="main-nav">
     <div class="nav-inner">
@@ -15,6 +16,7 @@
         <a href="{{ inicio }}#deportes">{{ t('comun.nav.a-4') }}</a>
         <a href="tripulacion.html"{% if pagina == "tripulacion" %} style="color:var(--turq-soft);"{% endif %}>{{ t('comun.nav.a-5') }}</a>
         <a href="tienda.html"{% if pagina == "tienda" %} style="color:var(--turq-soft);"{% endif %}>{{ t('comun.nav.a-6') }}</a>
+        {% include "parciales/selector-idioma.njk" %}
         <a href="https://wa.me/{{ whatsapp }}?text={{ wa_mensaje }}" target="_blank" class="nav-cta">{{ t('comun.nav.a-7') }}</a>
       </div>
       <button class="nav-mobile-btn" onclick="toggleMobileMenu()" aria-label="{{ t('comun.nav.button-aria-label') }}">

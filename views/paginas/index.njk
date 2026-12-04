@@ -135,7 +135,7 @@
         <span class="dest-kicker">{{ t('index.cta-tour-a-tu-medida.span') }}</span>
         <h2>{{ t('index.cta-tour-a-tu-medida.h2') | safe }}</h2>
         <p>{{ t('index.cta-tour-a-tu-medida.p') }}</p>
-        <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20armar%20un%20tour%20a%20mi%20medida" target="_blank" class="btn-coral">
+        <a href="https://wa.me/4367764216757?text={{ t('comun.whatsapp.tour-a-medida') | urlencode }}" target="_blank" class="btn-coral">
           {{ t('index.cta-tour-a-tu-medida.a') | safe }}
         </a>
       </div>
@@ -150,7 +150,7 @@
         <div class="price">{{ t('index.precio-cta-final.div') }}</div>
         <div class="price-eur">{{ t('index.precio-cta-final.euros') }}</div>
         <div class="price-note">{{ t('index.precio-cta-final.div-2') }}</div>
-        <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20reservar%20mi%20lugar%20en%20el%20Waterman%20Experience%20Tour" target="_blank" class="cta-btn">{{ t('index.precio-cta-final.a') }}</a>
+        <a href="https://wa.me/4367764216757?text={{ t('comun.whatsapp.reservar-tour') | urlencode }}" target="_blank" class="cta-btn">{{ t('index.precio-cta-final.a') }}</a>
       </div>
     </section>
 
@@ -188,9 +188,9 @@
             </div>
             <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-3') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label') }}"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-2') }}"></button>
-              <button class="shirt-color" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-3') }}"></button>
+              <button class="shirt-color is-active" type="button" style="background:#14304d" data-hex="#14304d" data-name="{{ t('index.micro-tienda-muestra.button-aria-label') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-2') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-2') }}"></button>
+              <button class="shirt-color" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-3') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-3') }}"></button>
             </div>
             <button class="shirt-btn" type="button">{{ t('index.micro-tienda-muestra.button') | safe }}</button>
           </div>
@@ -220,9 +220,9 @@
             </div>
             <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-5') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-4') }}"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-5') }}"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-6') }}"></button>
+              <button class="shirt-color is-active" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-4') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-4') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-5') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-5') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-6') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-6') }}"></button>
             </div>
             <button class="shirt-btn" type="button">{{ t('index.micro-tienda-muestra.button-2') | safe }}</button>
           </div>
@@ -252,9 +252,9 @@
             </div>
             <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-7') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-7') }}"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-8') }}"></button>
-              <button class="shirt-color" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="Turquesa" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-9') }}"></button>
+              <button class="shirt-color is-active" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-7') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-7') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-8') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-8') }}"></button>
+              <button class="shirt-color" type="button" style="background:#22b5d8" data-hex="#22b5d8" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-9') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-9') }}"></button>
             </div>
             <button class="shirt-btn" type="button">{{ t('index.micro-tienda-muestra.button-3') | safe }}</button>
           </div>
@@ -284,9 +284,9 @@
             </div>
             <span class="shirt-opt-label">{{ t('index.micro-tienda-muestra.span-9') }}</span>
             <div class="shirt-colors">
-              <button class="shirt-color is-active" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="Coral" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-10') }}"></button>
-              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="Verde profundo" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-11') }}"></button>
-              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="Arena" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-12') }}"></button>
+              <button class="shirt-color is-active" type="button" style="background:#ff6b45" data-hex="#ff6b45" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-10') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-10') }}"></button>
+              <button class="shirt-color" type="button" style="background:#14304d" data-hex="#14304d" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-11') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-11') }}"></button>
+              <button class="shirt-color" type="button" style="background:#faf6ee" data-hex="#faf6ee" data-name="{{ t('index.micro-tienda-muestra.button-aria-label-12') }}" aria-label="{{ t('index.micro-tienda-muestra.button-aria-label-12') }}"></button>
             </div>
             <button class="shirt-btn" type="button">{{ t('index.micro-tienda-muestra.button-4') | safe }}</button>
           </div>

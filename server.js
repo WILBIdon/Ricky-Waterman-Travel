@@ -2,10 +2,26 @@ const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const { render, claves } = require('./render');
+const { render, claves, paginas } = require('./render');
+const idiomas = require('./lib/idiomas');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+/* Dirección pública de la web, para canonical, hreflang, sitemap e imagen al
+   compartir (tienen que ser direcciones completas). En Railway se fija con la
+   variable SITIO_URL (por ejemplo https://watermanexperiencetour.com) cuando
+   el dominio definitivo esté apuntando aquí. Sin ella se usa el dominio por el
+   que llegó la visita, pero solo si parece un dominio normal: la cabecera Host
+   la controla quien hace la petición y no debe poder colarse en las páginas. */
+const SITIO_URL = (process.env.SITIO_URL || '').trim().replace(/\/+$/, '');
+const DOMINIO_RESPALDO = 'https://watermanexperiencetour.com';
+function origenDe(req) {
+    if (/^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(SITIO_URL)) return SITIO_URL;
+    const host = req.get('host') || '';
+    if (/^[a-z0-9.-]+(:\d{1,5})?$/i.test(host)) return req.protocol + '://' + host;
+    return DOMINIO_RESPALDO;
+}
 
 /* ---------------------------------------------------------------------------
    CMS: APAGADO salvo que se configure ADMIN_TOKEN.
@@ -60,6 +76,12 @@ if (!fs.existsSync(DB_FILE)) {
    Dockerfile, data/cms_db.json y las notas internas eran descargables por
    cualquiera. Ahora solo salen a internet las páginas y los assets. */
 
+/* Página de error: la portada, en el idioma de la dirección pedida. Se sirve desde
+   cualquier ruta, así que los enlaces y recursos van en absoluto. */
+function paginaNoEncontrada(req) {
+    return render('index', idiomas.idiomaDeRuta(req.path), { absoluto: true, sinCanonical: true, origen: origenDe(req) });
+}
+
 const EXT_RAIZ_PUBLICA = /\.(html|txt|xml|ico|webmanifest|png|svg|jpg|jpeg|webp)$/i;
 
 app.use((req, res, next) => {
@@ -75,29 +97,87 @@ app.use((req, res, next) => {
         ruta = decodeURIComponent(req.path);
     } catch (err) {
         // Secuencia de escape inválida: no se intenta adivinar, se bloquea.
-        return res.status(404).type('html').send(render('index'));
+        return res.status(404).type('html').send(paginaNoEncontrada(req));
     }
     if (ruta === '/') return next();
+    if (/^\/(de|en|es)(\/|$)/.test(ruta)) return next();   // páginas por idioma (fase 3)
     if (ruta.startsWith('/api/')) return next();
     if (ruta.startsWith('/assets/') || ruta.startsWith('/uploads/')) return next();
     // En la raíz solo se permiten extensiones públicas; nada de subcarpetas.
     const esRaiz = ruta.lastIndexOf('/') === 0;
     if (esRaiz && EXT_RAIZ_PUBLICA.test(ruta)) return next();
-    return res.status(404).type('html').send(render('index'));
+    return res.status(404).type('html').send(paginaNoEncontrada(req));
 });
 
 /* Las páginas se sirven desde plantillas (views/), no desde .html sueltos.
-   Mismas URLs que antes: /, /index.html, /destino-roques.html, etc. */
-claves.forEach(function (clave) {
-    const rutas = clave === 'index' ? ['/', '/index.html'] : ['/' + clave + '.html'];
-    app.get(rutas, function (req, res) {
+   Español: mismas URLs de siempre (/, /index.html, /destino-roques.html...).
+   Alemán e inglés: lo mismo bajo /de/ y /en/. Ver lib/idiomas.js. */
+function servir(clave, idioma) {
+    return function (req, res) {
         try {
-            res.type('html').send(render(clave));
+            res.type('html').send(render(clave, idioma, { origen: origenDe(req) }));
         } catch (err) {
-            console.error('Error renderizando ' + clave + ':', err);
+            console.error('Error renderizando ' + clave + ' (' + idioma + '):', err);
             res.status(500).send('Error al generar la página');
         }
+    };
+}
+
+claves.forEach(function (clave) {
+    const rutas = clave === 'index' ? ['/', '/index.html'] : ['/' + clave + '.html'];
+    app.get(rutas, servir(clave, idiomas.IDIOMA_RAIZ));
+});
+
+['de', 'en'].forEach(function (lang) {
+    // /de  ->  /de/  (los enlaces relativos de un navegador lo necesitan con barra)
+    app.get('/' + lang, function (req, res, next) {
+        if (req.path.endsWith('/')) return next();
+        res.redirect(301, '/' + lang + '/');
     });
+    claves.forEach(function (clave) {
+        const rutas = clave === 'index' ? ['/' + lang + '/', '/' + lang + '/index.html'] : ['/' + lang + '/' + clave + '.html'];
+        app.get(rutas, servir(clave, lang));
+    });
+});
+
+// /es/... no es una dirección propia: el español vive en la raíz. Se redirige para
+// que no haya dos copias de cada página.
+app.get(/^\/es(\/.*)?$/, function (req, res) {
+    const resto = (req.path.replace(/^\/es/, '') || '/').replace(/^\/index\.html$/, '/');
+    res.redirect(301, resto);
+});
+
+/* sitemap.xml y robots.txt se generan: con tres idiomas el sitemap tiene una
+   entrada por página e idioma, cada una con sus alternativas (hreflang). Antes
+   eran archivos fijos y se quedaban desactualizados. */
+app.get('/sitemap.xml', function (req, res) {
+    const origen = origenDe(req);
+    const indexables = claves.filter(function (c) { return !/noindex/i.test(paginas[c].robots || ''); });
+    const xml = [];
+    xml.push('<?xml version="1.0" encoding="UTF-8"?>');
+    xml.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
+    indexables.forEach(function (clave) {
+        idiomas.IDIOMAS.forEach(function (lang) {
+            xml.push('  <url>');
+            xml.push('    <loc>' + origen + idiomas.ruta(clave, lang) + '</loc>');
+            idiomas.IDIOMAS.forEach(function (otro) {
+                xml.push('    <xhtml:link rel="alternate" hreflang="' + otro + '" href="' + origen + idiomas.ruta(clave, otro) + '"/>');
+            });
+            xml.push('    <xhtml:link rel="alternate" hreflang="x-default" href="' + origen + idiomas.ruta(clave, idiomas.IDIOMA_X_DEFAULT) + '"/>');
+            xml.push('    <priority>' + (clave === 'index' ? '1.0' : '0.8') + '</priority>');
+            xml.push('  </url>');
+        });
+    });
+    xml.push('</urlset>');
+    res.type('application/xml').send(xml.join('\n') + '\n');
+});
+
+app.get('/robots.txt', function (req, res) {
+    let txt = '';
+    try { txt = fs.readFileSync(path.join(__dirname, 'robots.txt'), 'utf8'); } catch (e) { txt = 'User-agent: *\nAllow: /\n'; }
+    const linea = 'Sitemap: ' + origenDe(req) + '/sitemap.xml';
+    txt = /^Sitemap:.*$/m.test(txt) ? txt.replace(/^Sitemap:.*$/m, linea) : txt.replace(/\s*$/, '\n\n' + linea + '\n');
+    res.type('text/plain').send(txt);
 });
 
 app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '90d', immutable: true }));
@@ -277,7 +357,7 @@ app.get('/api/status', (req, res) => {
 
 // Cualquier otra ruta devuelve la portada (404 suave para un sitio estático).
 app.use((req, res) => {
-    res.status(404).type('html').send(render('index'));
+    res.status(404).type('html').send(paginaNoEncontrada(req));
 });
 
 // Sin esto, un JSON mal formado en un POST hace que Express responda con el

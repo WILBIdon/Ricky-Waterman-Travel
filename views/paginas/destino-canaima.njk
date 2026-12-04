@@ -76,7 +76,7 @@
         <h2>{{ t('destino-canaima.cta.h2') | safe }}</h2>
         <div class="price">{{ t('destino-canaima.cta.div') }}</div>
         <div class="price-note">{{ t('destino-canaima.cta.div-2') }}</div>
-        <a href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20ser%20de%20los%20primeros%20en%20viajar%20a%20Canaima%20cuando%20se%20abra%20el%20paquete" target="_blank" class="cta-btn">{{ t('destino-canaima.cta.a') }}</a>
+        <a href="https://wa.me/{{ whatsapp }}?text={{ t('comun.whatsapp.canaima-primeros') | urlencode }}" target="_blank" class="cta-btn">{{ t('destino-canaima.cta.a') }}</a>
         {% if email %}<a href="mailto:{{ email }}" class="cta-btn cta-btn-2">{{ t('comun.contacto.escribir') }}</a>{% endif %}
       </div>
     </section>

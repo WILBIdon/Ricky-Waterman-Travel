@@ -95,7 +95,7 @@
         <h2>{{ t('destino-caracas.cta.h2') | safe }}</h2>
         <div class="price">{{ t('destino-caracas.cta.div') }}</div>
         <div class="price-note">{{ t('destino-caracas.cta.div-2') }}</div>
-        <a href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20Caracas%20en%20el%20tour" target="_blank" class="cta-btn">{{ t('destino-caracas.cta.a') }}</a>
+        <a href="https://wa.me/{{ whatsapp }}?text={{ t('comun.whatsapp.caracas') | urlencode }}" target="_blank" class="cta-btn">{{ t('destino-caracas.cta.a') }}</a>
         {% if email %}<a href="mailto:{{ email }}" class="cta-btn cta-btn-2">{{ t('comun.contacto.escribir') }}</a>{% endif %}
       </div>
     </section>

@@ -155,7 +155,7 @@
         <div class="price-eur">{{ t('destinos.precio.euros') }}</div>
         <div class="price-note">{{ t('destinos.precio.div-2') }}</div>
         <p class="price-aviso">{{ t('destinos.precio.nota') }}</p>
-        <a href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20reservar%20mi%20lugar%20en%20el%20Waterman%20Experience%20Tour" target="_blank" class="cta-btn">{{ t('destinos.precio.a') }}</a>
+        <a href="https://wa.me/{{ whatsapp }}?text={{ t('comun.whatsapp.reservar-tour') | urlencode }}" target="_blank" class="cta-btn">{{ t('destinos.precio.a') }}</a>
         {% if email %}<a href="mailto:{{ email }}" class="cta-btn cta-btn-2">{{ t('comun.contacto.escribir') }}</a>{% endif %}
       </div>
     </section>
@@ -305,7 +305,7 @@
         <span class="dest-kicker">{{ t('destinos.cta-tour-a-tu-medida.span') }}</span>
         <h2>{{ t('destinos.cta-tour-a-tu-medida.h2') | safe }}</h2>
         <p>{{ t('destinos.cta-tour-a-tu-medida.p') }}</p>
-        <a href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20armar%20un%20tour%20a%20mi%20medida" target="_blank" class="btn-coral">
+        <a href="https://wa.me/{{ whatsapp }}?text={{ t('comun.whatsapp.tour-a-medida') | urlencode }}" target="_blank" class="btn-coral">
           {{ t('destinos.cta-tour-a-tu-medida.a') | safe }}
         </a>
         {% if email %}<a href="mailto:{{ email }}" class="btn-coral btn-coral-2">{{ t('comun.contacto.escribir') }}</a>{% endif %}

@@ -229,3 +229,16 @@ estática), aunque sin servidor.
 | Añadir un destino nuevo | Copiar un `destino-*.html` y añadir su bloque en `index.html` |
 | Que algo aparezca al hacer scroll | Añadirle `class="reveal"` |
 | Que una foto cambie al pasar el mouse | Añadirle `data-hover="assets/otra.webp"` |
+
+---
+
+## Idiomas y direcciones (fase 3, 2026-12-04)
+
+| Idioma | Dirección | Ejemplo |
+|---|---|---|
+| Español | raíz (sin cambios) | `/`, `/destinos.html` |
+| Alemán | `/de/…` | `/de/`, `/de/destinos.html` |
+| Inglés | `/en/…` | `/en/`, `/en/destino-coche.html` |
+
+`/es/…` redirige a la raíz. Las plantillas siguen con enlaces relativos; `lib/idiomas.js` los reescribe para `/de/` y `/en/` al servir. `sitemap.xml` y `robots.txt` se generan en `server.js` (no hay archivos fijos). Comprobación rápida de todo: `node scripts/probar-idiomas.js`.
+

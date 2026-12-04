@@ -76,6 +76,9 @@
     [/^a-title/, 'Texto al pasar el ratón por el enlace'],
     [/^a/, 'Botón o enlace'], [/^button/, 'Botón'], [/^summary/, 'Pregunta desplegable'],
     [/^strong/, 'Texto destacado'], [/^blockquote/, 'Cita'], [/^img-alt/, 'Descripción de la foto'],
+    [/^descripcion-ficha/, 'Descripción de la empresa para buscadores (no se ve en la página)'],
+    [/^etiqueta/, 'Nombre del selector de idioma (para lectores de pantalla)'],
+    [/^sugerencia/, 'Aviso: esta página también está en otro idioma'], [/^cerrar/, 'Botón de cerrar el aviso'],
     [/^titulo/, 'Título para Google'], [/^descripcion/, 'Descripción para Google'],
     [/^og_titulo/, 'Título al compartir en redes'], [/^og_desc/, 'Descripción al compartir en redes']
   ];

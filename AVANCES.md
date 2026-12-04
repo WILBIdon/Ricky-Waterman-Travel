@@ -875,3 +875,41 @@ Reorganizar la web alrededor de **Tours y Destinos** y corregir textos y precios
 7. Color "arena": no hubo respuesta.
 8. Legal (Impressum, privacidad, consentimiento del boletín) y revisión de precios/tipo de cambio antes de lanzar.
 9. Fase 3 (idiomas en la web) y plan de Supabase (el Free se pausa por inactividad).
+
+---
+
+# Sesión 2026-12-04 (3) · Fase 3: la web en alemán e inglés + fotos en el texto del tour
+
+Rama `claude/awesome-lamport-iq95ih`, subida a `main` por orden del dueño del proyecto ("no pares para aprobación hasta que todo esté listo, testeado y subido a main").
+
+## Tours y Destinos
+- **"Tour aventura intensa:"** (y su versión alemana e inglesa) sale en **coral**; el resto del título sigue oscuro. Se hace con el mismo color que ya permite el panel (`<span style="color:var(--coral)">`), así que Ricky puede cambiarlo desde el editor.
+- **Fotos que acompañan el texto largo del tour**: Choroní, Margarita y Coche llevan cada uno un collage (foto grande + foto pequeña ladeada, alternando de lado), y entre el cierre y la frase final hay una tira de tres fotos. En móvil el texto va primero y la foto debajo. Las 9 descripciones de foto están en los tres idiomas. Se usaron solo fotos que ya estaban en la web (no cambia el inventario del panel: siguen siendo 48 fotos únicas; Ricky puede cambiar cualquiera desde ahí).
+
+## Fase 3 · Los tres idiomas (HECHA)
+- **Direcciones**: español **sin cambios** en la raíz (`/`, `/destinos.html`…: ya están compartidas e indexadas); alemán en `/de/…`, inglés en `/en/…`. `/es/…` redirige (301) a la raíz para no tener dos copias. `/de` → `/de/`.
+- **Cómo funciona** (`lib/idiomas.js`, `render.js`, `server.js`): las plantillas no cambian. Para `/de/` y `/en/` el HTML ya hecho se reescribe: `assets/foto.webp` → `/assets/foto.webp` y `destinos.html` → `/de/destinos.html`. Así ningún enlace puede quedarse sin su prefijo.
+- **Selector de idioma**: botón con globo y desplegable en el menú de arriba, tres botones en el menú del móvil y una fila en el pie. Cada enlace lleva a *la misma página* en el otro idioma.
+- **Para Google**: `<html lang>` según el idioma, `canonical`, `hreflang` es/de/en + `x-default` (= inglés), `og:locale`, imagen al compartir con dirección completa, datos estructurados (Schema.org) con la descripción en el idioma de la página. `sitemap.xml` y `robots.txt` ahora **se generan** (antes el sitemap no existía): una entrada por página e idioma con sus alternativas; la tienda queda fuera (`noindex`).
+- **Aviso de idioma** (solo en páginas en español, solo en el navegador): quien llega con el navegador en alemán o inglés ve "Diese Seite gibt es auch auf Deutsch · Deutsch" / "This page is also available in English · English". Si elige idioma o lo cierra, no vuelve a salir. **No hay redirección automática**: Google rastrea desde EE. UU. con navegador en inglés y una redirección le escondería el español.
+- **Mensajes de WhatsApp** (16 distintos) y el pedido de camisas de la tienda salían siempre en español: ahora están en la base, con alemán e inglés, y los edita el panel. Nombres de color de las camisas, igual.
+- **Menú superior**: con el selector, el nombre de la marca en letras ya no cabía entre el logo y el menú; ahora solo aparece desde 1400 px (por debajo queda el logo, que ya dice "Ricky Waterman"). Medido a 1001–1920 px en los tres idiomas: sin choques.
+- **Páginas de error (404)**: salen en el idioma de la dirección pedida y con sus estilos (antes, un 404 en una subcarpeta se veía sin CSS).
+- **Dirección pública**: `canonical`, `hreflang` y sitemap usan el dominio por el que llega la visita (solo si parece un dominio normal) o, si se define, la variable **`SITIO_URL`** en Railway (ej. `https://watermanexperiencetour.com`). **Cuando haya dominio propio hay que definirla**, para que la URL de Railway no compita con él.
+
+## Verificado
+- `node scripts/probar-idiomas.js` (nuevo, sin servidor): 2.932 comprobaciones en 11 páginas × 3 idiomas, 0 fallos (lang, canonical, hreflang, sin `[[clave]]`, sin enlaces relativos en DE/EN, todos los recursos existen, enlaces internos dentro del mismo idioma, WhatsApp traducido). Se comprobó que **falla** (1.486 fallos) si se rompe la reescritura de enlaces.
+- Servidor real: 51/51 (rutas, redirecciones, 404, sitemap de 30 URLs, robots, `Host` malicioso no se refleja, archivos internos siguen dando 404).
+- Navegador real: 165 páginas (11 × 3 idiomas × 5 anchos de 360 a 1366 px): 0 desbordes horizontales, 0 imágenes rotas, 0 errores de consola. Aviso, selector (con Escape y clic fuera), menú móvil y pie revisados con capturas.
+- Panel 77/77 · API 84/84 (ahora 778 textos) · Fotos 58/58 · Encuadre 27/27 · Sanear OK · Sincronización 19/19.
+
+- **`sincronizar-contenido.js` mejorado**: ahora también actualiza el alemán/inglés cuando siguen siendo los de fábrica (antes solo rellenaba vacíos), y respeta los que Ricky corrigió. Ensayo contra la base simulada con el estado actual de producción: 36 filas nuevas, 1 español + 1 alemán + 1 inglés actualizados, 0 borradas; segunda pasada sin cambios.
+
+## Límites
+- El alemán y el inglés **no los ha revisado una persona nativa** (los textos nuevos de esta sesión tampoco).
+- Los textos que ven los lectores de pantalla dependen de las mismas traducciones.
+- Si en el futuro se añade una página, hay que añadirla en `contenido-paginas.json` (con `wa_clave`); el resto sale solo.
+
+## Pendiente
+Igual que antes (EMAIL_CONTACTO, Roques, día 3, Margarita+Coche, arena, legal, foto real de Caracas, Supabase Free) y además: **definir `SITIO_URL` cuando exista el dominio**.
+
