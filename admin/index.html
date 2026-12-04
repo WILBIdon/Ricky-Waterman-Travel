@@ -135,6 +135,14 @@
           el código y las fotos originales ya están a salvo en GitHub. Las claves y contraseñas nunca van en la copia.</p>
       </div>
       <p id="aviso-respaldo" class="aviso-error" role="alert" hidden></p>
+      <div id="bloque-clave-respaldo" class="tarjeta-respaldo" hidden>
+        <h3>Código del respaldo</h3>
+        <p class="ayuda">Para crear o descargar una copia hace falta tu código. Escríbelo aquí una vez; se olvida al cerrar el panel o la pestaña.</p>
+        <label class="campo-clave-respaldo">Código
+          <input id="clave-respaldo" type="password" autocomplete="off" maxlength="64" placeholder="Tu código">
+        </label>
+      </div>
+      <p id="aviso-sin-clave" class="ayuda" hidden>Ahora mismo cualquiera que entre a este panel puede descargar la copia. Para pedir un código, define la variable <strong>RESPALDO_CLAVE</strong> en Railway.</p>
       <div class="tarjeta-respaldo">
         <h3>Descargar a tu ordenador</h3>
         <p class="ayuda">Un archivo .zip con todo, hecho ahora mismo. Guárdalo donde tú quieras (tu disco, Drive, un pendrive): así tu copia no depende solo de Supabase.

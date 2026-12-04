@@ -71,8 +71,8 @@
   }
 
   /* ------------------------------ red ------------------------------ */
-  async function api(metodo, ruta, cuerpo) {
-    var op = { method: metodo, headers: { 'X-Admin': '1' }, credentials: 'same-origin' };
+  async function api(metodo, ruta, cuerpo, cabeceras) {
+    var op = { method: metodo, headers: Object.assign({ 'X-Admin': '1' }, cabeceras || {}), credentials: 'same-origin' };
     if (typeof Blob !== 'undefined' && cuerpo instanceof Blob) {
       op.headers['Content-Type'] = cuerpo.type || 'application/octet-stream';
       op.body = cuerpo;
@@ -91,6 +91,7 @@
     if (!res.ok) {
       var err = new Error(datos.error || 'Algo ha fallado (' + res.status + ').');
       err.status = res.status;
+      err.codigo = datos.codigo;
       throw err;
     }
     return datos;
@@ -193,6 +194,25 @@
   }
 
   /* ------------------------------ respaldo ------------------------------ */
+  // El código se guarda solo en memoria (nunca en localStorage ni en la dirección).
+  var claveRespaldo = '';
+  function cabecerasRespaldo() {
+    var h = { 'X-Admin': '1' };
+    if (claveRespaldo) h['X-Respaldo-Clave'] = claveRespaldo;
+    return h;
+  }
+  // true = se puede seguir; false = falta el código (se avisa y se enfoca el campo).
+  function hayCodigo(msg) {
+    if ($('bloque-clave-respaldo').hidden) return true;
+    claveRespaldo = $('clave-respaldo').value;
+    if (claveRespaldo) return true;
+    msg.textContent = 'Escribe primero el código del respaldo.';
+    $('clave-respaldo').focus();
+    return false;
+  }
+  function falloDeCodigo(e) {
+    if (e.codigo === 'CLAVE') { claveRespaldo = ''; $('clave-respaldo').value = ''; $('clave-respaldo').focus(); }
+  }
   function fechaLegible(iso) {
     var d = iso ? new Date(iso) : null;
     if (!d || isNaN(d.getTime())) return '';
@@ -210,6 +230,8 @@
     try {
       var r = await api('GET', '/respaldo');
       $('mantiene-respaldo').textContent = String(r.mantiene || 30);
+      $('bloque-clave-respaldo').hidden = !r.pideClave;
+      $('aviso-sin-clave').hidden = Boolean(r.pideClave);
       $('crear-respaldo').disabled = !r.activo || Boolean(r.problema && !r.sinAlmacen);
       if (!r.activo) {
         estadoEl.textContent = 'Las copias automáticas no están activas: ' + r.problema;
@@ -238,16 +260,19 @@
     ev.preventDefault();
     var b = $('descargar-respaldo'), msg = $('resultado-descarga');
     if (b.getAttribute('aria-busy') === 'true') return;
+    if (!hayCodigo(msg)) return;
     b.setAttribute('aria-busy', 'true');
     msg.textContent = 'Preparando la copia… (puede tardar unos segundos)';
     try {
       var res;
-      try { res = await fetch('/admin/api/respaldo/descargar', { credentials: 'same-origin', headers: { 'X-Admin': '1' } }); }
+      try { res = await fetch('/admin/api/respaldo/descargar', { credentials: 'same-origin', headers: cabecerasRespaldo() }); }
       catch (e) { throw new Error('No hay conexión con el servidor. Revisa tu internet y vuelve a probar.'); }
       if (!res.ok) {
         var d = {};
         try { d = await res.json(); } catch (e) { /* sin cuerpo */ }
-        throw new Error(d.error || 'Algo ha fallado (' + res.status + ').');
+        var e2 = new Error(d.error || 'Algo ha fallado (' + res.status + ').');
+        e2.codigo = d.codigo;
+        throw e2;
       }
       var nombre = (/filename="([^"]+)"/.exec(res.headers.get('content-disposition') || '') || [])[1] || 'respaldo-waterman.zip';
       var blob = await res.blob();
@@ -258,6 +283,7 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
       msg.textContent = 'Listo ✓ Se ha descargado ' + nombre + ' (' + pesoLegible(blob.size) + '). Guárdalo en un lugar seguro.';
     } catch (e) {
+      falloDeCodigo(e);
       msg.textContent = 'No se pudo: ' + e.message;
     } finally {
       b.removeAttribute('aria-busy');
@@ -265,10 +291,11 @@
   }
   async function crearRespaldo() {
     var b = $('crear-respaldo'), msg = $('resultado-respaldo');
+    if (!hayCodigo(msg)) return;
     b.disabled = true;
     msg.textContent = 'Creando la copia… (puede tardar unos segundos)';
     try {
-      var d = await api('POST', '/respaldo/crear', {});
+      var d = await api('POST', '/respaldo/crear', {}, cabecerasRespaldo());
       var r = d.resultado;
       msg.textContent = r.estado === 'creado'
         ? 'Copia creada ✓ (' + r.conteo.contenido + ' textos, ' + r.conteo.fotos + ' fotos, ' + pesoLegible(r.bytes) + ').'
@@ -276,6 +303,7 @@
       if (r.avisos && r.avisos.length) msg.textContent += ' Ojo: ' + r.avisos[0];
       cargarRespaldo();
     } catch (e) {
+      falloDeCodigo(e);
       msg.textContent = 'No se pudo: ' + e.message;
     } finally {
       b.disabled = false;
@@ -886,6 +914,8 @@
     try { await api('POST', '/logout', {}); } catch (e) { /* da igual: se vuelve al login */ }
     filas = [];
     borradores.clear();
+    claveRespaldo = '';
+    $('clave-respaldo').value = '';
     $('lista').replaceChildren();
     mostrar('login');
   });

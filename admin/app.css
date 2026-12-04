@@ -128,6 +128,12 @@ input[type=email], input[type=password], input[type=text], input[type=search] {
 }
 .tarjeta-respaldo h3 { font-size: 1.15rem; }
 .tarjeta-respaldo .resumen:empty { display: none; }
+.campo-clave-respaldo { display: grid; gap: 6px; font-weight: 700; color: var(--ink); max-width: 320px; }
+.campo-clave-respaldo input {
+  font: inherit; padding: 10px 14px; min-height: 44px; border: 1.5px solid var(--borde);
+  border-radius: 12px; background: var(--campo); color: var(--texto);
+}
+#aviso-sin-clave { margin: 0 0 8px; }
 a.boton { display: inline-block; text-decoration: none; min-height: 44px; line-height: 24px; }
 
 /* ---------- textos: páginas a la izquierda, contenido a la derecha ---------- */

@@ -7,6 +7,7 @@ Ordenado por importancia. Lo que dice **Tú** lo tiene que hacer el dueño; lo q
 | # | Qué | Dónde | Por qué |
 |---|---|---|---|
 | 1 | Poner **`ANTHROPIC_API_KEY`** | Railway → Variables (clave de console.anthropic.com; pon un límite de gasto mensual allí) | Sin ella, la traducción automática del panel está apagada: el panel lo avisa y guarda solo lo que escribes. Cuesta céntimos al mes con el uso normal. |
+| 1b | Poner **`RESPALDO_CLAVE`** con el código que elegiste para el botón de respaldo | Railway → Variables | Es lo que activa el candado del botón (ver `RESPALDO.md`). Sin ella el botón solo pide entrar al panel. No lo escribo en el repositorio porque es público. |
 | 2 | **Descargar una copia** y guardarla fuera de Supabase | `/admin` → Respaldo → «Descargar copia completa» | La copia automática vive en el mismo Supabase: protege de un error tuyo, no de perder el proyecto. Hazlo una vez al mes y antes de cambios grandes. |
 | 3 | Mirar que el almacén `respaldos` sea **privado** | Supabase → Storage (no debe decir «Public») | Se crea solo y privado ~90 s después de cada arranque del servidor. Si alguien lo pusiera público, el servidor deja de subir copias y el panel avisa en rojo. |
 | 4 | Definir **`EMAIL_CONTACTO`** | Railway → Variables | Sin ella no se publica ningún correo (solo WhatsApp). Falta que digas cuál. |
@@ -39,7 +40,7 @@ Ordenado por importancia. Lo que dice **Tú** lo tiene que hacer el dueño; lo q
 ## 5. Lo que NO puedo prometer
 
 - **Posiciones en Google ni citas en ChatGPT/Claude/Perplexity.** Dejé la web bien hecha y legible para buscadores y asistentes (datos estructurados, `llms.txt`, preguntas frecuentes en 3 idiomas, velocidad), pero nadie controla quién te recomienda. Se ve en semanas, con Search Console (conviene darla de alta y enviar `/sitemap.xml`).
-- **Que la restauración funcione en tu Supabase real al primer intento.** Se probó a fondo con un Supabase de mentira (81 comprobaciones) y la API de Storage está escrita según su documentación, pero no se ha ejecutado contra el real. Haz la prueba segura: descarga una copia y corre `node --env-file=.env scripts/restaurar.js archivo.zip` **sin** `--aplicar` (solo lee y compara).
+- **Que `restaurar.js --aplicar` funcione en tu Supabase real al primer intento.** Lo demás ya se verificó en el real: el almacén privado se creó, la primera copia automática se subió y su simulación de restauración la leyó bien. La escritura (`--aplicar`) solo se probó con un Supabase de mentira (81 comprobaciones); antes de fiarte de ella, descarga una copia y lee la simulación.
 - **La traducción automática con la API real.** Se probó contra un servidor falso con la misma forma; la primera traducción real conviene mirarla.
 
 ## 6. Cosas que ya están hechas (para no repetirlas)

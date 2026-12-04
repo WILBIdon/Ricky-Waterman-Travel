@@ -942,7 +942,9 @@ Fuentes e iconos propios (sin Google Fonts ni Font Awesome), compresión brotli/
 - **Respaldo** (`RESPALDO.md`): copia automática cada 6 h al almacén **privado** `respaldos` de Supabase (solo si hubo cambios, últimas 30; se niega a subir si el almacén es público); pestaña **Respaldo** en el panel (estado, «Crear una copia ahora», descarga completa); `scripts/respaldo-completo.js` (con el código en un `git bundle`) y `scripts/restaurar.js` (simulación por defecto, `--aplicar` guarda antes lo que hay, comprueba huellas SHA-256, no borra nada). Zip propio sin dependencias (`lib/zip.js`). Pruebas: `node scripts/probar-respaldo.js` (81) + panel en navegador (38).
 - Auditoría en navegador real de las 11 páginas × 3 idiomas × escritorio/móvil: 0 violaciones de CSP, 0 desbordes, 0 fotos rotas, menú móvil funcionando. Único aviso: las 3 tarjetas de la tripulación cargan el mismo vídeo de relleno (`hero-video.mp4`, 6 MB) y Chrome corta las peticiones repetidas (inofensivo, pero pesa; ver `PENDIENTES.md`).
 
+- **Código del respaldo (opcional):** con `RESPALDO_CLAVE` en Railway, crear y descargar copias piden además ese código (comparación en tiempo constante, bloqueo global tras 5 fallos en 15 min, nunca en el repositorio ni en el navegador). 26 comprobaciones en navegador y API.
+
 ## Límites
-- El respaldo y la restauración se probaron contra un Supabase simulado; no contra el real (hasta el cierre de esta sesión). Los detalles de la API de Storage (listar, borrar varios, descarga autenticada) están escritos según su documentación.
+- Respaldo en el Supabase **real** (verificado tras el despliegue): el almacén `respaldos` se creó privado, subió la primera copia (110 KB) y su simulación de restauración la leyó bien. Sin ejecutar: `restaurar.js --aplicar` y el borrado de copias viejas (solo probados contra el Supabase simulado).
 - Alemán e inglés siguen sin revisión de una persona nativa.
 

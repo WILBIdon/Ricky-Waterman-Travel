@@ -37,6 +37,16 @@ Dentro del zip:
 | `manifest.json` | Lista de archivos con su huella SHA-256: sirve para detectar un zip dañado o manipulado. |
 | `entorno.txt` | Solo los **nombres** de las variables configuradas (nunca sus valores). |
 
+## Código para el botón de respaldo (opcional, recomendado)
+
+Si defines la variable **`RESPALDO_CLAVE`** en Railway, «Crear una copia ahora» y «Descargar copia completa» piden ese código además de entrar al panel. En la pestaña Respaldo aparece un campo «Código»; se escribe una vez y se olvida al salir o cerrar la pestaña (no se guarda en el navegador).
+
+- **El código NO va en el repositorio** (es público): solo existe como variable en Railway. Para activarlo: Railway → Variables → `RESPALDO_CLAVE` = el código que elijas → el servicio se reinicia solo.
+- Tras **5 códigos incorrectos en 15 minutos** se bloquean todos los intentos (aunque luego se escriba el bueno) hasta que pase la ventana. Para cambiarlo, cambia la variable.
+- Sin la variable, el panel avisa de que cualquiera que entre puede descargar la copia.
+- Un código corto de solo números es fácil de adivinar si hubiera intentos ilimitados; el bloqueo lo compensa, pero uno más largo (6+ caracteres con letras) es mejor. Es una segunda llave: **no sustituye** a la contraseña del panel.
+- No protege la copia automática de la nube (esa es privada en Supabase y la hace el servidor, no una persona).
+
 ## Copia con el código incluido (para quien programa)
 
 ```bash
@@ -79,4 +89,4 @@ node --env-file=.env scripts/restaurar.js respaldo-2026-03-05_14-30-ab12cd34.zip
 
 - Si pierdes Supabase **y** nunca descargaste una copia, solo quedan los textos de la última actualización de `data/contenido.json` y las fotos originales de GitHub: se pierden los cambios hechos desde el panel después.
 - La copia automática depende de que el servidor esté encendido. Si Railway está caído, no se hace.
-- La restauración se probó contra un Supabase de mentira (`scripts/probar-respaldo.js`), no contra el real. Haz una prueba tú: descarga una copia y ejecuta `restaurar.js` **sin** `--aplicar` para ver que la lee bien.
+- Verificado en el Supabase **real** (2026-12-04): se creó solo el almacén privado `respaldos`, se subió la primera copia automática, se descargó y su simulación de restauración (`restaurar.js` sin `--aplicar`) la leyó y comparó bien. **No se ha ejecutado `--aplicar` contra el real** (esa parte solo se probó con un Supabase de mentira, `scripts/probar-respaldo.js`, 81 comprobaciones). Haz tú una prueba segura: descarga una copia y ejecuta `restaurar.js` **sin** `--aplicar`.
