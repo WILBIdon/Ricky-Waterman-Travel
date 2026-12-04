@@ -3892,9 +3892,9 @@
     "seccion": "destinos · Tour de 15 días"
   },
   "destinos.tour.h2": {
-    "es": "Tour aventura intensa:<br>tres destinos en el Caribe venezolano",
-    "de": "Intensive Abenteuertour:<br>drei Reiseziele in der venezolanischen Karibik",
-    "en": "Intense adventure tour:<br>three destinations in the Venezuelan Caribbean",
+    "es": "<span style=\"color:var(--coral)\">Tour aventura intensa:</span><br>tres destinos en el Caribe venezolano",
+    "de": "<span style=\"color:var(--coral)\">Intensive Abenteuertour:</span><br>drei Reiseziele in der venezolanischen Karibik",
+    "en": "<span style=\"color:var(--coral)\">Intense adventure tour:</span><br>three destinations in the Venezuelan Caribbean",
     "tipo": "html",
     "seccion": "destinos · Tour de 15 días"
   },
@@ -3958,6 +3958,69 @@
     "es": "Cuando en Europa es invierno, en Venezuela la aventura continúa bajo el sol.",
     "de": "Wenn in Europa Winter ist, geht das Abenteuer in Venezuela unter der Sonne weiter.",
     "en": "When it's winter in Europe, the adventure in Venezuela continues under the sun.",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt": {
+    "es": "Barcas de pescadores de colores en la orilla de Choroní, con la selva del Parque Nacional Henri Pittier al fondo",
+    "de": "Bunte Fischerboote am Ufer von Choroní, dahinter der Regenwald des Nationalparks Henri Pittier",
+    "en": "Colorful fishing boats on the shore of Choroní, with the Henri Pittier National Park rainforest behind",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt-2": {
+    "es": "Calle colonial azul en Choroní",
+    "de": "Blaue Kolonialstraße in Choroní",
+    "en": "Blue colonial street in Choroní",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt-3": {
+    "es": "Playa de Isla de Margarita con palmeras, aguas turquesa y una montaña al fondo",
+    "de": "Strand der Isla de Margarita mit Palmen, türkisfarbenem Wasser und einem Berg im Hintergrund",
+    "en": "Isla de Margarita beach with palm trees, turquoise water and a mountain in the background",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt-4": {
+    "es": "Kitesurfista saltando sobre el agua turquesa de Margarita",
+    "de": "Kitesurfer springt über das türkisfarbene Wasser vor Margarita",
+    "en": "Kitesurfer jumping over the turquoise water off Margarita",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt-5": {
+    "es": "Grupo del tour en la orilla de Isla de Coche junto a un velero Hobie Cat",
+    "de": "Tourgruppe am Ufer der Isla de Coche neben einem Hobie-Cat-Segelboot",
+    "en": "Tour group on the shore of Isla de Coche next to a Hobie Cat sailboat",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt-6": {
+    "es": "Viajero con chaleco salvavidas junto a un velero en la playa de Coche",
+    "de": "Reisender mit Schwimmweste neben einem Segelboot am Strand von Coche",
+    "en": "Traveler in a life jacket next to a sailboat on the beach of Coche",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt-7": {
+    "es": "Bahía de Choroní vista desde lo alto, con montañas cubiertas de selva y una playa de arena dorada",
+    "de": "Die Bucht von Choroní von oben, mit dschungelbedeckten Bergen und einem goldenen Sandstrand",
+    "en": "Choroní bay seen from above, with jungle-covered mountains and a golden sand beach",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt-8": {
+    "es": "Palmera en una playa de Choroní con el mar y las montañas al fondo",
+    "de": "Palme an einem Strand von Choroní, dahinter Meer und Berge",
+    "en": "Palm tree on a beach in Choroní with the sea and mountains behind",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.img-alt-9": {
+    "es": "Kitesurfista deslizándose sobre aguas turquesa en Isla de Coche",
+    "de": "Kitesurferin gleitet über türkisfarbenes Wasser auf der Isla de Coche",
+    "en": "Kitesurfer gliding over turquoise water on Isla de Coche",
     "tipo": "texto",
     "seccion": "destinos · Tour de 15 días"
   },

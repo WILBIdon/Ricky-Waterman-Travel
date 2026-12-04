@@ -15,17 +15,52 @@
     <!-- ============ TOUR 1 · 15 DÍAS ============ -->
     <section class="tour-intro reveal" id="tour">
       <div class="tour-intro-inner">
-        <span class="dest-kicker">{{ t('destinos.tour.span') }}</span>
-        <h2>{{ t('destinos.tour.h2') | safe }}</h2>
-        <p class="tour-escapar">{{ t('destinos.tour.span-2') }}</p>
-        <p class="tour-lead">{{ t('destinos.tour.p') }}</p>
-        <p>{{ t('destinos.tour.p-2') }}</p>
-        <p>{{ t('destinos.tour.p-3') }}</p>
-        <p>{{ t('destinos.tour.p-4') }}</p>
-        <p class="tour-destacada">{{ t('destinos.tour.p-5') }}</p>
-        <p>{{ t('destinos.tour.p-6') }}</p>
-        <h3 class="tour-cierre">{{ t('destinos.tour.h3') }}</h3>
-        <p class="tour-frase">{{ t('destinos.tour.p-7') }}</p>
+        <div class="tour-columna">
+          <span class="dest-kicker">{{ t('destinos.tour.span') }}</span>
+          <h2>{{ t('destinos.tour.h2') | safe }}</h2>
+          <p class="tour-escapar">{{ t('destinos.tour.span-2') }}</p>
+          <p class="tour-lead">{{ t('destinos.tour.p') }}</p>
+        </div>
+
+        <div class="tour-escena reveal">
+          <p>{{ t('destinos.tour.p-2') }}</p>
+          <div class="tour-fotos">
+            <img class="tour-foto-grande" loading="lazy" decoding="async" src="assets/choroni-g2.webp" alt="{{ t('destinos.tour.img-alt') }}">
+            <img class="tour-foto-chica" loading="lazy" decoding="async" src="assets/choroni-g1.webp" alt="{{ t('destinos.tour.img-alt-2') }}">
+          </div>
+        </div>
+
+        <div class="tour-escena tour-escena-inversa reveal">
+          <p>{{ t('destinos.tour.p-3') }}</p>
+          <div class="tour-fotos">
+            <img class="tour-foto-grande" loading="lazy" decoding="async" src="assets/margarita-nueva-1200x675jpg.webp" alt="{{ t('destinos.tour.img-alt-3') }}">
+            <img class="tour-foto-chica" loading="lazy" decoding="async" src="assets/b9147295-755b-4a14-beb3-4981d854b441.webp" alt="{{ t('destinos.tour.img-alt-4') }}">
+          </div>
+        </div>
+
+        <div class="tour-escena reveal">
+          <p>{{ t('destinos.tour.p-4') }}</p>
+          <div class="tour-fotos">
+            <img class="tour-foto-grande" loading="lazy" decoding="async" src="assets/coche-g2.webp" alt="{{ t('destinos.tour.img-alt-5') }}">
+            <img class="tour-foto-chica" loading="lazy" decoding="async" src="assets/coche-g3.webp" alt="{{ t('destinos.tour.img-alt-6') }}">
+          </div>
+        </div>
+
+        <div class="tour-columna">
+          <p class="tour-destacada">{{ t('destinos.tour.p-5') }}</p>
+          <p>{{ t('destinos.tour.p-6') }}</p>
+        </div>
+
+        <div class="tour-tira reveal">
+          <img loading="lazy" decoding="async" src="assets/choroni-g4.webp" alt="{{ t('destinos.tour.img-alt-7') }}">
+          <img loading="lazy" decoding="async" src="assets/choroni-g3.webp" alt="{{ t('destinos.tour.img-alt-8') }}">
+          <img loading="lazy" decoding="async" src="assets/coche-hero.webp" alt="{{ t('destinos.tour.img-alt-9') }}">
+        </div>
+
+        <div class="tour-columna">
+          <h3 class="tour-cierre">{{ t('destinos.tour.h3') }}</h3>
+          <p class="tour-frase">{{ t('destinos.tour.p-7') }}</p>
+        </div>
       </div>
     </section>
 
