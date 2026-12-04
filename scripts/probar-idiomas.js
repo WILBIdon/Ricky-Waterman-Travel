@@ -67,7 +67,20 @@ claves.forEach(function (clave) {
     comprobar(id + ': hreflang x-default', html.indexOf('hreflang="x-default" href="' + ORIGEN + idiomas.ruta(clave, idiomas.IDIOMA_X_DEFAULT) + '"') !== -1);
     comprobar(id + ': sin [[clave]] sin resolver', html.indexOf('[[') === -1);
     comprobar(id + ': og:image completa', /<meta property="og:image" content="https:\/\/ejemplo\.test\/assets\//.test(html), (/og:image" content="([^"]*)"/.exec(html) || [])[1]);
-    comprobar(id + ': selector de idioma (3 enlaces, 1 actual)', (html.match(/class="is-current" aria-current="true"/g) || []).length >= 3);
+    // Selector con banderas en los tres sitios (menú, menú móvil y pie): 3 enlaces, solo uno
+    // marcado como actual (el idioma de la página), cada uno con su nombre accesible y su
+    // bandera dibujada, y sin el nombre del idioma escrito como texto visible.
+    ['banderas-nav', 'mobile-lang', 'footer-lang'].forEach(function (zona) {
+      const bloque = new RegExp('class="banderas ' + zona + '"[^>]*>([\\s\\S]*?)</div>').exec(html);
+      const enlaces = bloque ? (bloque[1].match(/<a [^>]*>[\s\S]*?<\/a>/g) || []) : [];
+      const actuales = enlaces.filter(function (a) { return /aria-current="true"/.test(a); });
+      comprobar(id + ': banderas ' + zona + ' (3 enlaces)', enlaces.length === 3);
+      comprobar(id + ': banderas ' + zona + ' (1 actual = idioma de la página)', actuales.length === 1 && actuales[0].indexOf('hreflang="' + lang + '"') !== -1);
+      comprobar(id + ': banderas ' + zona + ' (nombre accesible y bandera, sin texto)', enlaces.length === 3 && enlaces.every(function (a) {
+        return /aria-label="(Español|Deutsch|English)"/.test(a) && /<svg class="bandera"/.test(a) && !/>\s*(Español|Deutsch|English)\s*<\/a>/.test(a);
+      }));
+    });
+    comprobar(id + ': sprite con las 3 banderas', ['es', 'de', 'en'].every(function (c) { return html.indexOf('<symbol id="bandera-' + c + '"') !== -1; }));
 
     const urls = atributosUrl(html);
     urls.forEach(function (u) {

@@ -19,6 +19,23 @@
 {% endif %}{% if canonical %}  <link rel="canonical" href="{{ canonical }}">
 {% for h in hreflang %}  <link rel="alternate" hreflang="{{ h.codigo }}" href="{{ h.href }}">
 {% endfor %}{% endif %}
+  <script>
+    /* Idioma por defecto: si el visitante ya eligió uno (con una bandera o con el
+       aviso), la web se abre en ese idioma. Solo en el navegador y solo con una
+       elección guardada: los buscadores no tienen ninguna y siguen viendo cada
+       página en su idioma. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('idioma-pref');
+        var actual = (document.documentElement.lang || '').slice(0, 2);
+        if (!/^(es|de|en)$/.test(pref || '') || pref === actual) return;
+        var otra = document.querySelector('link[rel="alternate"][hreflang="' + pref + '"]');
+        if (!otra) return;
+        var destino = new URL(otra.href).pathname;
+        if (destino !== location.pathname) location.replace(destino + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=2">
@@ -61,7 +78,7 @@
 {% endif %}
 </head>
 <body>
-
+{% include "parciales/sprite-banderas.njk" %}
   {% include "parciales/nav.njk" %}
 
   {% include "parciales/menu-movil.njk" %}
@@ -71,19 +88,21 @@
   {% include "parciales/footer.njk" %}
 
 {% if sugerencia_de %}
-  <!-- ============ AVISO DE IDIOMA (solo páginas en español) ============
+  <!-- ============ PREGUNTA DE IDIOMA (solo páginas en español) ============
        Se muestra, solo en el navegador, a quien lo tiene en alemán o inglés y
-       no ha elegido idioma antes. No redirige: Google ve siempre el español. -->
-  <div class="lang-banner" id="lang-banner" hidden>
+       aún no ha elegido idioma ni cerrado la pregunta. "Sí" lleva a la página en
+       ese idioma y lo deja como idioma por defecto; "No" la cierra y no vuelve a
+       preguntar. No redirige por su cuenta: Google ve siempre el español. -->
+  <div class="lang-banner" id="lang-banner" role="region" aria-label="{{ t('comun.idioma.etiqueta') }}" hidden>
     <div class="lang-banner-msg" data-lang="de" hidden>
       <span>{{ sugerencia_de.t('comun.idioma.sugerencia') }}</span>
-      <a href="{{ sugerencia_de.href }}" data-idioma="de" lang="de" hreflang="de">Deutsch</a>
-      <button type="button" class="lang-banner-x" aria-label="{{ sugerencia_de.t('comun.idioma.cerrar') }}" data-cerrar-aviso>&times;</button>
+      <a href="{{ sugerencia_de.href }}" data-idioma="de" lang="de" hreflang="de"><svg class="bandera" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#bandera-de"/></svg>{{ sugerencia_de.t('comun.idioma.si') }}</a>
+      <button type="button" class="lang-banner-no" lang="de" data-cerrar-aviso>{{ sugerencia_de.t('comun.idioma.no') }}</button>
     </div>
     <div class="lang-banner-msg" data-lang="en" hidden>
       <span>{{ sugerencia_en.t('comun.idioma.sugerencia') }}</span>
-      <a href="{{ sugerencia_en.href }}" data-idioma="en" lang="en" hreflang="en">English</a>
-      <button type="button" class="lang-banner-x" aria-label="{{ sugerencia_en.t('comun.idioma.cerrar') }}" data-cerrar-aviso>&times;</button>
+      <a href="{{ sugerencia_en.href }}" data-idioma="en" lang="en" hreflang="en"><svg class="bandera" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#bandera-en"/></svg>{{ sugerencia_en.t('comun.idioma.si') }}</a>
+      <button type="button" class="lang-banner-no" lang="en" data-cerrar-aviso>{{ sugerencia_en.t('comun.idioma.no') }}</button>
     </div>
   </div>
 {% endif %}
@@ -107,29 +126,24 @@
       if (e.target === document.getElementById('mobile-menu')) toggleMobileMenu();
     }
 
-    // Idioma: se recuerda lo que el visitante elige para no volver a sugerírselo.
+    // Idioma: lo que el visitante elige (una bandera o el "Sí" de la pregunta) se
+    // recuerda como su idioma por defecto (ver el script de la cabeza). Cerrar la
+    // pregunta con "No" solo evita volver a preguntar.
     (function () {
-      function guardar(codigo) { try { localStorage.setItem('idioma-elegido', codigo); } catch (e) {} }
+      function guardar(clave, valor) { try { localStorage.setItem(clave, valor); } catch (e) {} }
       document.querySelectorAll('[data-idioma]').forEach(function (a) {
-        a.addEventListener('click', function () { guardar(a.getAttribute('data-idioma')); });
-      });
-      // Cierra el desplegable del selector al pulsar fuera o con Escape.
-      document.addEventListener('click', function (e) {
-        document.querySelectorAll('details.lang-sel[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') document.querySelectorAll('details.lang-sel[open]').forEach(function (d) { d.removeAttribute('open'); });
+        a.addEventListener('click', function () { guardar('idioma-pref', a.getAttribute('data-idioma')); });
       });
       var aviso = document.getElementById('lang-banner');
       if (!aviso) return;
       try {
-        if (localStorage.getItem('idioma-elegido')) return;
-        var mio = (navigator.language || '').slice(0, 2).toLowerCase();
+        if (localStorage.getItem('idioma-pref') || localStorage.getItem('idioma-aviso')) return;
+        var mio = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
         var msg = aviso.querySelector('[data-lang="' + mio + '"]');
         if (!msg) return;
         msg.hidden = false; aviso.hidden = false;
         aviso.querySelectorAll('[data-cerrar-aviso]').forEach(function (b) {
-          b.addEventListener('click', function () { guardar('es'); aviso.hidden = true; });
+          b.addEventListener('click', function () { guardar('idioma-aviso', '1'); aviso.hidden = true; });
         });
       } catch (e) {}
     })();

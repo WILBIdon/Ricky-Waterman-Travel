@@ -2221,41 +2221,28 @@ footer {
 
 /* ---------- IDIOMAS · v3.5 ---------- */
 /* Selector del menú superior: botón con globo y desplegable. */
-.lang-sel { position: relative; }
-.lang-sel summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px;
-  padding: 8px 13px; border: 1px solid rgba(255,255,255,0.3); border-radius: 999px;
-  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px; color: var(--ice);
-  transition: border-color 0.2s, color 0.2s; user-select: none;
+/* ---------- SELECTOR DE IDIOMA CON BANDERAS ----------
+   Tres banderas redondas (SVG propios, ver parciales/sprite-banderas.njk). La del
+   idioma actual lleva un aro dorado y plena opacidad; las otras, algo más suaves. */
+.banderas { display: flex; align-items: center; gap: 4px; }
+.bandera-enlace {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  opacity: 0.85; transition: opacity 0.2s, transform 0.2s;
 }
-.lang-sel summary::-webkit-details-marker { display: none; }
-.lang-sel summary:hover, .lang-sel[open] summary { color: var(--turq-soft); border-color: var(--turq-soft); }
-.lang-sel summary:focus-visible, .lang-menu a:focus-visible { outline: 2px solid var(--turq-soft); outline-offset: 2px; }
-.lang-menu {
-  position: absolute; right: 0; top: calc(100% + 10px); min-width: 150px; padding: 8px;
-  background: var(--ink); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px;
-  box-shadow: 0 18px 36px -14px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 2px; z-index: 5;
-}
-.nav-links .lang-menu a { display: block; padding: 10px 14px; border-radius: 10px; font-size: 0.92rem; color: var(--ice); }
-.nav-links .lang-menu a:hover { background: rgba(255,255,255,0.08); color: var(--turq-soft); }
-.nav-links .lang-menu a.is-current { color: var(--coral); }
-/* Menú móvil: tres botones arriba del todo. */
-.mobile-lang { display: flex; gap: 8px; margin: 4px 0 18px; padding-top: 6px; }
-.mobile-lang a {
-  flex: 1; text-align: center; padding: 10px 6px; border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 999px; font-size: 0.9rem; font-weight: 700; color: var(--sand);
-}
-.mobile-lang a.is-current { background: var(--coral); border-color: var(--coral); color: #fff; }
+.bandera { display: block; width: 24px; height: 24px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,0.4); transition: box-shadow 0.2s; }
+.bandera-enlace:hover { opacity: 1; transform: scale(1.1); }
+.bandera-enlace.is-current { opacity: 1; }
+.bandera-enlace.is-current .bandera { box-shadow: 0 0 0 2px var(--gold); }
+.bandera-enlace:focus-visible { outline: 2px solid var(--turq-soft); outline-offset: 2px; }
+/* Menú móvil: arriba del todo, más grandes. */
+.mobile-lang { gap: 10px; margin: 4px 0 18px; padding-top: 6px; }
+.mobile-lang .bandera-enlace { width: 48px; height: 48px; }
+.mobile-lang .bandera { width: 34px; height: 34px; }
 /* Pie. */
-.footer-lang {
-  max-width: 1000px; margin: 34px auto 0; display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: center; gap: 8px 22px; font-size: 0.9rem; color: var(--sand);
-}
-.footer-lang i { opacity: 0.7; }
-.footer-lang a { color: var(--sand); font-weight: 600; opacity: 0.85; }
-.footer-lang a:hover { color: var(--turq-soft); opacity: 1; }
-.footer-lang a.is-current { color: var(--coral); opacity: 1; }
-/* Aviso "esta página también está en tu idioma" (solo páginas en español). */
+.footer-lang { max-width: 1000px; margin: 30px auto 0; justify-content: center; gap: 10px; }
+.footer-lang .bandera-enlace { width: 44px; height: 44px; }
+/* Pregunta "¿quieres ver la web en tu idioma?" (solo páginas en español). */
 .lang-banner {
   position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 90;
   max-width: calc(100vw - 32px); background: var(--ink); color: var(--ice);
@@ -2263,15 +2250,16 @@ footer {
   box-shadow: 0 16px 34px -12px rgba(0,0,0,0.55);
 }
 .lang-banner[hidden], .lang-banner-msg[hidden] { display: none; }
-.lang-banner-msg { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 22px; font-size: 0.92rem; }
-.lang-banner-msg a { background: var(--coral); color: #fff; font-weight: 700; padding: 8px 18px; border-radius: 999px; white-space: nowrap; }
-.lang-banner-x { background: none; border: 0; color: var(--ice); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 2px 8px; opacity: 0.7; }
-.lang-banner-x:hover { opacity: 1; }
+.lang-banner-msg { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 22px; font-size: 0.92rem; }
+.lang-banner-msg a { display: inline-flex; align-items: center; gap: 8px; background: var(--coral); color: #fff; font-weight: 700; padding: 8px 18px 8px 12px; border-radius: 999px; white-space: nowrap; }
+.lang-banner-msg .bandera { width: 20px; height: 20px; flex: none; }
+.lang-banner-no { background: none; border: 0; color: var(--ice); font: inherit; font-size: 0.88rem; cursor: pointer; padding: 8px 10px; opacity: 0.8; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.lang-banner-no:hover { opacity: 1; }
 @media (max-width: 600px) {
   .lang-banner { bottom: 100px; border-radius: 22px; left: 12px; right: 12px; transform: none; max-width: none; }
   .lang-banner-msg { flex-wrap: wrap; gap: 8px 12px; padding: 12px 14px 12px 18px; }
+  .lang-banner-msg span { flex-basis: 100%; }
 }
-@media (max-width: 1280px) { .lang-sel summary { padding: 7px 11px; font-size: 0.78rem; } }
 
 /* ---------- MÓVIL · v3.6 ----------
    Medido a 390 px en las 11 páginas: 334 botones/enlaces por debajo de 44 px (el
@@ -2287,17 +2275,13 @@ footer {
   .mobile-menu-panel { overflow-y: auto; padding-top: 72px; gap: 18px; }
   .mobile-menu-links { gap: 0; }
   .mobile-menu-links a { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; min-height: 46px; }
-  .mobile-lang a { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .bandera-enlace { min-width: 44px; min-height: 44px; }
   .footer-col ul { gap: 0; }
   .footer-col a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
   .footer-brand a { min-height: 44px; }
   .footer-social { gap: 4px; margin-top: 8px; }
   .footer-social a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
-  .footer-lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
-  .footer-lang { gap: 0 14px; }
-  .lang-sel summary { min-height: 44px; }
-  .nav-links .lang-menu a { min-height: 44px; display: flex; align-items: center; }
-  .lang-banner-x { min-width: 44px; min-height: 44px; }
+  .lang-banner-no { min-height: 44px; }
   .lang-banner-msg a { min-height: 44px; display: inline-flex; align-items: center; }
   .itin-dias summary { min-height: 44px; display: flex; align-items: center; }
   .shirt-sizes { gap: 8px; }

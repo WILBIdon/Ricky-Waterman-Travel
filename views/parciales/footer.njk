@@ -3,6 +3,7 @@
   archivos. Solo se parametriza lo que variaba: el WhatsApp y el prefijo
   de las anclas. Los aria-label de las redes estaban en 2 de 8: ahora en todas.
 #}
+{% from "parciales/banderas.njk" import banderas %}
 <footer>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -42,11 +43,7 @@
         </div>
       </div>
     </div>
-    <div class="footer-lang" role="group" aria-label="{{ t('comun.idioma.etiqueta') }}">
-      <i class="fa-solid fa-globe" aria-hidden="true"></i>
-      {% for v in versiones %}<a href="{{ v.href }}" lang="{{ v.codigo }}" hreflang="{{ v.codigo }}" data-idioma="{{ v.codigo }}"{% if v.actual %} class="is-current" aria-current="true"{% endif %}>{{ v.nombre }}</a>
-      {% endfor %}
-    </div>
+    {{ banderas(versiones, t('comun.idioma.etiqueta'), 'footer-lang') }}
     <div class="footer-bottom">
       <p>{{ t('comun.footer.p-2') | safe }}</p>
     </div>

@@ -957,6 +957,12 @@ Fuentes e iconos propios (sin Google Fonts ni Font Awesome), compresión brotli/
 - Botón de reproducir del vídeo: 50 px (antes 68), cristal oscuro con trazo fino dorado.
 - Pendiente de decisión del dueño: hay otros textos del sitio redactados de forma literal; se puede hacer una pasada de revisión de tono página por página.
 
+## 8 · Idiomas con banderas y pregunta de idioma por defecto
+- **Selector con banderas** (español, inglés, alemán, en ese orden) en el menú, el menú móvil y el pie, en lugar del desplegable con texto. Banderas redondas en SVG propio (`views/parciales/sprite-banderas.njk` + macro `banderas.njk`), no emojis: en Windows los emojis de bandera salen como letras. La del idioma actual lleva un aro dorado. Cada enlace tiene `aria-label`/`title` con el nombre del idioma (lectores de pantalla) y zona de toque de 44 px en móvil.
+- **Pregunta de idioma:** a quien entra por la portada en español con el navegador en inglés o alemán se le pregunta «¿Would you like to view this website in English?» con «Yes, in English / No, thanks» (en alemán igual). «Sí» lleva a la página en ese idioma y lo deja como **idioma por defecto**; «No» cierra la pregunta, no vuelve a preguntar y no cambia nada más. Navegador en español u otro idioma sin versión: no pregunta.
+- **Idioma por defecto:** lo que se elige (una bandera o el «Sí») se guarda en el navegador (`localStorage`, clave `idioma-pref`) y la próxima vez la web se abre en ese idioma, en la misma página y conservando el ancla (script en la cabeza, antes de pintar). Los buscadores no tienen elección guardada, así que siguen viendo cada página en su idioma (sin redirecciones). No usa cookies.
+- Textos nuevos/cambiados: `comun.idioma.sugerencia` (ahora es una pregunta), `comun.idioma.si`, `comun.idioma.no` (es/de/en). `scripts/probar-idiomas.js` ahora comprueba las banderas (3.497 comprobaciones).
+
 ## Límites
 - Respaldo en el Supabase **real** (verificado tras el despliegue): el almacén `respaldos` se creó privado, subió la primera copia (110 KB) y su simulación de restauración la leyó bien. Sin ejecutar: `restaurar.js --aplicar` y el borrado de copias viejas (solo probados contra el Supabase simulado).
 - Alemán e inglés siguen sin revisión de una persona nativa.

@@ -2,15 +2,13 @@
   Menú móvil extraído de index.html. El enlace "Inicio" solo aparece
   fuera de la portada; el resaltado lo decide `pagina`.
 #}
+{% from "parciales/banderas.njk" import banderas %}
 <div id="mobile-menu" class="mobile-menu-overlay" onclick="closeMobileMenu(event)">
     <div class="mobile-menu-panel" onclick="event.stopPropagation()">
       <button class="mobile-menu-close" onclick="toggleMobileMenu()" aria-label="{{ t('comun.idioma.cerrar') }}">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <div class="mobile-lang" role="group" aria-label="{{ t('comun.idioma.etiqueta') }}">
-        {% for v in versiones %}<a href="{{ v.href }}" lang="{{ v.codigo }}" hreflang="{{ v.codigo }}" data-idioma="{{ v.codigo }}"{% if v.actual %} class="is-current" aria-current="true"{% endif %}>{{ v.nombre }}</a>
-        {% endfor %}
-      </div>
+      {{ banderas(versiones, t('comun.idioma.etiqueta'), 'mobile-lang') }}
       <div class="mobile-menu-links">
         {% if pagina != "index" %}<a href="index.html">{{ t('comun.menu-movil.a') }}</a>
         {% endif %}<a href="ricky.html"{% if pagina == "ricky" %} style="color:var(--coral);"{% endif %}>{{ t('comun.menu-movil.a-2') }}</a>

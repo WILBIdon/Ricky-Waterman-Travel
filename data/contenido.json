@@ -5383,9 +5383,23 @@
     "seccion": "comun · Idioma"
   },
   "comun.idioma.sugerencia": {
-    "es": "Esta página también está disponible en español",
-    "de": "Diese Seite gibt es auch auf Deutsch",
-    "en": "This page is also available in English",
+    "es": "¿Quieres ver esta web en español?",
+    "de": "Möchtest du diese Website auf Deutsch ansehen?",
+    "en": "Would you like to view this website in English?",
+    "tipo": "texto",
+    "seccion": "comun · Idioma"
+  },
+  "comun.idioma.si": {
+    "es": "Sí, en español",
+    "de": "Ja, auf Deutsch",
+    "en": "Yes, in English",
+    "tipo": "texto",
+    "seccion": "comun · Idioma"
+  },
+  "comun.idioma.no": {
+    "es": "No, gracias",
+    "de": "Nein, danke",
+    "en": "No, thanks",
     "tipo": "texto",
     "seccion": "comun · Idioma"
   },

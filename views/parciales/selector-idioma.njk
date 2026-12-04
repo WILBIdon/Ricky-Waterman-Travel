@@ -1,12 +1,6 @@
 {#
-  Selector de idioma del menú superior (escritorio). Desplegable sin JavaScript:
-  <details>. Cada enlace lleva a LA MISMA página en el otro idioma (`versiones`
-  lo calcula render.js). Los nombres de los idiomas no se traducen: cada uno se
-  escribe en su propio idioma, para que cualquiera lo reconozca.
+  Selector de idioma del menú superior (escritorio): tres banderas, sin
+  desplegable. Ver parciales/banderas.njk.
 #}
-<details class="lang-sel">
-          <summary aria-label="{{ t('comun.idioma.etiqueta') }}"><i class="fa-solid fa-globe"></i><span>{{ idioma | upper }}</span></summary>
-          <div class="lang-menu">
-            {% for v in versiones %}<a href="{{ v.href }}" lang="{{ v.codigo }}" hreflang="{{ v.codigo }}" data-idioma="{{ v.codigo }}"{% if v.actual %} class="is-current" aria-current="true"{% endif %}>{{ v.nombre }}</a>
-            {% endfor %}</div>
-        </details>
+{% from "parciales/banderas.njk" import banderas %}
+{{ banderas(versiones, t('comun.idioma.etiqueta'), 'banderas-nav') }}

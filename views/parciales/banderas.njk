@@ -1,0 +1,15 @@
+{#
+  Selector de idioma con banderas. Una macro para los tres sitios donde sale
+  (menú superior, menú móvil y pie), así se cambia en un solo lugar.
+
+  - Las banderas son SVG propios (parciales/sprite-banderas.njk), no emojis: en
+    Windows los emojis de bandera salen como letras ("ES", "DE").
+  - Cada enlace lleva a LA MISMA página en ese idioma (`versiones` lo calcula
+    render.js) y se nombra para lectores de pantalla con el idioma escrito en
+    su propio idioma (Español, English, Deutsch): `aria-label` y `title`.
+  - Siempre en el mismo orden: español, inglés, alemán.
+  - `data-idioma` es lo que usa el script de base.njk para recordar la elección.
+#}
+{% macro banderas(versiones, etiqueta, clase) %}<div class="banderas {{ clase }}" role="group" aria-label="{{ etiqueta }}">
+  {% for codigo in ['es', 'en', 'de'] %}{% for v in versiones %}{% if v.codigo == codigo %}<a class="bandera-enlace{% if v.actual %} is-current{% endif %}" href="{{ v.href }}" lang="{{ v.codigo }}" hreflang="{{ v.codigo }}" data-idioma="{{ v.codigo }}" title="{{ v.nombre }}" aria-label="{{ v.nombre }}"{% if v.actual %} aria-current="true"{% endif %}><svg class="bandera" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#bandera-{{ v.codigo }}"/></svg></a>
+  {% endif %}{% endfor %}{% endfor %}</div>{% endmacro %}
