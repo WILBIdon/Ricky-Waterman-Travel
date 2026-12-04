@@ -53,120 +53,26 @@
     </section>
 
 
-    <!-- ============ DESTINOS ============ -->
-    <div id="destinos">
-
-      <div class="destinos-head reveal">
-        <div class="destinos-head-inner">
-          <span class="destinos-eyebrow">{{ t('index.destinos.span') }}</span>
-          <h2>{{ t('index.destinos.h2') | safe }}</h2>
-          <p>{{ t('index.destinos.p') }}</p>
-        </div>
+    <!-- ============ AVISO: CONOCE NUESTROS DESTINOS ============ -->
+    <section class="aviso-destinos reveal" id="destinos">
+      <div class="aviso-destinos-bg">
+        <img loading="lazy" decoding="async" src="assets/roques-hero.webp" alt="{{ t('index.destinos-aviso.img-alt') }}">
       </div>
-
-
-      <!-- Isla de Coche -->
-      <section class="dest coche reveal">
-        <div class="dest-inner">
-          <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/dest-coche.webp" data-hover="assets/dest-coche-hover.webp" alt="{{ t('index.isla-de-coche.img-alt') }}">
-          </div>
-          <div class="dest-text">
-            <span class="dest-kicker">{{ t('index.isla-de-coche.span') }}</span>
-            <h2>{{ t('index.isla-de-coche.h2') | safe }}</h2>
-            <p>{{ t('index.isla-de-coche.p') }}</p>
-            <div class="dest-tags">
-              <span>{{ t('index.isla-de-coche.span-2') }}</span>
-              <span>{{ t('index.isla-de-coche.span-3') }}</span>
-              <span>{{ t('index.isla-de-coche.span-4') }}</span>
-            </div>
-            <a href="destino-coche.html" class="dest-link">{{ t('index.isla-de-coche.a') | safe }}</a>
-          </div>
+      <div class="aviso-destinos-inner">
+        <span class="dest-kicker" style="color:var(--gold);">{{ t('index.destinos-aviso.span') }}</span>
+        <h2>{{ t('index.destinos-aviso.h2') | safe }}</h2>
+        <p>{{ t('index.destinos-aviso.p') }}</p>
+        <div class="aviso-destinos-chips">
+          <span>{{ t('index.destinos-aviso.span-2') }}</span>
+          <span>{{ t('index.destinos-aviso.span-3') }}</span>
+          <span>{{ t('index.destinos-aviso.span-4') }}</span>
+          <span>{{ t('index.destinos-aviso.span-5') }}</span>
+          <span>{{ t('index.destinos-aviso.span-6') }}</span>
+          <span>{{ t('index.destinos-aviso.span-7') }}</span>
         </div>
-      </section>
-
-      <!-- Margarita -->
-      <section class="dest margarita reverse reveal">
-        <div class="dest-inner">
-          <div class="dest-text">
-            <span class="dest-kicker">{{ t('index.margarita.span') }}</span>
-            <h2>{{ t('index.margarita.h2') | safe }}</h2>
-            <p>{{ t('index.margarita.p') }}</p>
-            <div class="dest-tags">
-              <span>{{ t('index.margarita.span-2') }}</span>
-              <span>{{ t('index.margarita.span-3') }}</span>
-              <span>{{ t('index.margarita.span-4') }}</span>
-            </div>
-            <a href="destino-margarita.html" class="dest-link">{{ t('index.margarita.a') | safe }}</a>
-          </div>
-          <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/margarita-nueva-1200x675jpg.webp" data-hover="assets/b9147295-755b-4a14-beb3-4981d854b441.webp" alt="{{ t('index.margarita.img-alt') }}">
-          </div>
-        </div>
-      </section>
-
-      <!-- Choroní -->
-      <section class="dest choroni reveal">
-        <div class="dest-inner">
-          <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/dest-choroni.webp" data-hover="assets/dest-choroni-hover.webp" alt="{{ t('index.choroni.img-alt') }}">
-          </div>
-          <div class="dest-text">
-            <span class="dest-kicker">{{ t('index.choroni.span') }}</span>
-            <h2>{{ t('index.choroni.h2') | safe }}</h2>
-            <p>{{ t('index.choroni.p') }}</p>
-            <div class="dest-tags">
-              <span>{{ t('index.choroni.span-2') }}</span>
-              <span>{{ t('index.choroni.span-3') }}</span>
-              <span>{{ t('index.choroni.span-4') }}</span>
-            </div>
-            <a href="destino-choroni.html" class="dest-link">{{ t('index.choroni.a') | safe }}</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Los Roques — experiencia aparte de 10 días -->
-      <section class="dest roques reverse reveal">
-        <div class="dest-inner">
-          <div class="dest-text">
-            <span class="dest-kicker">{{ t('index.los-roques-experiencia-aparte-de-10-dias.span') | safe }}</span>
-            <h2>{{ t('index.los-roques-experiencia-aparte-de-10-dias.h2') | safe }}</h2>
-            <p>{{ t('index.los-roques-experiencia-aparte-de-10-dias.p') | safe }}</p>
-            <div class="dest-tags">
-              <span>{{ t('index.los-roques-experiencia-aparte-de-10-dias.span-2') }}</span>
-              <span>{{ t('index.los-roques-experiencia-aparte-de-10-dias.span-3') }}</span>
-              <span>{{ t('index.los-roques-experiencia-aparte-de-10-dias.span-4') }}</span>
-            </div>
-            <a href="destino-roques.html" class="dest-link">{{ t('index.los-roques-experiencia-aparte-de-10-dias.a') | safe }}</a>
-          </div>
-          <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/dest-roques.webp" data-hover="assets/dest-roques-hover.webp" alt="{{ t('index.los-roques-experiencia-aparte-de-10-dias.img-alt') }}">
-          </div>
-        </div>
-      </section>
-
-      <!-- Canaima / Salto Ángel — Próximamente -->
-      <section class="dest canaima reveal" id="canaima">
-        <div class="dest-inner">
-          <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/canaima-salto-angel.webp" data-hover="assets/canaima-salto-angel-dorado.webp" alt="{{ t('index.canaima-salto-angel-proximamente.img-alt') }}">
-          </div>
-          <div class="dest-text">
-            <span class="dest-kicker">{{ t('index.canaima-salto-angel-proximamente.span') | safe }}</span>
-            <span class="dest-soon">{{ t('index.canaima-salto-angel-proximamente.span-2') }}</span>
-            <h2>{{ t('index.canaima-salto-angel-proximamente.h2') | safe }}</h2>
-            <p>{{ t('index.canaima-salto-angel-proximamente.p') }}</p>
-            <div class="dest-tags">
-              <span>{{ t('index.canaima-salto-angel-proximamente.span-3') }}</span>
-              <span>{{ t('index.canaima-salto-angel-proximamente.span-4') }}</span>
-              <span>{{ t('index.canaima-salto-angel-proximamente.span-5') }}</span>
-            </div>
-            <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20ser%20de%20los%20primeros%20en%20viajar%20a%20Canaima%20cuando%20se%20abra%20el%20paquete" target="_blank" class="dest-link">{{ t('index.canaima-salto-angel-proximamente.a') | safe }}</a>
-          </div>
-        </div>
-      </section>
-
-    </div>
+        <a href="destinos.html" class="btn-coral aviso-destinos-btn">{{ t('index.destinos-aviso.a') | safe }}</a>
+      </div>
+    </section>
 
 
     <!-- ============ DEPORTES NÁUTICOS ============ -->
@@ -223,85 +129,6 @@
       </div>
     </section>
 
-    <!-- ============ ITINERARIO ============ -->
-    <section class="itin reveal" id="itinerario">
-      <div class="itin-head">
-        <span class="dest-kicker">{{ t('index.itinerario.span') }}</span>
-        <h2>{{ t('index.itinerario.h2') | safe }}</h2>
-      </div>
-      
-      <div class="itin-panorama reveal">
-        <img loading="lazy" decoding="async" src="assets/choroni-panorama.webp" alt="{{ t('index.itinerario.img-alt') }}">
-      </div>
-      <div class="itin-track">
-        <div class="itin-card reveal">
-          <div class="days">{{ t('index.itinerario.div') }}</div>
-          <h3>{{ t('index.itinerario.h3') }}</h3>
-          <ul>
-            <li>{{ t('index.itinerario.li') }}</li>
-            <li>{{ t('index.itinerario.li-2') }}</li>
-            <li>{{ t('index.itinerario.li-3') }}</li>
-          </ul>
-          <details class="itin-dias">
-            <summary>{{ t('index.itinerario.summary') }}</summary>
-            <ol>
-              <li>{{ t('index.itinerario.li-4') | safe }}</li>
-              <li>{{ t('index.itinerario.li-5') | safe }}</li>
-              <li>{{ t('index.itinerario.li-6') | safe }}</li>
-              <li>{{ t('index.itinerario.li-7') | safe }}</li>
-            </ol>
-          </details>
-        </div>
-        <div class="itin-card m reveal">
-          <div class="days">{{ t('index.itinerario.div-2') }}</div>
-          <h3>{{ t('index.itinerario.h3-2') }}</h3>
-          <ul>
-            <li>{{ t('index.itinerario.li-8') }}</li>
-            <li>{{ t('index.itinerario.li-9') }}</li>
-            <li>{{ t('index.itinerario.li-10') }}</li>
-          </ul>
-          <details class="itin-dias">
-            <summary>{{ t('index.itinerario.summary-2') }}</summary>
-            <ol>
-              <li>{{ t('index.itinerario.li-11') | safe }}</li>
-              <li>{{ t('index.itinerario.li-12') | safe }}</li>
-              <li>{{ t('index.itinerario.li-13') | safe }}</li>
-              <li>{{ t('index.itinerario.li-14') | safe }}</li>
-              <li>{{ t('index.itinerario.li-15') | safe }}</li>
-            </ol>
-          </details>
-        </div>
-        <div class="itin-card c reveal">
-          <div class="days">{{ t('index.itinerario.div-3') }}</div>
-          <h3>{{ t('index.itinerario.h3-3') }}</h3>
-          <ul>
-            <li>{{ t('index.itinerario.li-16') }}</li>
-            <li>{{ t('index.itinerario.li-17') }}</li>
-            <li>{{ t('index.itinerario.li-18') }}</li>
-          </ul>
-          <details class="itin-dias">
-            <summary>{{ t('index.itinerario.summary-3') }}</summary>
-            <ol>
-              <li>{{ t('index.itinerario.li-19') | safe }}</li>
-              <li>{{ t('index.itinerario.li-20') | safe }}</li>
-              <li>{{ t('index.itinerario.li-21') | safe }}</li>
-              <li>{{ t('index.itinerario.li-22') | safe }}</li>
-              <li>{{ t('index.itinerario.li-23') | safe }}</li>
-              <li>{{ t('index.itinerario.li-24') | safe }}</li>
-            </ol>
-          </details>
-        </div>
-      </div>
-      <div class="includes">
-        <span>{{ t('index.itinerario.span-2') }}</span>
-        <span>{{ t('index.itinerario.span-3') }}</span>
-        <span>{{ t('index.itinerario.span-4') }}</span>
-        <span>{{ t('index.itinerario.span-5') }}</span>
-      </div>
-      <p class="itin-nota">{{ t('index.itinerario.p') }}</p>
-    </section>
-
-
     <!-- ============ CTA: TOUR A TU MEDIDA ============ -->
     <section class="cta-dark reveal">
       <div class="cta-dark-inner">
@@ -321,6 +148,7 @@
         <span class="dest-kicker">{{ t('index.precio-cta-final.span') }}</span>
         <h2>{{ t('index.precio-cta-final.h2') | safe }}</h2>
         <div class="price">{{ t('index.precio-cta-final.div') }}</div>
+        <div class="price-eur">{{ t('index.precio-cta-final.euros') }}</div>
         <div class="price-note">{{ t('index.precio-cta-final.div-2') }}</div>
         <a href="https://wa.me/4367764216757?text=Hola!%20Quiero%20reservar%20mi%20lugar%20en%20el%20Waterman%20Experience%20Tour" target="_blank" class="cta-btn">{{ t('index.precio-cta-final.a') }}</a>
       </div>

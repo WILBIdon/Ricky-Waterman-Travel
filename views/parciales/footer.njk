@@ -15,11 +15,13 @@
       <div class="footer-col">
         <h4>{{ t('comun.footer.h4') }}</h4>
         <ul>
+          <li><a href="destinos.html">{{ t('comun.footer.a-10') }}</a></li>
+          <li><a href="destino-caracas.html">{{ t('comun.footer.a-9') }}</a></li>
           <li><a href="destino-choroni.html">{{ t('comun.footer.a') }}</a></li>
           <li><a href="destino-margarita.html">{{ t('comun.footer.a-2') }}</a></li>
           <li><a href="destino-coche.html">{{ t('comun.footer.a-3') }}</a></li>
           <li><a href="destino-roques.html">{{ t('comun.footer.a-4') }}</a></li>
-          <li><a href="{{ inicio }}#canaima">{{ t('comun.footer.a-5') }}</a></li>
+          <li><a href="destino-canaima.html">{{ t('comun.footer.a-5') }}</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -27,6 +29,7 @@
         <ul>
           <li><a href="tienda.html">{{ t('comun.footer.a-6') }}</a></li>
           <li><a href="https://wa.me/{{ whatsapp }}" target="_blank">{{ t('comun.footer.a-7') }}</a></li>
+          {% if email %}<li><a href="mailto:{{ email }}">{{ t('comun.contacto.escribir') }}</a></li>{% endif %}
           <li><a href="https://instagram.com/rickywaterman" target="_blank">{{ t('comun.footer.a-8') }}</a></li>
         </ul>
         <div class="footer-social">

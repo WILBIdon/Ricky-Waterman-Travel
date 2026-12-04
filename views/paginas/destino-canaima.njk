@@ -1,0 +1,85 @@
+
+  <main>
+    <!-- HERO -->
+    <section class="dest-hero" style="background:linear-gradient(180deg,#0b2945,#10335d);">
+      <div class="dest-hero-bg dest-hero-bg-canaima">
+        <img loading="eager" fetchpriority="high" decoding="async" src="assets/canaima-salto-angel.webp" alt="{{ t('destino-canaima.hero.img-alt') }}">
+      </div>
+      <div class="dest-hero-content">
+        <span class="dest-kicker" style="color:var(--gold);">{{ t('destino-canaima.hero.span') }}</span>
+        <h1>{{ t('destino-canaima.hero.h1') | safe }}</h1>
+        <p>{{ t('destino-canaima.hero.p') }}</p>
+      </div>
+    </section>
+
+    <!-- LO QUE VIENE -->
+    <section class="dest-story" style="background:linear-gradient(180deg,#0b2945,#14304d);">
+      <div style="max-width:640px;margin:0 auto 50px;text-align:center;">
+        <span class="dest-kicker" style="color:var(--gold);">{{ t('destino-canaima.expectativa.span') }}</span>
+        <h2 style="font-size:clamp(1.45rem,3vw,2.2rem);font-weight:800;color:var(--paper);margin-top:14px;">{{ t('destino-canaima.expectativa.h2') }}</h2>
+      </div>
+
+      <div class="dest-story-block accent-turq reveal">
+        <span class="story-label" style="color:var(--turq-soft);">{{ t('destino-canaima.expectativa.span-2') }}</span>
+        <h3>{{ t('destino-canaima.expectativa.h3') }}</h3>
+        <p>{{ t('destino-canaima.expectativa.p') }}</p>
+      </div>
+
+      <div class="dest-story-block reveal">
+        <span class="story-label" style="color:var(--gold);">{{ t('destino-canaima.expectativa.span-3') }}</span>
+        <h3>{{ t('destino-canaima.expectativa.h3-2') }}</h3>
+        <p>{{ t('destino-canaima.expectativa.p-2') }}</p>
+      </div>
+
+      <div class="dest-story-block accent-turq reveal">
+        <span class="story-label" style="color:var(--turq-soft);">{{ t('destino-canaima.expectativa.span-4') }}</span>
+        <h3>{{ t('destino-canaima.expectativa.h3-3') }}</h3>
+        <p>{{ t('destino-canaima.expectativa.p-3') }}</p>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <div class="dest-gallery canaima-galeria" style="padding-top:40px;padding-bottom:60px;">
+      <img loading="lazy" decoding="async" src="assets/canaima-salto-angel.webp" alt="{{ t('destino-canaima.gallery.img-alt') }}" class="reveal">
+      <img loading="lazy" decoding="async" src="assets/canaima-salto-angel-dorado.webp" alt="{{ t('destino-canaima.gallery.img-alt-2') }}" class="reveal">
+    </div>
+
+    <!-- QUÉ ESPERAR -->
+    <section class="dest-info" style="background:linear-gradient(180deg,#14304d,#0b2137);">
+      <div style="max-width:640px;margin:0 auto 60px;text-align:center;">
+        <span class="dest-kicker" style="color:var(--gold);">{{ t('destino-canaima.info-grid.span') }}</span>
+        <h2 style="font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:800;color:var(--paper);margin-top:14px;">{{ t('destino-canaima.info-grid.h2') }}</h2>
+      </div>
+      <div class="dest-info-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        <div class="info-card reveal">
+          <div class="info-icon">💧</div>
+          <h3>{{ t('destino-canaima.info-grid.h3') }}</h3>
+          <p>{{ t('destino-canaima.info-grid.p') }}</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-icon">⛰️</div>
+          <h3>{{ t('destino-canaima.info-grid.h3-2') }}</h3>
+          <p>{{ t('destino-canaima.info-grid.p-2') }}</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-icon">⭐</div>
+          <h3>{{ t('destino-canaima.info-grid.h3-3') }}</h3>
+          <p>{{ t('destino-canaima.info-grid.p-3') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="cta-inner">
+        <span class="dest-kicker">{{ t('destino-canaima.cta.span') }}</span>
+        <h2>{{ t('destino-canaima.cta.h2') | safe }}</h2>
+        <div class="price">{{ t('destino-canaima.cta.div') }}</div>
+        <div class="price-note">{{ t('destino-canaima.cta.div-2') }}</div>
+        <a href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20ser%20de%20los%20primeros%20en%20viajar%20a%20Canaima%20cuando%20se%20abra%20el%20paquete" target="_blank" class="cta-btn">{{ t('destino-canaima.cta.a') }}</a>
+        {% if email %}<a href="mailto:{{ email }}" class="cta-btn cta-btn-2">{{ t('comun.contacto.escribir') }}</a>{% endif %}
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->

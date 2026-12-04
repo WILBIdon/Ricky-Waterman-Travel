@@ -8,12 +8,15 @@
   var PAGINAS = [
     ['index', 'Inicio', '/'],
     ['ricky', 'Sobre Ricky', '/ricky.html'],
-    ['tripulacion', 'Tripulación', '/tripulacion.html'],
+    ['destinos', 'Tours y Destinos', '/destinos.html'],
+    ['tripulacion', 'Sobre nosotros', '/tripulacion.html'],
     ['tienda', 'Tienda', '/tienda.html'],
+    ['destino-caracas', 'Caracas', '/destino-caracas.html'],
     ['destino-choroni', 'Choroní', '/destino-choroni.html'],
     ['destino-margarita', 'Margarita', '/destino-margarita.html'],
     ['destino-coche', 'Isla de Coche', '/destino-coche.html'],
     ['destino-roques', 'Los Roques', '/destino-roques.html'],
+    ['destino-canaima', 'Canaima', '/destino-canaima.html'],
     ['comun', 'Menú y pie de página', '/']
   ];
   var MAX_ABIERTOS = 120;

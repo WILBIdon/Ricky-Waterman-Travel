@@ -10,8 +10,8 @@
       </a>
       <div class="nav-links">
         <a href="ricky.html"{% if pagina == "ricky" %} style="color:var(--coral);"{% endif %}>{{ t('comun.nav.a') }}</a>
-        <a href="{{ inicio }}#destinos">{{ t('comun.nav.a-2') }}</a>
-        <a href="{{ inicio }}#itinerario">{{ t('comun.nav.a-3') }}</a>
+        <a href="destinos.html"{% if pagina == "destinos" %} style="color:var(--turq-soft);"{% endif %}>{{ t('comun.nav.a-2') }}</a>
+        <a href="destinos.html#itinerario">{{ t('comun.nav.a-3') }}</a>
         <a href="{{ inicio }}#deportes">{{ t('comun.nav.a-4') }}</a>
         <a href="tripulacion.html"{% if pagina == "tripulacion" %} style="color:var(--turq-soft);"{% endif %}>{{ t('comun.nav.a-5') }}</a>
         <a href="tienda.html"{% if pagina == "tienda" %} style="color:var(--turq-soft);"{% endif %}>{{ t('comun.nav.a-6') }}</a>

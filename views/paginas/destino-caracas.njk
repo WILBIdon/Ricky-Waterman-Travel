@@ -1,0 +1,104 @@
+
+  <main>
+    <!-- HERO -->
+    <section class="dest-hero" style="background:linear-gradient(180deg,#10253d,#0b1a2c);">
+      <div class="dest-hero-bg">
+        <img loading="eager" fetchpriority="high" decoding="async" src="assets/caracas-hero.webp" alt="{{ t('destino-caracas.hero.img-alt') }}">
+      </div>
+      <div class="dest-hero-content">
+        <span class="dest-kicker" style="color:var(--gold);">{{ t('destino-caracas.hero.span') }}</span>
+        <h1>{{ t('destino-caracas.hero.h1') }}</h1>
+        <p>{{ t('destino-caracas.hero.p') }}</p>
+      </div>
+    </section>
+
+    <!-- LA CIUDAD -->
+    <section class="dest-story" style="background:linear-gradient(180deg,#0b1a2c,#14304d);">
+      <div style="max-width:640px;margin:0 auto 50px;text-align:center;">
+        <span class="dest-kicker" style="color:var(--gold);">{{ t('destino-caracas.ciudad.span') }}</span>
+        <h2 style="font-size:clamp(1.45rem,3vw,2.2rem);font-weight:800;color:var(--paper);margin-top:14px;">{{ t('destino-caracas.ciudad.h2') }}</h2>
+      </div>
+
+      <div class="dest-story-block accent-mango reveal">
+        <span class="story-label" style="color:var(--mango);">{{ t('destino-caracas.ciudad.span-2') }}</span>
+        <h3>{{ t('destino-caracas.ciudad.h3') }}</h3>
+        <p>{{ t('destino-caracas.ciudad.p') }}</p>
+        <p>{{ t('destino-caracas.ciudad.p-2') }}</p>
+      </div>
+
+      <div class="dest-story-block reveal">
+        <span class="story-label" style="color:var(--turq-soft);">{{ t('destino-caracas.ciudad.span-3') }}</span>
+        <h3>{{ t('destino-caracas.ciudad.h3-2') }}</h3>
+        <p>{{ t('destino-caracas.ciudad.p-3') }}</p>
+      </div>
+
+      <div class="dest-story-block accent-mango reveal">
+        <span class="story-label" style="color:var(--mango);">{{ t('destino-caracas.ciudad.span-4') }}</span>
+        <h3>{{ t('destino-caracas.ciudad.h3-3') }}</h3>
+        <p>{{ t('destino-caracas.ciudad.p-4') }}</p>
+      </div>
+    </section>
+
+    <!-- QUÉ DESCUBRIR -->
+    <section class="dest-info" style="background:linear-gradient(180deg,#14304d,#0b2137);">
+      <div style="max-width:640px;margin:0 auto 60px;text-align:center;">
+        <span class="dest-kicker" style="color:var(--gold);">{{ t('destino-caracas.info-grid.span') }}</span>
+        <h2 style="font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:800;color:var(--paper);margin-top:14px;">{{ t('destino-caracas.info-grid.h2') }}</h2>
+      </div>
+      <div class="dest-info-grid">
+        <div class="info-card reveal">
+          <div class="info-icon">🍽️</div>
+          <h3>{{ t('destino-caracas.info-grid.h3') }}</h3>
+          <p>{{ t('destino-caracas.info-grid.p') }}</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-icon">🏛️</div>
+          <h3>{{ t('destino-caracas.info-grid.h3-2') }}</h3>
+          <p>{{ t('destino-caracas.info-grid.p-2') }}</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-icon">🎭</div>
+          <h3>{{ t('destino-caracas.info-grid.h3-3') }}</h3>
+          <p>{{ t('destino-caracas.info-grid.p-3') }}</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-icon">🛍️</div>
+          <h3>{{ t('destino-caracas.info-grid.h3-4') }}</h3>
+          <p>{{ t('destino-caracas.info-grid.p-4') }}</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-icon">🌆</div>
+          <h3>{{ t('destino-caracas.info-grid.h3-5') }}</h3>
+          <p>{{ t('destino-caracas.info-grid.p-5') }}</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-icon">⛰️</div>
+          <h3>{{ t('destino-caracas.info-grid.h3-6') }}</h3>
+          <p>{{ t('destino-caracas.info-grid.p-6') }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNA NOCHE EN CARACAS -->
+    <section class="dest-story" style="background:linear-gradient(180deg,#0b2137,#10253d);padding-top:60px;padding-bottom:70px;">
+      <div class="dest-story-block accent-mango reveal">
+        <span class="story-label" style="color:var(--mango);">{{ t('destino-caracas.noche.span') }}</span>
+        <h3>{{ t('destino-caracas.noche.h2') }}</h3>
+        <p>{{ t('destino-caracas.noche.p') }}</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="cta-inner">
+        <span class="dest-kicker">{{ t('destino-caracas.cta.span') }}</span>
+        <h2>{{ t('destino-caracas.cta.h2') | safe }}</h2>
+        <div class="price">{{ t('destino-caracas.cta.div') }}</div>
+        <div class="price-note">{{ t('destino-caracas.cta.div-2') }}</div>
+        <a href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20Caracas%20en%20el%20tour" target="_blank" class="cta-btn">{{ t('destino-caracas.cta.a') }}</a>
+        {% if email %}<a href="mailto:{{ email }}" class="cta-btn cta-btn-2">{{ t('comun.contacto.escribir') }}</a>{% endif %}
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->

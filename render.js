@@ -10,9 +10,12 @@ const path = require('path');
 const contenido = require('./lib/contenido');
 const medios = require('./lib/medios');
 
-const VERSION_CSS = '3.3';
+const VERSION_CSS = '3.4';
 const VERSION_SHOP = '1.0';
 const WHATSAPP = '4367764216757';
+// Correo de contacto. Opcional: si no hay variable EMAIL_CONTACTO en Railway, los botones
+// "Escríbenos por correo" no se muestran (así nunca sale un enlace vacío).
+const EMAIL = (process.env.EMAIL_CONTACTO || '').trim();
 
 const env = nunjucks.configure(path.join(__dirname, 'views'), {
   autoescape: true,
@@ -55,6 +58,7 @@ function render(clave, idioma) {
     t: t,
     idioma: lang,
     whatsapp: WHATSAPP,
+    email: EMAIL,
     version_css: VERSION_CSS,
     version_shop: VERSION_SHOP
   });

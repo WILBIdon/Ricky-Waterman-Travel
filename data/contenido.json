@@ -189,7 +189,7 @@
     "seccion": "comun · nav"
   },
   "comun.nav.a-2": {
-    "es": "Destinos",
+    "es": "Tours y Destinos",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -210,7 +210,7 @@
     "seccion": "comun · nav"
   },
   "comun.nav.a-5": {
-    "es": "Tripulación",
+    "es": "Sobre nosotros",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -252,7 +252,7 @@
     "seccion": "comun · menu-movil"
   },
   "comun.menu-movil.a-3": {
-    "es": "Destinos",
+    "es": "Tours y Destinos",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -273,7 +273,7 @@
     "seccion": "comun · menu-movil"
   },
   "comun.menu-movil.a-6": {
-    "es": "Tripulación",
+    "es": "Sobre nosotros",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -875,14 +875,14 @@
     "seccion": "destino-choroni · CTA"
   },
   "destino-choroni.cta.div": {
-    "es": "€3.499",
+    "es": "US$4.390",
     "de": "",
     "en": "",
     "tipo": "texto",
     "seccion": "destino-choroni · CTA"
   },
   "destino-choroni.cta.div-2": {
-    "es": "Tour completo de 15 días · vuelos no incluidos",
+    "es": "Tour completo de 15 días · por persona · vuelos incluidos",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -1239,14 +1239,14 @@
     "seccion": "destino-coche · CTA"
   },
   "destino-coche.cta.div": {
-    "es": "€3.499",
+    "es": "US$4.390",
     "de": "",
     "en": "",
     "tipo": "texto",
     "seccion": "destino-coche · CTA"
   },
   "destino-coche.cta.div-2": {
-    "es": "Tour completo de 15 días · vuelos no incluidos",
+    "es": "Tour completo de 15 días · por persona · vuelos incluidos",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -1561,14 +1561,14 @@
     "seccion": "destino-margarita · CTA"
   },
   "destino-margarita.cta.div": {
-    "es": "€3.499",
+    "es": "US$4.390",
     "de": "",
     "en": "",
     "tipo": "texto",
     "seccion": "destino-margarita · CTA"
   },
   "destino-margarita.cta.div-2": {
-    "es": "Tour completo de 15 días · vuelos no incluidos",
+    "es": "Tour completo de 15 días · por persona · vuelos incluidos",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -2127,314 +2127,6 @@
     "tipo": "html",
     "seccion": "index · RICKY BANNER"
   },
-  "index.destinos.span": {
-    "es": "5 destinos",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · DESTINOS"
-  },
-  "index.destinos.h2": {
-    "es": "Nuestros destinos<br>en el <em>Caribe</em>",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · DESTINOS"
-  },
-  "index.destinos.p": {
-    "es": "Conoce la hermosa Venezuela",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · DESTINOS"
-  },
-  "index.isla-de-coche.img-alt": {
-    "es": "Kitesurf sobre las aguas someras de Isla de Coche",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Isla de Coche"
-  },
-  "index.isla-de-coche.span": {
-    "es": "Isla de Coche",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Isla de Coche"
-  },
-  "index.isla-de-coche.h2": {
-    "es": "Donde el silencio<br>te encuentra",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Isla de Coche"
-  },
-  "index.isla-de-coche.p": {
-    "es": "Aguas poco profundas, viento constante y kitesurf de clase mundial. Aquí el tiempo se mide en olas, no en horas.",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Isla de Coche"
-  },
-  "index.isla-de-coche.span-2": {
-    "es": "Kitesurf",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Isla de Coche"
-  },
-  "index.isla-de-coche.span-3": {
-    "es": "Aguas cristalinas",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Isla de Coche"
-  },
-  "index.isla-de-coche.span-4": {
-    "es": "Calma total",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Isla de Coche"
-  },
-  "index.isla-de-coche.a": {
-    "es": "Descubre Coche <i class=\"fa-solid fa-arrow-right\"></i>",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Isla de Coche"
-  },
-  "index.margarita.span": {
-    "es": "Isla de Margarita",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Margarita"
-  },
-  "index.margarita.h2": {
-    "es": "Donde el viento<br>te despierta",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Margarita"
-  },
-  "index.margarita.p": {
-    "es": "La Perla del Caribe vibra de día y de noche: windsurf, playas interminables, mercados y una energía que se contagia.",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Margarita"
-  },
-  "index.margarita.span-2": {
-    "es": "Deportes de viento",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Margarita"
-  },
-  "index.margarita.span-3": {
-    "es": "Vida nocturna",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Margarita"
-  },
-  "index.margarita.span-4": {
-    "es": "Compras",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Margarita"
-  },
-  "index.margarita.a": {
-    "es": "Descubre Margarita <i class=\"fa-solid fa-arrow-right\"></i>",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Margarita"
-  },
-  "index.margarita.img-alt": {
-    "es": "Isla de Margarita playas",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Margarita"
-  },
-  "index.choroni.img-alt": {
-    "es": "La selva de Henri Pittier bajando hasta la playa en Choroní",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Choroní"
-  },
-  "index.choroni.span": {
-    "es": "Choroní",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Choroní"
-  },
-  "index.choroni.h2": {
-    "es": "Donde la selva te<br>recuerda quién eres",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Choroní"
-  },
-  "index.choroni.p": {
-    "es": "Cacao, cascadas y tambores. Un pueblo colonial escondido entre montaña y mar, donde la cultura caribeña se siente en la piel.",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Choroní"
-  },
-  "index.choroni.span-2": {
-    "es": "Selva tropical",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Choroní"
-  },
-  "index.choroni.span-3": {
-    "es": "Tours de cacao",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Choroní"
-  },
-  "index.choroni.span-4": {
-    "es": "Tambores afrocaribeños",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Choroní"
-  },
-  "index.choroni.a": {
-    "es": "Descubre Choroní <i class=\"fa-solid fa-arrow-right\"></i>",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Choroní"
-  },
-  "index.los-roques-experiencia-aparte-de-10-dias.span": {
-    "es": "Los Roques<small>Experiencia de 10 días</small>",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Los Roques — experiencia aparte de 10 días"
-  },
-  "index.los-roques-experiencia-aparte-de-10-dias.h2": {
-    "es": "Donde el viento<br>no se acaba nunca",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Los Roques — experiencia aparte de 10 días"
-  },
-  "index.los-roques-experiencia-aparte-de-10-dias.p": {
-    "es": "Una experiencia aparte del tour de 15 días: <strong>Europa → Los Roques → Europa</strong>, con salidas en cualquier momento del año. Aguas totalmente planas, viento alisio y cayos desiertos.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Los Roques — experiencia aparte de 10 días"
-  },
-  "index.los-roques-experiencia-aparte-de-10-dias.span-2": {
-    "es": "10 días",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Los Roques — experiencia aparte de 10 días"
-  },
-  "index.los-roques-experiencia-aparte-de-10-dias.span-3": {
-    "es": "Todo el año",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Los Roques — experiencia aparte de 10 días"
-  },
-  "index.los-roques-experiencia-aparte-de-10-dias.span-4": {
-    "es": "Aguas planas",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Los Roques — experiencia aparte de 10 días"
-  },
-  "index.los-roques-experiencia-aparte-de-10-dias.a": {
-    "es": "Descubre Los Roques <i class=\"fa-solid fa-arrow-right\"></i>",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Los Roques — experiencia aparte de 10 días"
-  },
-  "index.los-roques-experiencia-aparte-de-10-dias.img-alt": {
-    "es": "Cayo coralino de Los Roques visto desde el aire",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Los Roques — experiencia aparte de 10 días"
-  },
-  "index.canaima-salto-angel-proximamente.img-alt": {
-    "es": "El Salto Ángel entre nubes, en el Parque Nacional Canaima",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
-  "index.canaima-salto-angel-proximamente.span": {
-    "es": "Canaima<small>El Salto Ángel</small>",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
-  "index.canaima-salto-angel-proximamente.span-2": {
-    "es": "Próximamente",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
-  "index.canaima-salto-angel-proximamente.h2": {
-    "es": "La caída de agua<br>más alta del planeta",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
-  "index.canaima-salto-angel-proximamente.p": {
-    "es": "Estamos preparando algo extraordinario: una tierra ancestral que parece detenida en el tiempo, coronada por la caída de agua más alta del mundo. Las plazas serán limitadas, para una experiencia de máxima exclusividad.",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
-  "index.canaima-salto-angel-proximamente.span-3": {
-    "es": "Salto Ángel",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
-  "index.canaima-salto-angel-proximamente.span-4": {
-    "es": "Tepuyes",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
-  "index.canaima-salto-angel-proximamente.span-5": {
-    "es": "Plazas limitadas",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
-  "index.canaima-salto-angel-proximamente.a": {
-    "es": "Avísame cuando abra <i class=\"fa-solid fa-bell\"></i>",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · Canaima / Salto Ángel — Próximamente"
-  },
   "index.deportes-nauticos.img-alt": {
     "es": "Windsurf",
     "de": "",
@@ -2582,293 +2274,6 @@
     "tipo": "texto",
     "seccion": "index · GALERÍA DE EXPERIENCIAS"
   },
-  "index.itinerario.span": {
-    "es": "La ruta",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.h2": {
-    "es": "3 destinos, 15 días,<br>una sola energía",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.img-alt": {
-    "es": "Panorámica de la ruta de viaje en el Caribe venezolano",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.div": {
-    "es": "Días 1–4",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.h3": {
-    "es": "Choroní",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li": {
-    "es": "Surf y relax en Playa Grande",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-2": {
-    "es": "Chuao: el mejor cacao del mundo",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-3": {
-    "es": "Valle Seco: corales y snorkel",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.summary": {
-    "es": "Ver día a día",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-4": {
-    "es": "<strong>Día 1 · Llegada.</strong> Recepción en Maiquetía y traslado privado a Choroní cruzando el Parque Nacional Henri Pittier. Recorrido por el pueblo y Puerto Colombia, introducción al surf y cena.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-5": {
-    "es": "<strong>Día 2 · Playa Grande.</strong> Día completo de relax con clase de surf — si el mar no acompaña, paddle o kayak. Almuerzo de tres tiempos.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-6": {
-    "es": "<strong>Día 3 · Chuao.</strong> Excursión en lancha a la cuna del mejor cacao del mundo, si las condiciones del mar lo permiten.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-7": {
-    "es": "<strong>Día 4 · Valle Seco.</strong> Playa protegida por un arrecife de coral: aguas tranquilas perfectas para el snorkel.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.div-2": {
-    "es": "Días 5–9",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.h3-2": {
-    "es": "Margarita",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-8": {
-    "es": "Playa El Agua y Playa Parguito",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-9": {
-    "es": "Atardecer en Juan Griego",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-10": {
-    "es": "Vela en El Yaque",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.summary-2": {
-    "es": "Ver día a día",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-11": {
-    "es": "<strong>Día 5 · Vuelo a la isla.</strong> Traslado y vuelo nacional a Porlamar. Llegada al hotel en El Yaque y paseo por la avenida 4 de Mayo.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-12": {
-    "es": "<strong>Día 6 · Playa El Agua.</strong> Porlamar y día de playa, gastronomía y descanso.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-13": {
-    "es": "<strong>Día 7 · Playa Parguito.</strong> Pampatar y la playa surfera de la isla.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-14": {
-    "es": "<strong>Día 8 · Juan Griego.</strong> Cultura local, gastronomía y su famoso atardecer.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-15": {
-    "es": "<strong>Día 9 · A vela.</strong> Día completo de navegación en Sunfish y Hobie Cat en El Yaque.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.div-3": {
-    "es": "Días 10–15",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.h3-3": {
-    "es": "Isla de Coche",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-16": {
-    "es": "Hobie Cat, kitesurf o wingfoil",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-17": {
-    "es": "Pesca artesanal con locales",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-18": {
-    "es": "Arena blanca y viento constante",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.summary-3": {
-    "es": "Ver día a día",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-19": {
-    "es": "<strong>Día 10 · A Coche.</strong> Viaje en lancha, instalación en el alojamiento y tarde de playa.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-20": {
-    "es": "<strong>Día 11 · Elige tu deporte.</strong> Hobie Cat, kitesurf o wingfoil, con instrucción adaptada a tu nivel.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-21": {
-    "es": "<strong>Día 12 · Sigue navegando.</strong> Segundo día para avanzar a fondo en tu actividad náutica.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-22": {
-    "es": "<strong>Día 13 · Pesca artesanal.</strong> Mar adentro con pescadores locales: sus técnicas y tradiciones.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-23": {
-    "es": "<strong>Día 14 · Exploración.</strong> Playas, paisajes y gastronomía isleña.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.li-24": {
-    "es": "<strong>Día 15 · Regreso.</strong> Traslado marítimo a Margarita y noche de conexión antes del vuelo internacional.",
-    "de": "",
-    "en": "",
-    "tipo": "html",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.span-2": {
-    "es": "Alojamiento incluido",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.span-3": {
-    "es": "Comidas incluidas",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.span-4": {
-    "es": "Tours guiados",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.span-5": {
-    "es": "Instrucción náutica",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
-  "index.itinerario.p": {
-    "es": "Según los horarios de los vuelos internacionales, la ruta puede incluir una noche en Caracas — una oportunidad para conocer la capital al pie del Ávila.",
-    "de": "",
-    "en": "",
-    "tipo": "texto",
-    "seccion": "index · ITINERARIO"
-  },
   "index.cta-tour-a-tu-medida.span": {
     "es": "Vive la experiencia única en tu vida",
     "de": "",
@@ -2912,14 +2317,14 @@
     "seccion": "index · PRECIO / CTA FINAL"
   },
   "index.precio-cta-final.div": {
-    "es": "€3.499",
+    "es": "US$4.390",
     "de": "",
     "en": "",
     "tipo": "texto",
     "seccion": "index · PRECIO / CTA FINAL"
   },
   "index.precio-cta-final.div-2": {
-    "es": "Paquete completo · vuelos no incluidos",
+    "es": "Tour de 15 días · por persona · vuelos incluidos · precio de lanzamiento",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -3934,14 +3339,14 @@
     "seccion": "tripulacion · CTA"
   },
   "tripulacion.cta.div": {
-    "es": "€3.499",
+    "es": "US$4.390",
     "de": "",
     "en": "",
     "tipo": "texto",
     "seccion": "tripulacion · CTA"
   },
   "tripulacion.cta.div-2": {
-    "es": "Paquete completo · vuelos no incluidos",
+    "es": "Tour de 15 días · por persona · vuelos incluidos",
     "de": "",
     "en": "",
     "tipo": "texto",
@@ -3995,5 +3400,1797 @@
     "en": "",
     "tipo": "texto",
     "seccion": "destino-roques · DEPORTES EN ROQUES"
+  },
+  "destinos.itinerario.span": {
+    "es": "La ruta",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.h2": {
+    "es": "15 días viviendo<br>la mejor experiencia de tu vida",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.img-alt": {
+    "es": "Panorámica de la ruta de viaje en el Caribe venezolano",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.div": {
+    "es": "Experiencia 1 · Días 1–4",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.h3": {
+    "es": "Choroní",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li": {
+    "es": "Surf y relax en Playa Grande",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-2": {
+    "es": "Chuao: el mejor cacao del mundo",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-3": {
+    "es": "Valle Seco: corales y snorkel",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.summary": {
+    "es": "Ver día a día",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-4": {
+    "es": "<strong>Día 1 · Llegada y traslado.</strong> Recepción en el aeropuerto internacional de Maiquetía y traslado privado a Choroní (unas 5 horas por carretera), cruzando el Parque Nacional Henri Pittier. Registro en la posada, recorrido por el pueblo de Choroní y Puerto Colombia, introducción al surf y cena.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-5": {
+    "es": "<strong>Día 2 · Relax en Playa Grande.</strong> Desayuno en la posada y día entero de relax en Playa Grande. Clase de surf (si el mar no acompaña, paddle o kayak). Almuerzo afrodisíaco de tres tiempos.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-6": {
+    "es": "<strong>Día 3 · Chuao.</strong> Aventura en la costa con río y el mejor cacao del mundo: excursión en lancha a Chuao, si las condiciones del mar lo permiten. Plan B si no se puede navegar: excursión a pie de unos 30 minutos a una playa cercana.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-7": {
+    "es": "<strong>Día 4 · Valle Seco.</strong> La aventura continúa en la costa, con aguas tranquilas y corales: excursión en lancha a Valle Seco, una playa con un arrecife de coral que bloquea las olas y deja el agua en calma, perfecta para hacer snorkel. Plan B si no se puede navegar: excursión al río, búsqueda de cacao silvestre y clases de surf (si no se puede navegar, es que las condiciones para surfear son buenas).",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.div-2": {
+    "es": "Experiencia 2 · Días 5–9",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.h3-2": {
+    "es": "Margarita",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-8": {
+    "es": "Playa El Agua y Playa Parguito",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-9": {
+    "es": "Atardecer en Juan Griego",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-10": {
+    "es": "Vela en El Yaque",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.summary-2": {
+    "es": "Ver día a día",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-11": {
+    "es": "<strong>Día 5 · Traslado a Margarita.</strong> Salida de Choroní, traslado al aeropuerto y vuelo nacional a Porlamar, según los horarios disponibles. Llegada al hotel en El Yaque y paseo por la avenida 4 de Mayo.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-12": {
+    "es": "<strong>Día 6 · Porlamar y Playa El Agua.</strong> Día de playa, gastronomía y descanso.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-13": {
+    "es": "<strong>Día 7 · Pampatar y Playa Parguito.</strong> Playa y posibilidad de hacer surf.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-14": {
+    "es": "<strong>Día 8 · Juan Griego.</strong> Recorrido por la zona, cultura local, gastronomía y atardecer.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-15": {
+    "es": "<strong>Día 9 · Introducción a la vela menor.</strong> Sunfish y Hobie Cat: el primer día de experiencia náutica a vela, todo el día en Playa El Yaque navegando al 100 %.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.div-3": {
+    "es": "Experiencia 3 · Días 10–15",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.h3-3": {
+    "es": "Isla de Coche",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-16": {
+    "es": "Hobie Cat, kitesurf o wingfoil",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-17": {
+    "es": "Pesca artesanal con locales",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-18": {
+    "es": "Arena blanca y viento constante",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.summary-3": {
+    "es": "Ver día a día",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-19": {
+    "es": "<strong>Día 10 · Traslado a Coche.</strong> Traslado al embarcadero y viaje en lancha a Coche. Instalación en el alojamiento y tarde de playa.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-20": {
+    "es": "<strong>Día 11 · Hobie Cat, kitesurf y wingfoil.</strong> Experiencia de navegación con instrucción adaptada al nivel de cada persona: cada quien elige en qué actividad náutica quiere aprender más. Actividades náuticas: valor por confirmar.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-21": {
+    "es": "<strong>Día 12 · Segundo día de actividades náuticas.</strong> Cada persona sigue avanzando en la actividad náutica que eligió. Actividades náuticas: valor por confirmar.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-22": {
+    "es": "<strong>Día 13 · Pesca artesanal y actividades náuticas.</strong> Encuentro con pescadores locales después del desayuno para conocer sus técnicas y tradiciones, sujeto a disponibilidad y a las condiciones del mar. Actividades náuticas: valor por confirmar.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-23": {
+    "es": "<strong>Día 14 · Exploración de Coche.</strong> Día para disfrutar de sus playas, paisajes y gastronomía local, con actividades náuticas (valor por confirmar).",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.li-24": {
+    "es": "<strong>Día 15 · Regreso a Margarita.</strong> Desayuno, mañana libre si los horarios lo permiten y traslado marítimo de vuelta a Margarita. Noche de conexión recomendada antes del vuelo internacional del día siguiente.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.span-2": {
+    "es": "Alojamiento incluido",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.span-3": {
+    "es": "Comidas incluidas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.span-4": {
+    "es": "Tours guiados",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.span-5": {
+    "es": "Actividades náuticas: valor por confirmar",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.p": {
+    "es": "Según los horarios de los vuelos internacionales, el viaje incluirá una noche en Caracas, al llegar o al regresar (por confirmar): una oportunidad para conocer la capital al pie del Ávila.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.roques.span": {
+    "es": "Los Roques<small>Experiencia de 10 días</small>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.h2": {
+    "es": "Donde el viento<br>no se acaba nunca",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.p": {
+    "es": "Una experiencia aparte del tour de 15 días: <strong>Europa → Los Roques → Europa</strong>, con salidas en cualquier momento del año. Aguas totalmente planas, viento alisio y cayos desiertos.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.span-2": {
+    "es": "10 días",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.span-3": {
+    "es": "Todo el año",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.span-4": {
+    "es": "Aguas planas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.a": {
+    "es": "Descubre Los Roques <i class=\"fa-solid fa-arrow-right\"></i>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.img-alt": {
+    "es": "Cayo coralino de Los Roques visto desde el aire",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Los Roques"
+  },
+  "index.destinos-aviso.img-alt": {
+    "es": "Aguas turquesas del Caribe venezolano vistas desde el aire",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.span": {
+    "es": "Tours y destinos",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.h2": {
+    "es": "Conoce nuestros destinos<br>en el <em>Caribe venezolano</em>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.p": {
+    "es": "Un tour de 15 días y cada destino por separado. Descubre tres caras de Venezuela: ciudad, naturaleza y Caribe.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.span-2": {
+    "es": "Caracas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.span-3": {
+    "es": "Choroní",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.span-4": {
+    "es": "Margarita",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.span-5": {
+    "es": "Isla de Coche",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.span-6": {
+    "es": "Los Roques",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.span-7": {
+    "es": "Canaima · Próximamente",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.destinos-aviso.a": {
+    "es": "Ver tours y destinos <i class=\"fa-solid fa-arrow-right\"></i>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "index · Aviso de destinos"
+  },
+  "index.precio-cta-final.euros": {
+    "es": "≈ €4.050",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "index · PRECIO / CTA FINAL"
+  },
+  "destinos.meta.titulo": {
+    "es": "Tours y Destinos — Descubre tres caras de Venezuela | Waterman Experience Tour",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Metadatos (SEO)"
+  },
+  "destinos.meta.descripcion": {
+    "es": "Tour de 15 días por Choroní, Margarita e Isla de Coche con vuelos incluidos, y cada destino por separado: Caracas, Choroní, Margarita, Coche y Los Roques. Muy pronto, Canaima y el Salto Ángel.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Metadatos (SEO)"
+  },
+  "destinos.meta.og_titulo": {
+    "es": "Tours y Destinos — Waterman Experience Tour",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Metadatos (SEO)"
+  },
+  "destinos.meta.og_desc": {
+    "es": "Ciudad, naturaleza y Caribe: descubre tres caras de Venezuela.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Metadatos (SEO)"
+  },
+  "destinos.hero.img-alt": {
+    "es": "Vista de Choroní entre la montaña y el mar Caribe",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Portada"
+  },
+  "destinos.hero.span": {
+    "es": "Tours y destinos",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Portada"
+  },
+  "destinos.hero.h1": {
+    "es": "Descubre tres caras<br>de Venezuela",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Portada"
+  },
+  "destinos.hero.p": {
+    "es": "Ciudad, naturaleza y Caribe. Te invitamos a vivir una experiencia única, diseñada para quienes buscan autenticidad, exclusividad y una conexión profunda con el alma de Sudamérica. Venezuela no es solo un destino; es una historia que merece ser contada a través de sus contrastes.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Portada"
+  },
+  "destinos.tour.span": {
+    "es": "Waterman Experience Tour · 15 días",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.h2": {
+    "es": "Tour aventura intensa:<br>tres destinos en el Caribe venezolano",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.span-2": {
+    "es": "Escapar del invierno",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.p": {
+    "es": "Mientras Europa vive el invierno, en la costa venezolana te esperan sol, mar cálido, naturaleza y aventura.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.p-2": {
+    "es": "Este viaje comienza en Choroní, donde la carretera atraviesa el espectacular Parque Nacional Henri Pittier entre montañas y selva tropical hasta llegar al Caribe. Allí podrás disfrutar de sus playas, descubrir su cultura afrovenezolana, sentir el ritmo de los tambores y vivir diferentes experiencias de aventura entre el mar y la montaña.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.p-3": {
+    "es": "La aventura continúa en la Isla de Margarita, recorriendo lugares emblemáticos como Playa El Agua, Playa Parguito y Juan Griego. Playas tropicales, paisajes increíbles, atardeceres sobre el Caribe y la oportunidad de disfrutar del mar desde diferentes perspectivas.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.p-4": {
+    "es": "Y cuando creas que el viaje no puede mejorar, llega la Isla de Coche. Un verdadero escenario para la aventura, donde podrás navegar en Hobie Cat, iniciarte en el kitesurf y descubrir el mar junto a pescadores locales practicando pesca artesanal.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.p-5": {
+    "es": "Aquí no vienes solamente a conocer playas.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.p-6": {
+    "es": "Vienes a sentir el sol sobre tu piel, navegar, aprender, explorar, compartir con comunidades locales y recuperar la energía que el invierno europeo parece llevarse.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.h3": {
+    "es": "Choroní, Margarita y Coche: tres destinos, tres formas de vivir el Caribe y una experiencia que recordarás mucho después de regresar a Europa.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.tour.p-7": {
+    "es": "Cuando en Europa es invierno, en Venezuela la aventura continúa bajo el sol.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour de 15 días"
+  },
+  "destinos.itinerario.tema": {
+    "es": "Naturaleza y aventura",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.tema-2": {
+    "es": "Playas, cultura y vida nocturna",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.tema-3": {
+    "es": "Aventura y vida isleña",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.itinerario.span-6": {
+    "es": "Vuelos incluidos",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Itinerario del tour"
+  },
+  "destinos.precio.span": {
+    "es": "Precio de lanzamiento",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Precio del tour"
+  },
+  "destinos.precio.h2": {
+    "es": "No vuelvas igual.<br>Vuelve encendido.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Precio del tour"
+  },
+  "destinos.precio.div": {
+    "es": "US$4.390",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Precio del tour"
+  },
+  "destinos.precio.euros": {
+    "es": "≈ €4.050",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Precio del tour"
+  },
+  "destinos.precio.div-2": {
+    "es": "por persona · vuelos incluidos",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Precio del tour"
+  },
+  "destinos.precio.nota": {
+    "es": "Las actividades náuticas (Hobie Cat, kitesurf y wingfoil) tienen un valor por confirmar. Precio de lanzamiento sujeto a confirmación de fechas.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Precio del tour"
+  },
+  "destinos.precio.a": {
+    "es": "Reserva tu aventura",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Precio del tour"
+  },
+  "destinos.mas.span": {
+    "es": "Más destinos",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Más destinos"
+  },
+  "destinos.mas.h2": {
+    "es": "Y cada destino,<br>por separado",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Más destinos"
+  },
+  "destinos.mas.p": {
+    "es": "Cada destino es también un viaje independiente. Elige el tuyo.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Más destinos"
+  },
+  "destinos.caracas.img-alt": {
+    "es": "Silueta de Caracas con el cerro El Ávila al fondo (ilustración)",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.span": {
+    "es": "Caracas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.h2": {
+    "es": "El comienzo<br>de la historia",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.p": {
+    "es": "Mucho más que una puerta de entrada, Caracas es una vibrante metrópolis que late al pie del imponente cerro El Ávila. Aquí, el turista europeo descubrirá una sofisticada mezcla de gastronomía de clase mundial, arquitectura icónica y una rica herencia cultural. Pasea por sus mercados locales, sumérgete en su vida urbana y déjate cautivar por una ciudad que combina historia y modernidad en un entorno natural único.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.span-2": {
+    "es": "Gastronomía",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.span-3": {
+    "es": "Arquitectura",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.span-4": {
+    "es": "El Ávila",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.precio": {
+    "es": "Consulta tu fecha",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.precio-nota": {
+    "es": "La noche en Caracas dentro del tour de 15 días está por confirmar.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.caracas.a": {
+    "es": "Descubre Caracas <i class=\"fa-solid fa-arrow-right\"></i>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Caracas"
+  },
+  "destinos.choroni.img-alt": {
+    "es": "La selva de Henri Pittier bajando hasta la playa en Choroní",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.span": {
+    "es": "Choroní",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.h2": {
+    "es": "Entre la selva<br>y el mar",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.p": {
+    "es": "Cruza las montañas nubladas del Parque Nacional Henri Pittier para llegar a Choroní, un tesoro colonial donde la selva tropical abraza las aguas del Caribe. Es el lugar perfecto para desconectar y sentir la fuerza de la naturaleza en un entorno virgen y lleno de tradición.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.span-2": {
+    "es": "Selva tropical",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.span-3": {
+    "es": "Tours de cacao",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.span-4": {
+    "es": "Tambores afrocaribeños",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.precio": {
+    "es": "Desde US$2.800",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.precio-eur": {
+    "es": "≈ €2.590",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.precio-nota": {
+    "es": "7 noches · por persona · vuelos incluidos",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.choroni.a": {
+    "es": "Descubre Choroní <i class=\"fa-solid fa-arrow-right\"></i>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Choroní"
+  },
+  "destinos.islas.img-alt": {
+    "es": "Playas de la Isla de Margarita",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.span": {
+    "es": "Margarita y Coche",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.h2": {
+    "es": "El encanto<br>de las islas",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.p": {
+    "es": "Tu viaje continúa hacia la Perla del Caribe. Desde la vibrante Isla de Margarita hasta la paz absoluta de las arenas blancas de la Isla de Coche, te espera el descanso que mereces. Disfruta de atardeceres inolvidables, deportes acuáticos y la calidez de nuestra gente en el escenario costero más icónico del país.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.span-2": {
+    "es": "Playas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.span-3": {
+    "es": "Deportes acuáticos",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.span-4": {
+    "es": "Atardeceres",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.precio-margarita": {
+    "es": "Margarita · US$2.790",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.eur-margarita": {
+    "es": "≈ €2.580",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.precio-coche": {
+    "es": "Coche · US$2.990",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.eur-coche": {
+    "es": "≈ €2.760",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.precio-nota": {
+    "es": "7 noches cada una · por persona · vuelos incluidos · precio de lanzamiento",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.a": {
+    "es": "Descubre Margarita <i class=\"fa-solid fa-arrow-right\"></i>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.islas.a-2": {
+    "es": "Descubre Coche <i class=\"fa-solid fa-arrow-right\"></i>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Margarita y Coche"
+  },
+  "destinos.roques.precio": {
+    "es": "US$6.900",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.precio-eur": {
+    "es": "≈ €6.370",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.roques.precio-nota": {
+    "es": "10 días",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Los Roques"
+  },
+  "destinos.canaima.img-alt": {
+    "es": "El Salto Ángel entre nubes, en el Parque Nacional Canaima",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.span": {
+    "es": "Canaima<small>El Salto Ángel</small>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.span-2": {
+    "es": "Próximamente",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.h2": {
+    "es": "Canaima y<br>el Salto Ángel",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.p": {
+    "es": "Estamos preparando algo extraordinario. Muy pronto, abriremos las puertas a una de las maravillas naturales más impresionantes del mundo. Imagina encontrarte frente a la caída de agua más alta del planeta, en una tierra ancestral que parece detenida en el tiempo. Mantente atento: las plazas serán limitadas para garantizar una experiencia de máxima exclusividad. Canaima te espera.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.span-3": {
+    "es": "Salto Ángel",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.span-4": {
+    "es": "Tepuyes",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.span-5": {
+    "es": "Plazas limitadas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.precio": {
+    "es": "Precios muy pronto",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.canaima.a": {
+    "es": "Descubre Canaima <i class=\"fa-solid fa-arrow-right\"></i>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Canaima"
+  },
+  "destinos.cta-tour-a-tu-medida.span": {
+    "es": "Vive la experiencia única en tu vida",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour a tu medida"
+  },
+  "destinos.cta-tour-a-tu-medida.h2": {
+    "es": "Arma tu tour<br>a tu manera",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Tour a tu medida"
+  },
+  "destinos.cta-tour-a-tu-medida.p": {
+    "es": "No te quedes congelado, no te quedes con frío. Aprovecha tu tiempo, aprovecha la vida y conéctate con la naturaleza. Nosotros diseñamos la experiencia perfecta para ti.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destinos · Tour a tu medida"
+  },
+  "destinos.cta-tour-a-tu-medida.a": {
+    "es": "<i class=\"fa-brands fa-whatsapp\" style=\"margin-right:8px\"></i> Contáctenos con Waterman",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destinos · Tour a tu medida"
+  },
+  "destino-caracas.meta.titulo": {
+    "es": "Caracas — El comienzo de la historia | Waterman Experience Tour",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Metadatos (SEO)"
+  },
+  "destino-caracas.meta.descripcion": {
+    "es": "Caracas, mucho más que una puerta de entrada: gastronomía, arquitectura, cultura, mercados y vida urbana al pie del cerro El Ávila.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Metadatos (SEO)"
+  },
+  "destino-caracas.meta.og_titulo": {
+    "es": "Caracas — El comienzo de la historia | Waterman Experience Tour",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Metadatos (SEO)"
+  },
+  "destino-caracas.meta.og_desc": {
+    "es": "Una metrópolis vibrante al pie de El Ávila: el comienzo de la historia.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Metadatos (SEO)"
+  },
+  "destino-caracas.hero.img-alt": {
+    "es": "Silueta de Caracas con el cerro El Ávila al fondo (ilustración)",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Portada"
+  },
+  "destino-caracas.hero.span": {
+    "es": "Caracas · El comienzo de la historia",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Portada"
+  },
+  "destino-caracas.hero.h1": {
+    "es": "Caracas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Portada"
+  },
+  "destino-caracas.hero.p": {
+    "es": "Mucho más que una puerta de entrada: una vibrante metrópolis que late al pie del imponente cerro El Ávila.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Portada"
+  },
+  "destino-caracas.ciudad.span": {
+    "es": "La ciudad",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.h2": {
+    "es": "Descubre tres caras de Venezuela",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.span-2": {
+    "es": "Una capital vibrante",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.h3": {
+    "es": "Al pie del imponente cerro El Ávila",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.p": {
+    "es": "Mucho más que una puerta de entrada, Caracas es una vibrante metrópolis que late al pie del imponente cerro El Ávila.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.p-2": {
+    "es": "Aquí, el turista europeo descubrirá una sofisticada mezcla de gastronomía de clase mundial, arquitectura icónica y una rica herencia cultural.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.span-3": {
+    "es": "Para pasear",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.h3-2": {
+    "es": "Mercados, vida urbana e historia",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.p-3": {
+    "es": "Pasea por sus mercados locales, sumérgete en su vida urbana y déjate cautivar por una ciudad que combina historia y modernidad en un entorno natural único.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.span-4": {
+    "es": "Tres caras de Venezuela",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.h3-3": {
+    "es": "Ciudad, naturaleza y Caribe",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.ciudad.p-4": {
+    "es": "Caracas es el comienzo de la historia: la ciudad, antes de la naturaleza de Choroní y del Caribe de las islas.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · La ciudad"
+  },
+  "destino-caracas.info-grid.span": {
+    "es": "Qué descubrir",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.h2": {
+    "es": "Una ciudad para recorrer despacio",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.h3": {
+    "es": "Gastronomía",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.p": {
+    "es": "Una sofisticada mezcla de sabores y cocina de clase mundial.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.h3-2": {
+    "es": "Arquitectura",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.p-2": {
+    "es": "Construcciones icónicas en una metrópolis donde historia y modernidad conviven.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.h3-3": {
+    "es": "Cultura e historia",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.p-3": {
+    "es": "Una rica herencia cultural y la historia venezolana, de primera mano.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.h3-4": {
+    "es": "Mercados locales",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.p-4": {
+    "es": "Pasea entre puestos y sabores para conocer el día a día de la ciudad.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.h3-5": {
+    "es": "Vida urbana",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.p-5": {
+    "es": "El pulso de una capital vibrante.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.h3-6": {
+    "es": "El Ávila",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.info-grid.p-6": {
+    "es": "El imponente cerro al pie del cual late la ciudad.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Qué descubrir"
+  },
+  "destino-caracas.noche.span": {
+    "es": "Tu llegada",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Tu llegada"
+  },
+  "destino-caracas.noche.h2": {
+    "es": "Una noche en Caracas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Tu llegada"
+  },
+  "destino-caracas.noche.p": {
+    "es": "Según los horarios de los vuelos internacionales, el viaje incluirá al menos una noche en Caracas, al llegar o al regresar. Está por confirmar.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · Tu llegada"
+  },
+  "destino-caracas.cta.span": {
+    "es": "Reserva tu lugar",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · CTA"
+  },
+  "destino-caracas.cta.h2": {
+    "es": "Caracas<br>te espera.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destino-caracas · CTA"
+  },
+  "destino-caracas.cta.div": {
+    "es": "Consulta tu fecha",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · CTA"
+  },
+  "destino-caracas.cta.div-2": {
+    "es": "Pide información y te contamos cómo incluir Caracas en tu viaje",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · CTA"
+  },
+  "destino-caracas.cta.a": {
+    "es": "Pide información",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-caracas · CTA"
+  },
+  "destino-canaima.meta.titulo": {
+    "es": "Canaima y el Salto Ángel — Próximamente | Waterman Experience Tour",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Metadatos (SEO)"
+  },
+  "destino-canaima.meta.descripcion": {
+    "es": "Muy pronto abrimos Canaima y el Salto Ángel, la caída de agua más alta del planeta. Plazas limitadas. Avísame cuando abra.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Metadatos (SEO)"
+  },
+  "destino-canaima.meta.og_titulo": {
+    "es": "Canaima y el Salto Ángel — Próximamente | Waterman Experience Tour",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Metadatos (SEO)"
+  },
+  "destino-canaima.meta.og_desc": {
+    "es": "La caída de agua más alta del planeta. Plazas limitadas, muy pronto.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Metadatos (SEO)"
+  },
+  "destino-canaima.hero.img-alt": {
+    "es": "El Salto Ángel entre nubes, en el Parque Nacional Canaima",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Portada"
+  },
+  "destino-canaima.hero.span": {
+    "es": "Próximamente",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Portada"
+  },
+  "destino-canaima.hero.h1": {
+    "es": "Canaima<br>y el Salto Ángel",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destino-canaima · Portada"
+  },
+  "destino-canaima.hero.p": {
+    "es": "La caída de agua más alta del planeta, en una tierra ancestral que parece detenida en el tiempo.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Portada"
+  },
+  "destino-canaima.expectativa.span": {
+    "es": "Lo que viene",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.h2": {
+    "es": "Estamos preparando algo extraordinario",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.span-2": {
+    "es": "Muy pronto",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.h3": {
+    "es": "Una de las maravillas naturales más impresionantes del mundo",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.p": {
+    "es": "Muy pronto abriremos las puertas a una de las maravillas naturales más impresionantes del mundo.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.span-3": {
+    "es": "Imagina",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.h3-2": {
+    "es": "Frente a la caída de agua más alta del planeta",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.p-2": {
+    "es": "Imagina encontrarte frente a la caída de agua más alta del planeta, en una tierra ancestral que parece detenida en el tiempo.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.span-4": {
+    "es": "Plazas limitadas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.h3-3": {
+    "es": "Máxima exclusividad",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.expectativa.p-3": {
+    "es": "Mantente atento: las plazas serán limitadas para garantizar una experiencia de máxima exclusividad. Canaima te espera.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Lo que viene"
+  },
+  "destino-canaima.info-grid.span": {
+    "es": "Qué esperar",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Qué esperar"
+  },
+  "destino-canaima.info-grid.h2": {
+    "es": "Tres razones para estar atento",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Qué esperar"
+  },
+  "destino-canaima.info-grid.h3": {
+    "es": "Salto Ángel",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Qué esperar"
+  },
+  "destino-canaima.info-grid.p": {
+    "es": "La caída de agua más alta del mundo.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Qué esperar"
+  },
+  "destino-canaima.info-grid.h3-2": {
+    "es": "Tepuyes",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Qué esperar"
+  },
+  "destino-canaima.info-grid.p-2": {
+    "es": "Montañas de cima plana que parecen detenidas en el tiempo.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Qué esperar"
+  },
+  "destino-canaima.info-grid.h3-3": {
+    "es": "Plazas limitadas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Qué esperar"
+  },
+  "destino-canaima.info-grid.p-3": {
+    "es": "Una experiencia de máxima exclusividad.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Qué esperar"
+  },
+  "destino-canaima.gallery.img-alt": {
+    "es": "El Salto Ángel entre nubes, en el Parque Nacional Canaima",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Galería"
+  },
+  "destino-canaima.gallery.img-alt-2": {
+    "es": "El Salto Ángel al amanecer, en tonos dorados",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · Galería"
+  },
+  "destino-canaima.cta.span": {
+    "es": "Sé de los primeros",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · CTA"
+  },
+  "destino-canaima.cta.h2": {
+    "es": "Avísame<br>cuando abra.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destino-canaima · CTA"
+  },
+  "destino-canaima.cta.div": {
+    "es": "Precios muy pronto",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · CTA"
+  },
+  "destino-canaima.cta.div-2": {
+    "es": "Déjanos tu mensaje y te avisamos apenas se abra el paquete",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · CTA"
+  },
+  "destino-canaima.cta.a": {
+    "es": "Quiero ser de los primeros",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-canaima · CTA"
+  },
+  "destino-roques.ricky-s-story-about-roques.span": {
+    "es": "La historia de Ricky",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.h2": {
+    "es": "Mi conexión con Los Roques",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.span-2": {
+    "es": "Mi casa durante años",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.h3": {
+    "es": "Un archipiélago que conozco desde mi adolescencia",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.p": {
+    "es": "Los Roques es un conjunto de islas, una más paradisíaca que la otra. Lo conozco desde mi adolescencia: allí trabajé como instructor de deportes náuticos y viví varios años.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.span-3": {
+    "es": "Kitesurf, surf y coral",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.h3-2": {
+    "es": "Viento, olas y fondos de coral",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.p-2": {
+    "es": "Es muy conocido para practicar kitesurf y hacer safaris en los que, con suerte, se pueden ver especies marinas moviéndose en su hábitat. También hay varios spots de surf increíbles, y su fondo de coral es lo que hace que las olas tengan una forma perfecta.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.p-3": {
+    "es": "En Francisquí podrás recibir clases de pesca artesanal con uno de los mejores pescadores de la zona.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.span-4": {
+    "es": "La piscina natural",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.h3-3": {
+    "es": "Todos los peces de Buscando a Nemo",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.p-4": {
+    "es": "Otra actividad que no puedes dejar de hacer es visitar la piscina natural de Francisquí, donde se contemplan diversas especies de peces.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "destino-roques.ricky-s-story-about-roques.p-5": {
+    "es": "Solo quiero que sepas de antemano que esta experiencia es como ver todos los peces de la película <em>Buscando a Nemo</em>, pero sin Nemo, porque Nemo es del Pacífico y tú estarás en el Caribe venezolano. En la piscina natural te recibirán mis hermanos del mar Oscar, Eugenio y José.",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "destino-roques · Ricky's story about Roques"
+  },
+  "tripulacion.nosotros-hero.span": {
+    "es": "Sobre nosotros",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros-hero.h1": {
+    "es": "Confianza y pasión",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros-hero.p": {
+    "es": "Creemos que la gente compra confianza antes que un viaje.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.img-alt": {
+    "es": "Ricky Waterman, fundador de Waterman Experience Tour",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.span": {
+    "es": "Nuestra historia",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.h2": {
+    "es": "Hecho con pasión, pensado para que confíes",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.p": {
+    "es": "Nuestra historia nace del amor profundo por Venezuela y el deseo de mostrar su cara más auténtica al mundo.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.p-2": {
+    "es": "Desde nuestra base en Austria, diseñamos experiencias de turismo responsable que apoyan directamente a proveedores locales, garantizando que cada viaje sea un intercambio justo y enriquecedor.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.p-3": {
+    "es": "Somos tus anfitriones en una tierra que conocemos y amamos, comprometidos con la calidad y la personalización total de tu aventura.",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.span-2": {
+    "es": "Turismo responsable",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.span-3": {
+    "es": "Proveedores locales",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.span-4": {
+    "es": "Con base en Austria",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.nosotros.a": {
+    "es": "Conoce la historia de Ricky <i class=\"fa-solid fa-arrow-right\"></i>",
+    "de": "",
+    "en": "",
+    "tipo": "html",
+    "seccion": "tripulacion · Sobre nosotros"
+  },
+  "tripulacion.cta.euros": {
+    "es": "≈ €4.050",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "tripulacion · CTA"
+  },
+  "destino-choroni.cta.euros": {
+    "es": "≈ €4.050",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-choroni · CTA"
+  },
+  "destino-margarita.cta.euros": {
+    "es": "≈ €4.050",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-margarita · CTA"
+  },
+  "destino-coche.cta.euros": {
+    "es": "≈ €4.050",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "destino-coche · CTA"
+  },
+  "comun.menu-movil.a-14": {
+    "es": "Caracas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "comun · menu-movil"
+  },
+  "comun.footer.a-9": {
+    "es": "Caracas",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "comun · footer"
+  },
+  "comun.footer.a-10": {
+    "es": "Tours y Destinos",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "comun · footer"
+  },
+  "comun.contacto.escribir": {
+    "es": "Escríbenos por correo",
+    "de": "",
+    "en": "",
+    "tipo": "texto",
+    "seccion": "comun · Contacto"
   }
 }

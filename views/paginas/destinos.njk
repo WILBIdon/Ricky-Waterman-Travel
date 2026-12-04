@@ -1,0 +1,281 @@
+
+  <main>
+    <!-- ============ PORTADA ============ -->
+    <section class="dest-hero" style="background:linear-gradient(180deg,#0b2945,#10335d);">
+      <div class="dest-hero-bg">
+        <img loading="eager" fetchpriority="high" decoding="async" src="assets/destinos-hero.webp" alt="{{ t('destinos.hero.img-alt') }}">
+      </div>
+      <div class="dest-hero-content">
+        <span class="dest-kicker" style="color:var(--gold);">{{ t('destinos.hero.span') }}</span>
+        <h1>{{ t('destinos.hero.h1') | safe }}</h1>
+        <p>{{ t('destinos.hero.p') }}</p>
+      </div>
+    </section>
+
+    <!-- ============ TOUR 1 · 15 DÍAS ============ -->
+    <section class="tour-intro reveal" id="tour">
+      <div class="tour-intro-inner">
+        <span class="dest-kicker">{{ t('destinos.tour.span') }}</span>
+        <h2>{{ t('destinos.tour.h2') | safe }}</h2>
+        <p class="tour-escapar">{{ t('destinos.tour.span-2') }}</p>
+        <p class="tour-lead">{{ t('destinos.tour.p') }}</p>
+        <p>{{ t('destinos.tour.p-2') }}</p>
+        <p>{{ t('destinos.tour.p-3') }}</p>
+        <p>{{ t('destinos.tour.p-4') }}</p>
+        <p class="tour-destacada">{{ t('destinos.tour.p-5') }}</p>
+        <p>{{ t('destinos.tour.p-6') }}</p>
+        <h3 class="tour-cierre">{{ t('destinos.tour.h3') }}</h3>
+        <p class="tour-frase">{{ t('destinos.tour.p-7') }}</p>
+      </div>
+    </section>
+
+    <!-- ============ ITINERARIO ============ -->
+    <section class="itin itin-tour reveal" id="itinerario">
+      <div class="itin-head">
+        <span class="dest-kicker">{{ t('destinos.itinerario.span') }}</span>
+        <h2>{{ t('destinos.itinerario.h2') | safe }}</h2>
+      </div>
+
+      <div class="itin-panorama reveal">
+        <img loading="lazy" decoding="async" src="assets/choroni-panorama.webp" alt="{{ t('destinos.itinerario.img-alt') }}">
+      </div>
+      <div class="itin-track">
+        <div class="itin-card reveal">
+          <div class="days">{{ t('destinos.itinerario.div') }}</div>
+          <h3>{{ t('destinos.itinerario.h3') }}</h3>
+          <p class="itin-tema">{{ t('destinos.itinerario.tema') }}</p>
+          <ul>
+            <li>{{ t('destinos.itinerario.li') }}</li>
+            <li>{{ t('destinos.itinerario.li-2') }}</li>
+            <li>{{ t('destinos.itinerario.li-3') }}</li>
+          </ul>
+          <details class="itin-dias">
+            <summary>{{ t('destinos.itinerario.summary') }}</summary>
+            <ol>
+              <li>{{ t('destinos.itinerario.li-4') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-5') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-6') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-7') | safe }}</li>
+            </ol>
+          </details>
+        </div>
+        <div class="itin-card m reveal">
+          <div class="days">{{ t('destinos.itinerario.div-2') }}</div>
+          <h3>{{ t('destinos.itinerario.h3-2') }}</h3>
+          <p class="itin-tema">{{ t('destinos.itinerario.tema-2') }}</p>
+          <ul>
+            <li>{{ t('destinos.itinerario.li-8') }}</li>
+            <li>{{ t('destinos.itinerario.li-9') }}</li>
+            <li>{{ t('destinos.itinerario.li-10') }}</li>
+          </ul>
+          <details class="itin-dias">
+            <summary>{{ t('destinos.itinerario.summary-2') }}</summary>
+            <ol>
+              <li>{{ t('destinos.itinerario.li-11') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-12') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-13') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-14') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-15') | safe }}</li>
+            </ol>
+          </details>
+        </div>
+        <div class="itin-card c reveal">
+          <div class="days">{{ t('destinos.itinerario.div-3') }}</div>
+          <h3>{{ t('destinos.itinerario.h3-3') }}</h3>
+          <p class="itin-tema">{{ t('destinos.itinerario.tema-3') }}</p>
+          <ul>
+            <li>{{ t('destinos.itinerario.li-16') }}</li>
+            <li>{{ t('destinos.itinerario.li-17') }}</li>
+            <li>{{ t('destinos.itinerario.li-18') }}</li>
+          </ul>
+          <details class="itin-dias">
+            <summary>{{ t('destinos.itinerario.summary-3') }}</summary>
+            <ol>
+              <li>{{ t('destinos.itinerario.li-19') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-20') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-21') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-22') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-23') | safe }}</li>
+              <li>{{ t('destinos.itinerario.li-24') | safe }}</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+      <div class="includes">
+        <span>{{ t('destinos.itinerario.span-6') }}</span>
+        <span>{{ t('destinos.itinerario.span-2') }}</span>
+        <span>{{ t('destinos.itinerario.span-3') }}</span>
+        <span>{{ t('destinos.itinerario.span-4') }}</span>
+        <span>{{ t('destinos.itinerario.span-5') }}</span>
+      </div>
+      <p class="itin-nota">{{ t('destinos.itinerario.p') }}</p>
+    </section>
+
+    <!-- ============ PRECIO DEL TOUR ============ -->
+    <section class="cta" id="precio">
+      <div class="cta-inner">
+        <span class="dest-kicker">{{ t('destinos.precio.span') }}</span>
+        <h2>{{ t('destinos.precio.h2') | safe }}</h2>
+        <div class="price">{{ t('destinos.precio.div') }}</div>
+        <div class="price-eur">{{ t('destinos.precio.euros') }}</div>
+        <div class="price-note">{{ t('destinos.precio.div-2') }}</div>
+        <p class="price-aviso">{{ t('destinos.precio.nota') }}</p>
+        <a href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20reservar%20mi%20lugar%20en%20el%20Waterman%20Experience%20Tour" target="_blank" class="cta-btn">{{ t('destinos.precio.a') }}</a>
+        {% if email %}<a href="mailto:{{ email }}" class="cta-btn cta-btn-2">{{ t('comun.contacto.escribir') }}</a>{% endif %}
+      </div>
+    </section>
+
+    <!-- ============ MÁS DESTINOS (en el mismo scroll) ============ -->
+    <div id="destinos">
+
+      <div class="destinos-head reveal">
+        <div class="destinos-head-inner">
+          <span class="destinos-eyebrow">{{ t('destinos.mas.span') }}</span>
+          <h2>{{ t('destinos.mas.h2') | safe }}</h2>
+          <p>{{ t('destinos.mas.p') }}</p>
+        </div>
+      </div>
+
+      <!-- Caracas -->
+      <section class="dest caracas reveal" id="caracas">
+        <div class="dest-inner">
+          <div class="dest-art reveal">
+            <img loading="lazy" decoding="async" src="assets/caracas-hero.webp" alt="{{ t('destinos.caracas.img-alt') }}">
+          </div>
+          <div class="dest-text">
+            <span class="dest-kicker">{{ t('destinos.caracas.span') }}</span>
+            <h2>{{ t('destinos.caracas.h2') | safe }}</h2>
+            <p>{{ t('destinos.caracas.p') }}</p>
+            <div class="dest-tags">
+              <span>{{ t('destinos.caracas.span-2') }}</span>
+              <span>{{ t('destinos.caracas.span-3') }}</span>
+              <span>{{ t('destinos.caracas.span-4') }}</span>
+            </div>
+            <div class="dest-precio">
+              <span class="usd usd-consulta">{{ t('destinos.caracas.precio') }}</span>
+              <span class="nota">{{ t('destinos.caracas.precio-nota') }}</span>
+            </div>
+            <a href="destino-caracas.html" class="dest-link">{{ t('destinos.caracas.a') | safe }}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Choroní -->
+      <section class="dest choroni reverse reveal" id="choroni">
+        <div class="dest-inner">
+          <div class="dest-text">
+            <span class="dest-kicker">{{ t('destinos.choroni.span') }}</span>
+            <h2>{{ t('destinos.choroni.h2') | safe }}</h2>
+            <p>{{ t('destinos.choroni.p') }}</p>
+            <div class="dest-tags">
+              <span>{{ t('destinos.choroni.span-2') }}</span>
+              <span>{{ t('destinos.choroni.span-3') }}</span>
+              <span>{{ t('destinos.choroni.span-4') }}</span>
+            </div>
+            <div class="dest-precio">
+              <span class="usd">{{ t('destinos.choroni.precio') }}</span>
+              <span class="eur">{{ t('destinos.choroni.precio-eur') }}</span>
+              <span class="nota">{{ t('destinos.choroni.precio-nota') }}</span>
+            </div>
+            <a href="destino-choroni.html" class="dest-link">{{ t('destinos.choroni.a') | safe }}</a>
+          </div>
+          <div class="dest-art reveal">
+            <img loading="lazy" decoding="async" src="assets/dest-choroni.webp" data-hover="assets/dest-choroni-hover.webp" alt="{{ t('destinos.choroni.img-alt') }}">
+          </div>
+        </div>
+      </section>
+
+      <!-- Margarita y Coche -->
+      <section class="dest margarita reveal" id="islas">
+        <div class="dest-inner">
+          <div class="dest-art reveal">
+            <img loading="lazy" decoding="async" src="assets/margarita-nueva-1200x675jpg.webp" data-hover="assets/dest-coche.webp" alt="{{ t('destinos.islas.img-alt') }}">
+          </div>
+          <div class="dest-text">
+            <span class="dest-kicker">{{ t('destinos.islas.span') }}</span>
+            <h2>{{ t('destinos.islas.h2') | safe }}</h2>
+            <p>{{ t('destinos.islas.p') }}</p>
+            <div class="dest-tags">
+              <span>{{ t('destinos.islas.span-2') }}</span>
+              <span>{{ t('destinos.islas.span-3') }}</span>
+              <span>{{ t('destinos.islas.span-4') }}</span>
+            </div>
+            <div class="dest-precio doble">
+              <div class="linea"><span class="usd">{{ t('destinos.islas.precio-margarita') }}</span><span class="eur">{{ t('destinos.islas.eur-margarita') }}</span></div>
+              <div class="linea"><span class="usd">{{ t('destinos.islas.precio-coche') }}</span><span class="eur">{{ t('destinos.islas.eur-coche') }}</span></div>
+              <span class="nota">{{ t('destinos.islas.precio-nota') }}</span>
+            </div>
+            <div class="dest-links">
+              <a href="destino-margarita.html" class="dest-link">{{ t('destinos.islas.a') | safe }}</a>
+              <a href="destino-coche.html" class="dest-link">{{ t('destinos.islas.a-2') | safe }}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Los Roques -->
+      <section class="dest roques reverse reveal" id="roques">
+        <div class="dest-inner">
+          <div class="dest-text">
+            <span class="dest-kicker">{{ t('destinos.roques.span') | safe }}</span>
+            <h2>{{ t('destinos.roques.h2') | safe }}</h2>
+            <p>{{ t('destinos.roques.p') | safe }}</p>
+            <div class="dest-tags">
+              <span>{{ t('destinos.roques.span-2') }}</span>
+              <span>{{ t('destinos.roques.span-3') }}</span>
+              <span>{{ t('destinos.roques.span-4') }}</span>
+            </div>
+            <div class="dest-precio">
+              <span class="usd">{{ t('destinos.roques.precio') }}</span>
+              <span class="eur">{{ t('destinos.roques.precio-eur') }}</span>
+              <span class="nota">{{ t('destinos.roques.precio-nota') }}</span>
+            </div>
+            <a href="destino-roques.html" class="dest-link">{{ t('destinos.roques.a') | safe }}</a>
+          </div>
+          <div class="dest-art reveal">
+            <img loading="lazy" decoding="async" src="assets/dest-roques.webp" data-hover="assets/dest-roques-hover.webp" alt="{{ t('destinos.roques.img-alt') }}">
+          </div>
+        </div>
+      </section>
+
+      <!-- Canaima / Salto Ángel — Próximamente -->
+      <section class="dest canaima reveal" id="canaima">
+        <div class="dest-inner">
+          <div class="dest-art reveal">
+            <img loading="lazy" decoding="async" src="assets/canaima-salto-angel.webp" data-hover="assets/canaima-salto-angel-dorado.webp" alt="{{ t('destinos.canaima.img-alt') }}">
+          </div>
+          <div class="dest-text">
+            <span class="dest-kicker">{{ t('destinos.canaima.span') | safe }}</span>
+            <span class="dest-soon">{{ t('destinos.canaima.span-2') }}</span>
+            <h2>{{ t('destinos.canaima.h2') | safe }}</h2>
+            <p>{{ t('destinos.canaima.p') }}</p>
+            <div class="dest-tags">
+              <span>{{ t('destinos.canaima.span-3') }}</span>
+              <span>{{ t('destinos.canaima.span-4') }}</span>
+              <span>{{ t('destinos.canaima.span-5') }}</span>
+            </div>
+            <div class="dest-precio">
+              <span class="usd usd-consulta">{{ t('destinos.canaima.precio') }}</span>
+            </div>
+            <a href="destino-canaima.html" class="dest-link">{{ t('destinos.canaima.a') | safe }}</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ CTA: TOUR A TU MEDIDA ============ -->
+    <section class="cta-dark reveal">
+      <div class="cta-dark-inner">
+        <span class="dest-kicker">{{ t('destinos.cta-tour-a-tu-medida.span') }}</span>
+        <h2>{{ t('destinos.cta-tour-a-tu-medida.h2') | safe }}</h2>
+        <p>{{ t('destinos.cta-tour-a-tu-medida.p') }}</p>
+        <a href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20armar%20un%20tour%20a%20mi%20medida" target="_blank" class="btn-coral">
+          {{ t('destinos.cta-tour-a-tu-medida.a') | safe }}
+        </a>
+        {% if email %}<a href="mailto:{{ email }}" class="btn-coral btn-coral-2">{{ t('comun.contacto.escribir') }}</a>{% endif %}
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
