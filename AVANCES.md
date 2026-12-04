@@ -944,6 +944,12 @@ Fuentes e iconos propios (sin Google Fonts ni Font Awesome), compresión brotli/
 
 - **Código del respaldo (opcional):** con `RESPALDO_CLAVE` en Railway, crear y descargar copias piden además ese código (comparación en tiempo constante, bloqueo global tras 5 fallos en 15 min, nunca en el repositorio ni en el navegador). 26 comprobaciones en navegador y API.
 
+## 6 · Móvil: logo y vídeo de portada
+- **Logo en móvil (≤ 860 px):** versión solo con el lettering «Ricky Waterman» (`assets/logo-movil-blanco.webp` en el menú, `assets/logo-movil-turquesa.webp` en el pie) mediante `<picture>`; en escritorio sigue el logo de siempre (160 px). Tamaños: menú 84 px (76 px en ≤ 600 px; baja a 56/52 px al hacer scroll), pie 56 px. Probado en 11 páginas × 3 idiomas × 2 anchos: sin desbordes ni choques con el botón del menú.
+- **Vídeo de portada:** el móvil no lo reproducía si tenía activado el ahorro de datos, «reducir movimiento» o el modo de batería baja (iPhone). Ahora, en esos casos, aparece un botón de reproducir (`#hero-play`, texto en es/de/en en la clave `index.hero.reproducir`) que carga y arranca el vídeo al tocarlo. Un móvil normal lo sigue reproduciendo solo.
+- Verificado en producción con iPhone 13 y Pixel 5 emulados (normal y con movimiento reducido) en los 3 idiomas.
+- **Aviso honesto:** los logos de lettering se recrearon a partir de `assets/logo.png` porque los archivos enviados no llegaron como ficheros. Si quieres usar tus originales, súbelos a `assets/` con esos mismos nombres (`logo-movil-blanco.webp` y `logo-movil-turquesa.webp`, cuadrados y con fondo transparente).
+
 ## Límites
 - Respaldo en el Supabase **real** (verificado tras el despliegue): el almacén `respaldos` se creó privado, subió la primera copia (110 KB) y su simulación de restauración la leyó bien. Sin ejecutar: `restaurar.js --aplicar` y el borrado de copias viejas (solo probados contra el Supabase simulado).
 - Alemán e inglés siguen sin revisión de una persona nativa.
