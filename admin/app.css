@@ -258,6 +258,13 @@ textarea.editor[data-vacio]:placeholder-shown { background: #fffaf0; }
 .estado.ok { color: var(--ok); font-weight: 600; }
 .estado.mal { color: var(--error); font-weight: 600; }
 .estado.pendiente { color: var(--ocean); font-weight: 600; }
+.estado.aviso { color: #7a5200; font-weight: 600; }
+.herramientas-traduccion { margin-top: 10px; }
+.aviso-traductor { background: #fff1cf; color: #7a5200; border: 1px solid #f5dba1; border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
+.boton-borde { background: transparent; color: var(--ocean); border: 1.5px solid var(--ocean); padding: 8px 18px; min-height: 44px; }
+.boton-borde:hover:not(:disabled) { background: rgba(33, 90, 134, .08); }
+.texto-pie .boton.boton-borde { padding: 6px 14px; font-size: .9rem; }
+.chip-idioma.revisar { background: #ece8fb; color: #4a3b9a; border-color: #d3cbf3; }
 
 .pendientes {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;

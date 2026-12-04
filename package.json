@@ -14,6 +14,7 @@
     "supabase:sincronizar": "node --env-file-if-exists=.env scripts/sincronizar-contenido.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "compression": "^1.8.1",
     "express": "^4.19.2",
     "multer": "^1.4.5-lts.1",

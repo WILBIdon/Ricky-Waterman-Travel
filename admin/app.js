@@ -26,10 +26,41 @@
   // Lo escrito y aún sin guardar: clave → { es:…, de:… }. Vive aquí, no en las
   // tarjetas, para que cambiar de página no pierda nada.
   var borradores = new Map();
-  var estado = { pagina: 'index', texto: '', faltan: false, traducciones: false };
+  var estado = { pagina: 'index', texto: '', faltan: false, traducciones: false, autoTraducir: true, revisar: false };
   var fotosViejas = true;
+  // ¿Hay traductor en el servidor? Lo dice GET /contenido.
+  var traductor = { disponible: false, motivo: '' };
+  // Textos que la máquina tradujo y Ricky aún no ha mirado: clave → ['de','en'].
+  // Se guarda solo en este navegador (es una ayuda para no olvidarse, no un dato de la web).
+  var revisar = {};
+  var NOMBRE_IDIOMA = { es: 'español', de: 'alemán', en: 'inglés' };
 
   try { estado.traducciones = window.localStorage.getItem('wx_traducciones') === '1'; } catch (e) { /* sin almacenamiento: da igual */ }
+  try { estado.autoTraducir = window.localStorage.getItem('wx_autotraducir') !== '0'; } catch (e) { /* da igual */ }
+  try {
+    var guardado = JSON.parse(window.localStorage.getItem('wx_revisar') || '{}');
+    if (guardado && typeof guardado === 'object' && !Array.isArray(guardado)) revisar = guardado;
+  } catch (e) { /* da igual */ }
+
+  function guardarRevisar() {
+    try { window.localStorage.setItem('wx_revisar', JSON.stringify(revisar)); } catch (e) { /* da igual */ }
+  }
+  function marcarRevisar(clave, idiomas) {
+    var actual = revisar[clave] || [];
+    idiomas.forEach(function (i) { if (actual.indexOf(i) === -1) actual.push(i); });
+    if (actual.length) revisar[clave] = actual;
+    guardarRevisar();
+  }
+  function quitarRevisar(clave, idiomas) {
+    if (!revisar[clave]) return;
+    revisar[clave] = revisar[clave].filter(function (i) { return idiomas.indexOf(i) === -1; });
+    if (revisar[clave].length === 0) delete revisar[clave];
+    guardarRevisar();
+  }
+  function listaIdiomas(idiomas) {
+    var n = idiomas.map(function (i) { return NOMBRE_IDIOMA[i]; });
+    return n.length > 1 ? n.slice(0, -1).join(', ') + ' e ' + n[n.length - 1] : n.join('');
+  }
 
   function $(id) { return document.getElementById(id); }
   function el(tag, clase, texto) {
@@ -208,7 +239,8 @@
   function filtradas() {
     var q = estado.texto.trim().toLowerCase();
     return filas.filter(function (f) {
-      if (!q && paginaDe(f) !== estado.pagina) return false;
+      if (estado.revisar && !revisar[f.clave]) return false;
+      if (!q && !estado.revisar && paginaDe(f) !== estado.pagina) return false;
       if (estado.faltan && !falta(f, 'de') && !falta(f, 'en')) return false;
       if (q && (f.clave + ' ' + nombreDe(f) + ' ' + f.es + ' ' + f.de + ' ' + f.en).toLowerCase().indexOf(q) === -1) return false;
       return true;
@@ -225,11 +257,38 @@
   }
 
   async function guardarClave(f, cambios) {
-    var r = await api('PUT', '/contenido/' + encodeURIComponent(f.clave), cambios);
+    var cuerpo = Object.assign({}, cambios);
+    if (estado.autoTraducir && traductor.disponible) cuerpo.traducir = true;
+    var r = await api('PUT', '/contenido/' + encodeURIComponent(f.clave), cuerpo);
     Object.keys(r.valores).forEach(function (i) { f[i] = r.valores[i]; });
     borradores.delete(f.clave);
     if (/\.img-alt/.test(f.clave)) fotosViejas = true;
+    // Lo que se escribió a mano deja de estar "por revisar"; lo que tradujo la máquina, empieza a estarlo.
+    var t = r.traduccion || {};
+    var hechos = t.idiomas || [];
+    quitarRevisar(f.clave, Object.keys(cambios).filter(function (i) { return hechos.indexOf(i) === -1; }));
+    if (hechos.length) marcarRevisar(f.clave, hechos);
     return r;
+  }
+
+  // Qué decirle a Ricky tras guardar, según lo que pasó con la traducción.
+  function mensajeGuardado(r) {
+    var t = r.traduccion || {};
+    var base = r.ajustado ? 'Guardado. Se quitó formato que no está permitido: revisa cómo quedó.' : 'Guardado ✓ Ya se ve en la web.';
+    var clase = 'estado ok';
+    var texto = base;
+    if (t.estado === 'hecha') {
+      texto = 'Guardado ✓ Traducido automáticamente a ' + listaIdiomas(t.idiomas) + '. Léelo cuando puedas: es una traducción de máquina.';
+    } else if (t.estado === 'parcial') {
+      var malos = Object.keys(t.fallos || {});
+      texto = 'Guardado ✓ Traducido a ' + listaIdiomas(t.idiomas) + '. Pero ' + listaIdiomas(malos) + ' no se pudo (' + t.fallos[malos[0]] + ') y queda como estaba.';
+      clase = 'estado aviso';
+    } else if (t.estado === 'fallo' || t.estado === 'sin-traductor' || t.estado === 'limite') {
+      texto = 'Guardado en ' + NOMBRE_IDIOMA[t.origen] + ', pero NO se tradujo: ' + t.motivo + ' Los otros idiomas quedan como estaban.';
+      clase = 'estado aviso';
+    }
+    if (r.ajustado && t.estado !== 'fallo') texto += ' (Se quitó formato no permitido: revisa cómo quedó.)';
+    return { texto: texto, clase: clase };
   }
 
   /* ------------------------------ una tarjeta ------------------------------ */
@@ -246,6 +305,7 @@
     caja.appendChild(cab);
 
     var abiertos = { es: true, de: estado.traducciones, en: estado.traducciones };
+    (revisar[f.clave] || []).forEach(function (i) { abiertos[i] = true; });
     var editores = {};
     var envolturas = {};
 
@@ -285,6 +345,12 @@
     msg.setAttribute('aria-live', 'polite');
     pie.appendChild(boton);
     pie.appendChild(msg);
+    var deshacer = el('button', 'boton boton-borde', 'Deshacer la traducción');
+    deshacer.type = 'button';
+    deshacer.hidden = true;
+    deshacer.title = 'Vuelve a poner los otros idiomas como estaban antes de esta traducción automática';
+    pie.appendChild(deshacer);
+    var anterior = null;
     var clave = el('code', 'clave-tecnica', f.clave);
     clave.title = 'Nombre interno de este texto (por si hace falta pasárselo a quien programa la web)';
     pie.appendChild(clave);
@@ -309,6 +375,19 @@
         });
         chips.appendChild(b);
       });
+      if (revisar[f.clave]) {
+        var rev = el('button', 'chip-idioma revisar', 'Traducido por máquina · marcar como revisado');
+        rev.type = 'button';
+        rev.title = 'Lo tradujo el programa (' + listaIdiomas(revisar[f.clave]) + '). Léelo y, si está bien, pulsa para quitar este aviso.';
+        rev.addEventListener('click', function () {
+          delete revisar[f.clave];
+          guardarRevisar();
+          pintarEstructura();
+          pintarHerramientas();
+          if (estado.revisar) pintarLista();
+        });
+        chips.appendChild(rev);
+      }
       // Un idioma con cambios sin guardar nunca se oculta.
       caja.classList.toggle('con-traducciones', abiertos.de || abiertos.en);
     }
@@ -330,6 +409,7 @@
       var hay = Object.keys(c).length > 0;
       boton.disabled = !hay;
       caja.classList.toggle('sucio', hay);
+      if (hay) deshacer.hidden = true;
       if (hay) {
         borradores.set(f.clave, c);
         msg.textContent = 'Sin guardar';
@@ -361,20 +441,57 @@
           editores[i].reiniciarBase();
         });
         caja.classList.remove('sucio');
+        var m = mensajeGuardado(r);
+        anterior = r.traduccion && (r.traduccion.idiomas || []).length ? r.traduccion.anterior : null;
+        deshacer.hidden = !anterior;
+        // Con el filtro "por revisar" activo, abrir los idiomas traducidos.
+        (r.traduccion && r.traduccion.idiomas || []).forEach(function (i) { abiertos[i] = true; });
         pintarEstructura();
-        msg.textContent = r.ajustado
-          ? 'Guardado. Se quitó formato que no está permitido: revisa cómo quedó.'
-          : 'Guardado ✓ Ya se ve en la web.';
-        msg.className = 'estado ok';
+        ajustarTodo();
+        msg.textContent = m.texto;
+        msg.className = m.clase;
         actualizarPendientes();
         pintarPaginas();
         pintarResumen(filtradas().length);
+        pintarHerramientas();
       } catch (e) {
         boton.disabled = false;
         msg.className = 'estado mal';
         msg.textContent = e.status === 401
           ? 'La sesión caducó. Copia tu texto, recarga la página y vuelve a entrar.'
           : e.message;
+      }
+    });
+
+    deshacer.addEventListener('click', async function () {
+      if (!anterior) return;
+      var idiomas = Object.keys(anterior);
+      deshacer.disabled = true;
+      msg.textContent = 'Deshaciendo…';
+      msg.className = 'estado';
+      try {
+        // Se guarda con la traducción apagada: es una vuelta atrás, no un texto nuevo.
+        var r = await api('PUT', '/contenido/' + encodeURIComponent(f.clave), Object.assign({}, anterior));
+        Object.keys(r.valores).forEach(function (i) {
+          f[i] = r.valores[i];
+          editores[i].poner(r.valores[i]);
+          editores[i].reiniciarBase();
+        });
+        quitarRevisar(f.clave, idiomas);
+        anterior = null;
+        deshacer.hidden = true;
+        pintarEstructura();
+        ajustarTodo();
+        msg.textContent = 'Traducción deshecha: ' + listaIdiomas(idiomas) + ' vuelve a como estaba.';
+        msg.className = 'estado ok';
+        pintarPaginas();
+        pintarResumen(filtradas().length);
+        pintarHerramientas();
+      } catch (e) {
+        msg.textContent = e.message;
+        msg.className = 'estado mal';
+      } finally {
+        deshacer.disabled = false;
       }
     });
 
@@ -392,6 +509,15 @@
   /* ------------------------------ la lista ------------------------------ */
   function pintarResumen(visibles) {
     var q = estado.texto.trim();
+    if (estado.revisar) {
+      $('titulo-pagina').textContent = 'Traducciones por revisar';
+      $('ver-pagina').hidden = true;
+      $('ayuda-pagina').hidden = true;
+      $('resumen').textContent = visibles
+        ? visibles + (visibles === 1 ? ' texto traducido' : ' textos traducidos') + ' por la máquina en toda la web. Léelos y, cuando estén bien, pulsa «marcar como revisado» en cada uno.'
+        : 'No hay nada por revisar. ✓';
+      return;
+    }
     if (q) {
       $('titulo-pagina').textContent = 'Resultados de la búsqueda';
       $('ver-pagina').hidden = true;
@@ -424,7 +550,7 @@
       return;
     }
 
-    var conPagina = Boolean(estado.texto.trim());
+    var conPagina = Boolean(estado.texto.trim()) || estado.revisar;
     var grupos = new Map();
     visibles.forEach(function (f) {
       var k = (conPagina ? paginaDe(f) + '|' : '') + f.seccion;
@@ -434,7 +560,7 @@
 
     // Con búsqueda o filtro las secciones salen abiertas; en la vista normal,
     // solo la primera (hay hasta ~170 textos por página).
-    var abrirTodo = Boolean(estado.texto.trim() || estado.faltan);
+    var abrirTodo = Boolean(estado.texto.trim() || estado.faltan || estado.revisar);
     var pintados = 0;
     var primera = true;
 
@@ -471,6 +597,55 @@
   function refrescar() {
     pintarPaginas();
     pintarLista();
+    pintarHerramientas();
+  }
+
+  /* ------------------------------ traducción automática ------------------------------ */
+  function pintarHerramientas() {
+    var sw = $('auto-traducir');
+    sw.disabled = !traductor.disponible;
+    sw.checked = traductor.disponible && estado.autoTraducir;
+    var aviso = $('aviso-traductor');
+    aviso.hidden = traductor.disponible;
+    aviso.textContent = traductor.disponible ? '' : 'La traducción automática está apagada. ' + (traductor.motivo || '') + ' Mientras tanto, cada idioma se guarda tal como lo escribas.';
+
+    var sinTraducir = filas.filter(function (f) { return !falta(f, 'es') && (falta(f, 'de') || falta(f, 'en')); }).length;
+    var b = $('traducir-faltantes');
+    b.hidden = !(traductor.disponible && sinTraducir > 0);
+    if (!b.disabled) b.textContent = 'Traducir lo que falta (' + sinTraducir + ')';
+
+    var nRev = Object.keys(revisar).filter(function (c) { return porClave[c]; }).length;
+    $('texto-filtro-revisar').textContent = 'Solo traducciones por revisar' + (nRev ? ' (' + nRev + ')' : '');
+  }
+
+  async function traducirFaltantes() {
+    var b = $('traducir-faltantes');
+    var s = $('estado-faltantes');
+    b.disabled = true;
+    var total = 0, omitir = [], motivos = [], parar = '';
+    try {
+      for (var vuelta = 0; vuelta < 300; vuelta++) {
+        b.textContent = 'Traduciendo… (' + total + ' hechos)';
+        s.textContent = 'Traduciendo los textos que faltan. No cierres esta página.';
+        var r = await api('POST', '/traducir-faltantes', { limite: 5, omitir: omitir });
+        r.hechas.forEach(function (h) {
+          var f = porClave[h.clave];
+          if (f) Object.keys(h.valores).forEach(function (i) { f[i] = h.valores[i]; });
+          marcarRevisar(h.clave, Object.keys(h.valores));
+          total++;
+        });
+        r.fallos.forEach(function (x) { omitir.push(x.clave); motivos.push(x.motivo); });
+        if (r.quedan === 0 || (r.hechas.length === 0 && r.fallos.length === 0)) break;
+      }
+    } catch (e) {
+      parar = e.status === 401 ? 'La sesión caducó. Recarga la página y vuelve a entrar.' : e.message;
+    }
+    b.disabled = false;
+    refrescar();
+    var texto = total ? 'Se tradujeron ' + total + (total === 1 ? ' texto' : ' textos') + '. Quedan marcados «por revisar».' : 'No se tradujo ningún texto.';
+    if (omitir.length) texto += ' ' + omitir.length + (omitir.length === 1 ? ' texto no se pudo traducir' : ' textos no se pudieron traducir') + ' (' + motivos[0] + ').';
+    if (parar) texto += ' Se detuvo: ' + parar;
+    s.textContent = texto;
   }
 
   function irATexto(clave) {
@@ -489,13 +664,20 @@
     var boton = $('guardar-todo');
     boton.disabled = true;
     var fallos = [];
+    var sinTraduccion = [];
+    var traducidos = 0;
     for (var i = 0; i < lote.length; i++) {
       $('texto-pendientes').textContent = 'Guardando ' + (i + 1) + ' de ' + lote.length + '…';
       var f = porClave[lote[i][0]];
       var p = problema(lote[i][1]);
       if (!f || p) { fallos.push(nombreDe(f || { clave: lote[i][0] }) + ': ' + (p || 'ya no existe')); continue; }
       try {
-        await guardarClave(f, lote[i][1]);
+        var r = await guardarClave(f, lote[i][1]);
+        var t = r.traduccion || {};
+        if (t.estado === 'hecha') traducidos++;
+        else if (t.estado === 'parcial' || t.estado === 'fallo' || t.estado === 'sin-traductor' || t.estado === 'limite') {
+          sinTraduccion.push(nombreDe(f) + ': ' + (t.motivo || Object.keys(t.fallos || {}).map(function (d) { return NOMBRE_IDIOMA[d] + ' (' + t.fallos[d] + ')'; }).join('; ')));
+        }
       } catch (e) {
         fallos.push(nombreDe(f) + ': ' + e.message);
         if (e.status === 401) break;
@@ -507,10 +689,13 @@
     if (fallos.length) {
       window.alert('No se pudo guardar todo:\n\n' + fallos.join('\n') + '\n\nLo que no se guardó sigue escrito en su sitio.');
     } else {
-      var t = $('texto-pendientes');
+      var tp = $('texto-pendientes');
       $('barra-pendientes').hidden = false;
-      t.textContent = '✓ Todo guardado. Ya se ve en la web.';
+      tp.textContent = '✓ Todo guardado. Ya se ve en la web.' + (traducidos ? ' Traducidos automáticamente: ' + traducidos + '.' : '');
       setTimeout(actualizarPendientes, 2500);
+      if (sinTraduccion.length) {
+        window.alert('Se guardó todo, pero esto NO se pudo traducir (los otros idiomas quedan como estaban):\n\n' + sinTraduccion.slice(0, 12).join('\n') + (sinTraduccion.length > 12 ? '\n… y ' + (sinTraduccion.length - 12) + ' más' : ''));
+      }
     }
   }
 
@@ -532,6 +717,16 @@
       try { window.localStorage.setItem('wx_traducciones', estado.traducciones ? '1' : '0'); } catch (x) { /* da igual */ }
       pintarLista();
     });
+    $('auto-traducir').addEventListener('change', function (e) {
+      estado.autoTraducir = e.target.checked;
+      try { window.localStorage.setItem('wx_autotraducir', estado.autoTraducir ? '1' : '0'); } catch (x) { /* da igual */ }
+    });
+    $('filtro-revisar').addEventListener('change', function (e) {
+      estado.revisar = e.target.checked;
+      refrescar();
+      window.scrollTo(0, 0);
+    });
+    $('traducir-faltantes').addEventListener('click', traducirFaltantes);
     $('guardar-todo').addEventListener('click', guardarTodo);
     $('pestana-textos').addEventListener('click', function () { mostrarPestana('textos'); });
     $('pestana-fotos').addEventListener('click', function () { mostrarPestana('fotos'); });
@@ -550,6 +745,7 @@
     try {
       var datos = await api('GET', '/contenido');
       filas = datos.filas;
+      traductor = datos.traductor || { disponible: false, motivo: '' };
       porClave = {};
       filas.forEach(function (f) { porClave[f.clave] = f; });
       $('usuario').textContent = datos.email;

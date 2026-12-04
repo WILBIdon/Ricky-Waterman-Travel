@@ -79,6 +79,22 @@
             </label>
           </div>
 
+          <div class="herramientas herramientas-traduccion">
+            <label class="interruptor">
+              <input id="auto-traducir" type="checkbox">
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span>Traducir a los otros idiomas al guardar</span>
+            </label>
+            <label class="interruptor">
+              <input id="filtro-revisar" type="checkbox">
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span id="texto-filtro-revisar">Solo traducciones por revisar</span>
+            </label>
+            <button id="traducir-faltantes" class="boton boton-borde" type="button" hidden>Traducir lo que falta</button>
+          </div>
+          <p id="aviso-traductor" class="ayuda aviso-traductor" hidden></p>
+          <p id="estado-faltantes" class="resumen" aria-live="polite"></p>
+
           <p id="resumen" class="resumen" aria-live="polite"></p>
           <div id="lista"></div>
         </div>
