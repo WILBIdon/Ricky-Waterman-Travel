@@ -109,6 +109,9 @@ Cada una tiene su paleta: Choroní marrón/selva, Margarita verde/dorado, Coche 
 
 ---
 
+
+> **Actualización (dic-2026):** además de estas páginas hay ahora `destinos.html` (Tours y Destinos: tour de 15 días + todos los destinos), `destino-caracas.html` y `destino-canaima.html`. "Tripulación" se muestra como **Sobre nosotros**, y el itinerario ya no está en el inicio sino en Tours y Destinos. Detalle en `AVANCES.md`.
+
 ## 5. El diseño (sistema de colores y estilo)
 
 Todo está centralizado arriba de `styles.css` en variables CSS. Si cambias una,

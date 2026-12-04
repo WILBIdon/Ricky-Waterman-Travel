@@ -241,6 +241,26 @@ email y la contraseña de 6.1.
 
 ---
 
+## Paso 7 · Después de desplegar una versión que cambia textos
+
+Cuando una versión nueva cambia textos que ya existen, quita claves o trae traducciones, la base (Supabase) tiene que ponerse al día. **Hazlo siempre después de que Railway termine de desplegar, nunca antes**: si se hace antes, la web antigua seguiría mostrando textos que ya no coinciden con su plantilla.
+
+No uses `sembrar-supabase.js` para esto: **pisa el español de todas las filas** y borraría lo que Ricky haya editado desde el panel. Usa `sincronizar-contenido.js`, que necesita la versión anterior del archivo para saber qué texto era "de fábrica":
+
+```bash
+git show main:data/contenido.json > /tmp/contenido.antes.json
+```
+
+(Hazlo con la rama anterior a la actualización; si ya se fusionó a `main`, usa el commit anterior a la fusión.) Después, primero **simulando** (no escribe nada):
+
+```bash
+SUPABASE_URL=... SUPABASE_SERVICE_KEY=... node scripts/sincronizar-contenido.js --antes /tmp/contenido.antes.json
+```
+
+Se lee el resumen: filas nuevas, textos de fábrica que se actualizan, textos que Ricky editó (se conservan y se listan), traducciones que se rellenan y filas sin uso que se borran. Si todo tiene sentido, se repite con `--aplicar`. Es seguro repetirlo: la segunda vez no hay nada que hacer.
+
+Reglas: lo que Ricky haya escrito (español, alemán o inglés) **nunca se pisa**; solo se borran claves que ya no existen **y** que nadie tocó.
+
 ## Y después de esto, ¿qué?
 
 La **fase 2** (el panel) queda lista con el paso 6. Siguen la **fase 3** (rutas

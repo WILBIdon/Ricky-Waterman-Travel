@@ -10,7 +10,8 @@
     "contenido:extraer:simular": "node scripts/extraer-contenido.js --simular",
     "supabase:probar": "node --env-file-if-exists=.env scripts/probar-supabase.js",
     "supabase:sembrar": "node --env-file-if-exists=.env scripts/sembrar-supabase.js",
-    "supabase:sembrar:simular": "node --env-file-if-exists=.env scripts/sembrar-supabase.js --simular"
+    "supabase:sembrar:simular": "node --env-file-if-exists=.env scripts/sembrar-supabase.js --simular",
+    "supabase:sincronizar": "node --env-file-if-exists=.env scripts/sincronizar-contenido.js"
   },
   "dependencies": {
     "express": "^4.19.2",

@@ -832,3 +832,45 @@ Una tanda de la prueba de API salió con 1 fallo la primera vez y no se reproduj
 3. Mover **todas** las fotos originales a Storage y retirar `uploads/` (resto de la fase 4).
 4. Fase 3: rutas `/de/ /en/ /es/` y traducciones.
 5. Plan de Supabase: el Free se pausa por inactividad.
+
+---
+
+# Sesión 2026-12-04 (2) · Tours y Destinos, Caracas, Canaima, precios en US$ y €, alemán e inglés
+
+Rama `claude/awesome-lamport-iq95ih`. **Nada de esto está en `main` todavía**: se sube cuando el dueño del proyecto diga que sí.
+
+## Qué pidió Ricky (documento `Ajuste_Web_RICKY.docx`)
+Reorganizar la web alrededor de **Tours y Destinos** y corregir textos y precios. Se omitieron las notas dirigidas a "Kiki", las tablas de costos y los márgenes (nada de eso se publica).
+
+## Lo que se hizo
+- **Página nueva `/destinos.html` ("Tours y Destinos")**: primero el tour de 15 días (texto de Ricky, itinerario día a día, precio de lanzamiento) y, a continuación y en el mismo scroll, Caracas, Choroní, Margarita y Coche, Los Roques y Canaima (próximamente).
+- **Inicio**: el itinerario y los destinos salen. Después del botón principal y de la historia de Ricky queda un bloque ("Conoce nuestros destinos en el Caribe venezolano") que lleva a Tours y Destinos.
+- **Páginas nuevas** `/destino-caracas.html` y `/destino-canaima.html`. Los Roques gana el texto de Ricky. "Tripulación" pasa a llamarse **Sobre nosotros** ("Confianza y pasión").
+- **Precios** (valores del documento, vuelos incluidos, precio de lanzamiento) en **US$ y €** al cambio 1 € = 1,0827 US$ (BCE, 3-dic-2026): 15 días 4.390 ≈ 4.050 · Choroní desde 2.800 ≈ 2.590 · Margarita 2.790 ≈ 2.580 · Coche 2.990 ≈ 2.760 · Los Roques 6.900 ≈ 6.370. Caracas y Canaima sin precio. Actividades náuticas: "valor por confirmar". El precio anterior (3.499 €, "vuelos no incluidos") desaparece.
+- **Coherencia de días**: las páginas de Choroní, Margarita y Coche decían "días 1–5 / 6–11 / 12–15"; ahora coinciden con el itinerario (1–4 / 5–9 / 10–15).
+- **Contacto**: WhatsApp y, si se define la variable `EMAIL_CONTACTO` en Railway, también un botón de correo. Sin la variable no se publica ningún correo.
+- **Menú**: más ancho por los nombres nuevos; ahora cabe en una línea, desaparece el nombre de la marca por debajo de 1180 px y pasa a hamburguesa por debajo de 1000 px (antes 860). Degradado suave arriba de los héroes para que el menú blanco se lea sobre fotos claras.
+- **Traducción completa al alemán e inglés: 742 de 742 textos.** Se conservan etiquetas HTML, iconos y entidades idénticas al español (comprobado con un script: mismas etiquetas, mismos números, sin entidades dobladas) y las 11 páginas renderizan en `de` y `en` con la misma estructura HTML que en español. Tuteo en alemán ("du"). Formato: alemán `US$ 4.390 · ≈ € 4.050`, inglés `US$4,390 · ≈ €4,050`.
+- **Script nuevo `scripts/sincronizar-contenido.js`** (ver `SUPABASE-PASOS.md`, paso 7): pone Supabase al día **sin pisar lo que Ricky haya editado**.
+
+## Verificado
+- Panel en navegador real: **77/77** (con una copia de los textos sin traducir: el contador "sin traducir" lo necesita). API de textos: **84/84**. Fotos: **58/58**. Editor de encuadre: **27/27**. Sincronización de Supabase contra el simulado: **15/15** (conserva español y alemán editados, no borra claves editadas, idempotente).
+- Las 11 páginas públicas responden 200, sin textos faltantes ni errores de consola, sin desborde horizontal en 390 px; menú en una línea a 1440/1360/1280/1200 px y hamburguesa por debajo de 1000.
+- Inventario de fotos del panel: 47 → 48.
+
+## Límites de lo comprobado
+- Las traducciones **no las ha revisado una persona nativa**. El alemán está escrito con cuidado (tuteo, vocabulario turístico) pero conviene una lectura de alguien que lo hable antes de promocionar la web en DE.
+- Las traducciones ya están guardadas, pero **la web todavía solo se ve en español** hasta que se haga la **Fase 3** (rutas `/de/` `/en/`, selector de idioma, `hreflang`, `<html lang>`). Mientras tanto se ven en el panel.
+- La foto de Caracas es una **ilustración provisional** (no hay foto real): hay que subir una desde el panel (pestaña Fotos).
+- Los textos de la camiseta estampada ("18–25 NUDOS") son parte del diseño y siguen en español.
+
+## Pendiente / preguntas abiertas
+1. Subir a `main` (solo con un "sí" explícito).
+2. **Después** de desplegar: correr `scripts/sincronizar-contenido.js` (primero sin `--aplicar`). Nunca antes del despliegue.
+3. Correo de contacto: definir `EMAIL_CONTACTO` en Railway cuando Ricky diga cuál.
+4. Los Roques US$ 6.900: ¿por persona y con vuelo incluido? El documento no lo aclara; hoy solo dice "10 días".
+5. Día 3 (plan B): la frase del documento sobre navegar/surfear es ambigua; se publicó tal cual, corregida de ortografía.
+6. Margarita y Coche comparten una tarjeta en Tours y Destinos (con dos botones); se puede separar en dos.
+7. Color "arena": no hubo respuesta.
+8. Legal (Impressum, privacidad, consentimiento del boletín) y revisión de precios/tipo de cambio antes de lanzar.
+9. Fase 3 (idiomas en la web) y plan de Supabase (el Free se pausa por inactividad).
