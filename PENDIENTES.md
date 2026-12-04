@@ -1,0 +1,47 @@
+# PENDIENTES — lo que queda (2026-12-04)
+
+Ordenado por importancia. Lo que dice **Tú** lo tiene que hacer el dueño; lo que dice **Código** lo puedo hacer yo cuando lo pidas.
+
+## 1. Para que lo nuevo funcione al 100 % (Tú, 10 minutos)
+
+| # | Qué | Dónde | Por qué |
+|---|---|---|---|
+| 1 | Poner **`ANTHROPIC_API_KEY`** | Railway → Variables (clave de console.anthropic.com; pon un límite de gasto mensual allí) | Sin ella, la traducción automática del panel está apagada: el panel lo avisa y guarda solo lo que escribes. Cuesta céntimos al mes con el uso normal. |
+| 2 | **Descargar una copia** y guardarla fuera de Supabase | `/admin` → Respaldo → «Descargar copia completa» | La copia automática vive en el mismo Supabase: protege de un error tuyo, no de perder el proyecto. Hazlo una vez al mes y antes de cambios grandes. |
+| 3 | Mirar que el almacén `respaldos` sea **privado** | Supabase → Storage (no debe decir «Public») | Se crea solo y privado ~90 s después de cada arranque del servidor. Si alguien lo pusiera público, el servidor deja de subir copias y el panel avisa en rojo. |
+| 4 | Definir **`EMAIL_CONTACTO`** | Railway → Variables | Sin ella no se publica ningún correo (solo WhatsApp). Falta que digas cuál. |
+| 5 | Definir **`SITIO_URL`** cuando exista el dominio propio (p. ej. `https://watermanexperiencetour.com`) | Railway → Variables | Para que `canonical`, `hreflang` y el sitemap usen tu dominio y no el de Railway. |
+
+## 2. Antes de lanzar de verdad (Tú)
+
+- **Legal (Austria/UE):** Impressum, política de privacidad y consentimiento del boletín. Es obligatorio para una web que vende a Europa y no lo puedo redactar yo con validez legal: lo tiene que revisar un abogado o un servicio especializado.
+- **Revisión de alemán e inglés por una persona nativa.** Están hechos con IA (los de panel, además, se marcan «por revisar»). Para vender a Europa, un nativo debería leer al menos Inicio, Tours y Destinos y la tienda.
+- **Precios:** Los Roques US$ 6.900 (¿por persona?, ¿con vuelo?); precios reales de las camisas (hoy son de muestra, €29/€32); revisar el tipo de cambio US$/€.
+- **Plan de Supabase:** el plan gratuito **se pausa tras ~1 semana sin actividad** y entonces la web cae a los textos del repositorio y el panel no deja editar. Opciones: plan de pago (unos US$ 25/mes) o una visita periódica automática.
+
+## 3. Contenido que falta (Tú)
+
+- Foto real de **Caracas** (hoy hay una ilustración provisional) y foto real de **la Casa** en Choroní (hoy es una playa).
+- Día 3 del tour (plan B): la frase sobre navegar/surfear del documento original es ambigua; se publicó corregida de ortografía.
+- Margarita y Coche comparten tarjeta en Tours y Destinos: se puede separar en dos.
+- Color «arena» de fondo: no hubo respuesta.
+- **Vídeos de la tripulación:** las 3 tarjetas (Ricky, Pedro, Carlos) cargan el mismo vídeo de relleno (`hero-video.mp4`, 6 MB, tres veces). Cuando haya fotos o vídeos propios de cada persona, cambiarlos; mientras tanto la página pesa de más en el móvil.
+
+## 4. Mejoras posibles (Código, cuando quieras)
+
+- **Mover todas las fotos originales a Supabase Storage y retirar `uploads/`** (7 MB sin uso, ya no se sirven).
+- Dar a las fotos de `uploads/` y `assets/` un nombre sin tildes ni espacios si alguna vez se suben más.
+- **CSP más estricta:** hoy la web pública permite scripts y estilos «en línea» porque el menú, el selector de idioma y la tienda los usan. Se puede pasar a nonces moviendo esos scripts a archivos; no es urgente porque ya se bloquean terceros, marcos y formularios ajenos.
+- **Avisar por correo** si falla el respaldo automático (hoy el aviso solo se ve en el panel).
+- **Fotos del respaldo en la copia automática:** si algún día las fotos cambiadas pasan de ~45 MB, la copia de la nube dejará las fotos fuera y avisará; la descarga completa desde el panel seguirá llevándolas.
+- Revisar con el cliente la configuración de Railway: que el despliegue automático desde `main` siga activo y que haya un límite de gasto.
+
+## 5. Lo que NO puedo prometer
+
+- **Posiciones en Google ni citas en ChatGPT/Claude/Perplexity.** Dejé la web bien hecha y legible para buscadores y asistentes (datos estructurados, `llms.txt`, preguntas frecuentes en 3 idiomas, velocidad), pero nadie controla quién te recomienda. Se ve en semanas, con Search Console (conviene darla de alta y enviar `/sitemap.xml`).
+- **Que la restauración funcione en tu Supabase real al primer intento.** Se probó a fondo con un Supabase de mentira (81 comprobaciones) y la API de Storage está escrita según su documentación, pero no se ha ejecutado contra el real. Haz la prueba segura: descarga una copia y corre `node --env-file=.env scripts/restaurar.js archivo.zip` **sin** `--aplicar` (solo lee y compara).
+- **La traducción automática con la API real.** Se probó contra un servidor falso con la misma forma; la primera traducción real conviene mirarla.
+
+## 6. Cosas que ya están hechas (para no repetirlas)
+
+La tripulación en el menú · traducción automática en el panel · móvil (toques de 44 px, letra mínima de 14 px) · SEO/GEO y velocidad · seguridad (cabeceras, fallo de lectura de archivos corregido, CMS antiguo fuera) · respaldo automático y descarga · restaurar con simulación. Detalle en `AVANCES.md` y `RESPALDO.md`.
