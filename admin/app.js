@@ -9,7 +9,7 @@
     ['index', 'Inicio', '/'],
     ['ricky', 'Sobre Ricky', '/ricky.html'],
     ['destinos', 'Tours y Destinos', '/destinos.html'],
-    ['tripulacion', 'Sobre nosotros', '/tripulacion.html'],
+    ['tripulacion', 'La tripulación', '/tripulacion.html'],
     ['tienda', 'Tienda', '/tienda.html'],
     ['destino-caracas', 'Caracas', '/destino-caracas.html'],
     ['destino-choroni', 'Choroní', '/destino-choroni.html'],

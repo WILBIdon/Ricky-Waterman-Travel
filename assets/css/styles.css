@@ -2240,7 +2240,56 @@ footer {
 .lang-banner-x { background: none; border: 0; color: var(--ice); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 2px 8px; opacity: 0.7; }
 .lang-banner-x:hover { opacity: 1; }
 @media (max-width: 600px) {
-  .lang-banner { bottom: 90px; border-radius: 22px; left: 16px; right: 16px; transform: none; max-width: none; }
+  .lang-banner { bottom: 100px; border-radius: 22px; left: 12px; right: 12px; transform: none; max-width: none; }
   .lang-banner-msg { flex-wrap: wrap; gap: 8px 12px; padding: 12px 14px 12px 18px; }
 }
 @media (max-width: 1280px) { .lang-sel summary { padding: 7px 11px; font-size: 0.78rem; } }
+
+/* ---------- MÓVIL · v3.6 ----------
+   Medido a 390 px en las 11 páginas: 334 botones/enlaces por debajo de 44 px (el
+   mínimo para tocar con el dedo sin fallar) y 117 textos por debajo de 14 px.
+   Aquí se corrige sin cambiar el diseño: más área de toque con relleno y letra
+   mínima de 14 px. Escritorio no se toca (salvo pantallas táctiles). */
+@media (max-width: 1000px) {
+  .nav-mobile-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; margin-right: -8px; }
+}
+@media (max-width: 1000px), (pointer: coarse) {
+  /* — zonas de toque de 44 px o más — */
+  .mobile-menu-close { width: 48px; height: 48px; top: 14px; right: 14px; display: flex; align-items: center; justify-content: center; }
+  .mobile-menu-panel { overflow-y: auto; padding-top: 72px; gap: 18px; }
+  .mobile-menu-links { gap: 0; }
+  .mobile-menu-links a { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; min-height: 46px; }
+  .mobile-lang a { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .footer-col ul { gap: 0; }
+  .footer-col a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .footer-brand a { min-height: 44px; }
+  .footer-social { gap: 4px; margin-top: 8px; }
+  .footer-social a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .footer-lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+  .footer-lang { gap: 0 14px; }
+  .lang-sel summary { min-height: 44px; }
+  .nav-links .lang-menu a { min-height: 44px; display: flex; align-items: center; }
+  .lang-banner-x { min-width: 44px; min-height: 44px; }
+  .lang-banner-msg a { min-height: 44px; display: inline-flex; align-items: center; }
+  .itin-dias summary { min-height: 44px; display: flex; align-items: center; }
+  .shirt-sizes { gap: 8px; }
+  .shirt-size { min-width: 48px; min-height: 44px; }
+  /* Los puntos de color miden 44 px de toque; lo que se ve sigue siendo un círculo de 26 px. */
+  .shirt-colors { gap: 0; margin-left: -9px; }
+  .shirt-color { width: 44px; height: 44px; padding: 9px; border: 0; box-shadow: none; background-clip: content-box; position: relative; }
+  .shirt-color::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; box-shadow: 0 0 0 1.5px #d8d0c2; pointer-events: none; }
+  .shirt-color.is-active { border: 0; box-shadow: none; }
+  .shirt-color.is-active::after { box-shadow: 0 0 0 2.5px var(--coral); }
+
+  /* — letra de 14 px como mínimo — */
+  .shirt-opt-label, .dest-tags span, .dest-precio .nota, .story-label, .ricky-story-badge, .itin-tema, .role,
+  .shop-demo-note, .hero-eyebrow, .footer-bottom p, .ricky-gallery-overlay p, .casa-badge, .destinos-eyebrow,
+  .dest-soon, .itin-dias summary, .mobile-menu-links small, .dest-kicker small,
+  .dest-story-block .story-label, .host .role, .dest .dest-text .dest-kicker small { font-size: 0.875rem; }
+
+  /* — texto de lectura: 16 px; apoyo, 15 px — */
+  .info-card p { font-size: 1rem; }
+  .itin-dias li, .shirt-desc, .shop-foot { font-size: 0.95rem; }
+  /* El botón de WhatsApp es algo más pequeño y no tapa tanto el texto. */
+  .whatsapp-float { width: 54px; height: 54px; bottom: 18px; right: 16px; font-size: 1.6rem; }
+}

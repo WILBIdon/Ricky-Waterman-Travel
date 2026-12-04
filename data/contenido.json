@@ -210,9 +210,9 @@
     "seccion": "comun · nav"
   },
   "comun.nav.a-5": {
-    "es": "Sobre nosotros",
-    "de": "Über uns",
-    "en": "About us",
+    "es": "La tripulación",
+    "de": "Die Crew",
+    "en": "The Crew",
     "tipo": "texto",
     "seccion": "comun · nav"
   },
@@ -273,9 +273,9 @@
     "seccion": "comun · menu-movil"
   },
   "comun.menu-movil.a-6": {
-    "es": "Sobre nosotros",
-    "de": "Über uns",
-    "en": "About us",
+    "es": "La tripulación",
+    "de": "Die Crew",
+    "en": "The Crew",
     "tipo": "texto",
     "seccion": "comun · menu-movil"
   },
@@ -5110,9 +5110,9 @@
     "seccion": "destino-roques · Ricky's story about Roques"
   },
   "tripulacion.nosotros-hero.span": {
-    "es": "Sobre nosotros",
-    "de": "Über uns",
-    "en": "About us",
+    "es": "La tripulación",
+    "de": "Die Crew",
+    "en": "The Crew",
     "tipo": "texto",
     "seccion": "tripulacion · Sobre nosotros"
   },

@@ -1,0 +1,21 @@
+# PROGRESO — ejecución del plan de 5 puntos (aprobado: "sí" del dueño, 2026-12-04)
+
+**Si esta sesión se corta:** en una sesión nueva, decir "continúa". Se lee este archivo y se retoma en el primer paso sin marcar. Todo lo marcado está commiteado y subido a la rama `claude/awesome-lamport-iq95ih`. `main` y Supabase solo se tocan en el CIERRE.
+
+**Autorizado por el dueño:** subir a `main`; sincronizar Supabase de producción (incluye lo pendiente de la tanda anterior); crear el almacén privado `respaldos`. Al final: enlace para revisar en móvil, aviso "todo hecho" y `PENDIENTES.md`.
+
+Enlace para revisar en móvil (producción): https://ricky-waterman-travel.up.railway.app  ·  `/de/`  ·  `/en/`
+
+## Estado
+- [x] 0. Plan aprobado y guardado (`PLAN-SIGUIENTE.md`)
+- [x] 1. "La tripulación" (3 claves ES/DE/EN + nombre en panel) — HECHO (comprobado en el menú móvil)
+- [x] 2. Móvil — HECHO: 334 → 0 toques < 44 px (ES/DE/EN a 390 px); texto < 14 px: 117 → 0 (quedan solo 8 textos del dibujo SVG de las camisas); párrafos de lectura ≥ 15–16 px; WhatsApp flotante más pequeño; aviso de idioma sin tapar el botón; menú móvil con scroll interno. Imágenes pesadas: se tratan en el paso 3 (velocidad).
+- [ ] 3. SEO/GEO + velocidad
+- [ ] 4. Traducción automática en el panel
+- [ ] 5. Respaldo + seguridad
+- [ ] 6. CIERRE: pruebas completas → `main` → esperar despliegue → Supabase (simulación, luego `--aplicar`; `--antes` = `git show 17c1228:data/contenido.json`) → crear almacén `respaldos` → verificar producción (`scratchpad/verificar-prod.sh`) → avisar + `PENDIENTES.md`
+
+## Notas para retomar
+- Pruebas: `node scripts/probar-idiomas.js` (sin servidor). El resto de suites vive en el scratchpad de la sesión (puede no existir en una sesión nueva; en ese caso se recrean las comprobaciones que haga falta).
+- Tras desplegar un cambio de textos existentes: sincronizar Supabase enseguida (SUPABASE-PASOS.md, paso 7). Si el sistema bloquea la escritura en producción, parar y pedir al dueño que diga "aplica".
+- Medidor móvil: 334 toques < 44 px y 117 textos < 14 px a 390 px antes de empezar.
