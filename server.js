@@ -95,13 +95,29 @@ app.use((req, res, next) => {
 
 /* Las páginas se sirven desde plantillas (views/), no desde .html sueltos.
    Español: mismas URLs de siempre (/, /index.html, /destino-roques.html...).
-   Alemán e inglés: lo mismo bajo /de/ y /en/. Ver lib/idiomas.js. */
+   Alemán e inglés: lo mismo bajo /de/ y /en/. Ver lib/idiomas.js.
+
+   Para un visitante normal esto rinde exactamente igual que siempre: sin
+   sesión del panel, `admin` y `editar` quedan en false. Solo cambia algo
+   cuando panel.sesionDe(req) encuentra una cookie de sesión válida —el
+   editor visual, complemento de /admin (ver render.js)—, y en ese caso la
+   respuesta es personal (lleva el estado de ESA sesión) y no se cachea. */
 function servir(clave, idioma) {
     return function (req, res) {
         try {
-            // Páginas: siempre se revalidan (ETag), pero sin volver a descargarlas si no cambiaron.
-            res.set('Cache-Control', 'public, max-age=0, must-revalidate');
-            res.type('html').send(render(clave, idioma, { origen: origenDe(req) }));
+            const sesion = panel.activo ? panel.sesionDe(req) : null;
+            if (sesion) {
+                res.set('Cache-Control', 'private, no-store');
+            } else {
+                // Siempre se revalida (ETag), pero sin volver a descargarla si no cambió.
+                res.set('Cache-Control', 'public, max-age=0, must-revalidate');
+            }
+            const opciones = {
+                origen: origenDe(req),
+                admin: Boolean(sesion),
+                editar: Boolean(sesion && req.query.editar === '1')
+            };
+            res.type('html').send(render(clave, idioma, opciones));
         } catch (err) {
             console.error('Error renderizando ' + clave + ' (' + idioma + '):', err);
             res.status(500).send('Error al generar la página');

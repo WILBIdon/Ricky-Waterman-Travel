@@ -968,3 +968,80 @@ Fuentes e iconos propios (sin Google Fonts ni Font Awesome), compresión brotli/
 - Respaldo en el Supabase **real** (verificado tras el despliegue): el almacén `respaldos` se creó privado, subió la primera copia (110 KB) y su simulación de restauración la leyó bien. Sin ejecutar: `restaurar.js --aplicar` y el borrado de copias viejas (solo probados contra el Supabase simulado).
 - Alemán e inglés siguen sin revisión de una persona nativa.
 
+
+# Sesión 2026-12-05 (cont. 2) · Editor visual, como complemento del panel real
+
+## Lo que pasó antes de este bloque
+
+Un primer intento de esta sesión construyó un editor visual desde cero,
+sobre una copia local que llevaba **19 días parada** (commit del 15 de
+noviembre) mientras `origin/main` seguía avanzando sin que esta carpeta se
+enterara. El `git push` se detuvo solo (no era fast-forward) antes de
+pisar nada; el commit de ese intento quedó aparte, en la rama
+`respaldo-editor-visual-2026-12-05`, y `main` se trajo a como está de
+verdad en GitHub. Ya existía, en producción, un panel completo en `/admin`
+(Supabase Auth + `ADMIN_EMAILS`, editor de texto, fotos con recorte,
+traducción automática, respaldos) — mucho más que lo que se había
+reconstruido a ciegas. Ese primer intento no sirve y no se usó nada de él.
+
+## Lo que sí faltaba, y es lo que pidió el usuario
+
+El panel real es una **lista de campos** por página, con un enlace "Ver
+esta página en la web ↗" en pestaña nueva — no deja ver, en la propia
+página, dónde está cada texto. Esto añade esa segunda forma de editar,
+**reutilizando el panel real en vez de duplicarlo**:
+
+- Misma sesión (`lib/admin.js`, la cookie firmada de siempre).
+- Mismo guardado: `PUT /admin/api/contenido/:clave`.
+- Mismo saneado: `sanitize-html` vía `lib/sanitizar.js`.
+
+Ninguna de las 2.100+ llamadas a `t()` en las 11 plantillas cambió: en modo
+edición, `t()` devuelve el mismo texto envuelto en un `<span
+data-clave="...">`, apoyado en que nunjucks no reescapa un
+`nunjucks.runtime.SafeString`. Fuera de modo edición, es exactamente el
+`t()` de siempre.
+
+## Cambios
+
+- **`lib/admin.js`** (el único archivo ya existente y en producción que se
+  tocó, dos líneas): la cookie de sesión pasa de `Path=/admin` a `Path=/`
+  —la necesita el editor visual para detectar la sesión también fuera de
+  `/admin`—, y se exporta `sesionDe` (la misma `leerSesion` de siempre) para
+  que `server.js` pueda usarla en las páginas normales. Nada más cambia:
+  login, límite de intentos, traducción, fotos y respaldos siguen igual.
+- **`render.js`**: `envolverParaEdicion()` y `panelCamposOcultos()` (para
+  alt/aria-label/SEO, que no se pueden resaltar sobre la página). Qué
+  claves son "ocultas" no se adivina por el nombre: se **lee de las propias
+  plantillas** qué `t('clave')` son el valor completo de un atributo —el
+  mismo truco que ya usa `lib/sanitizar.js` para encontrar los `| safe`—,
+  porque claves más nuevas como `comun.idioma.etiqueta` no siguen la vieja
+  convención `-alt/-aria-label` y se habrían resaltado mal, rompiendo el
+  HTML.
+- **`server.js`**: las rutas de página comprueban `panel.sesionDe(req)`;
+  con sesión, la respuesta es `Cache-Control: private, no-store` (antes de
+  esto, cachear una página con el estado de ESA sesión habría podido
+  mostrarle el panel a otra persona).
+- Nuevos: `lib/etiquetas-amigables.js`, `views/parciales/admin-barra.njk`,
+  `assets/js/admin-editor.js`.
+
+## Verificado
+
+| Prueba | Resultado |
+|---|---|
+| Render público (sin sesión), 11 páginas × 3 idiomas, antes vs. después | **idéntico, byte a byte** (`git stash` contra `origin/main`) |
+| Login real contra una Auth de Supabase simulada, con `ADMIN_EMAILS` | cookie firmada, `Path=/` |
+| `?editar=1` con sesión | 70 campos resaltados en `ricky.html`, popover y panel de ocultos (4 campos) |
+| La misma URL sin `?editar=1`, con sesión | barra sí, resaltado no |
+| Sin cookie o con una inválida | cero rastro del editor |
+| Guardar un texto normal con `<script>` (vía el endpoint real) | se escapa en la página, no se ejecuta |
+| Guardar un texto "html" con `<script>`, `onerror`, `javascript:` (vía `sanitize-html` real) | solo quedó `<strong>Hola</strong> <a>link</a>`; `ajustado: true` |
+| Guardar sin sesión | 401 |
+| `alt`/`aria-label` (incluida `comun.idioma.etiqueta`, que no sigue la convención de nombres) | sin `<span>`, el HTML no se rompe |
+
+## Pendiente
+
+El commit de este bloque queda preparado pero no se hizo solo: el usuario
+pidió confirmar antes de `commit`/`push`, dado lo que pasó con el primer
+intento. La rama `respaldo-editor-visual-2026-12-05` (el intento
+descartado) sigue existiendo, local, por si se quiere revisar algo de ahí;
+si no, se puede borrar.

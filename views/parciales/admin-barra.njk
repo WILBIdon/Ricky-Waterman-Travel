@@ -1,0 +1,147 @@
+{#
+  Barra del editor visual, superpuesta a la página REAL. Complementa al
+  panel de /admin (la lista de campos): aquí se resalta cada texto sobre su
+  propio sitio en la página y se edita ahí mismo. Guarda con el MISMO
+  PUT /admin/api/contenido/:clave del panel —mismo saneado, misma
+  traducción opcional—, no con un camino aparte.
+
+  Solo se incluye cuando modoAdmin es true (lib/admin.js ya validó la
+  sesión en server.js, servir()). No existe para un visitante normal: ni el
+  HTML ni el CSS de aquí llegan a su navegador.
+
+  Variables: pagina, rutaPagina, idioma, versionesEditor, modoAdmin,
+  modoEdicion, panelOculto (solo si modoEdicion).
+#}
+<style>
+  #wm-barra {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
+    background: #0d2238; color: #eaf3f8; font: 13px/1.4 'Inter', sans-serif;
+    padding: 10px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    box-shadow: 0 -8px 24px -10px rgba(0,0,0,.5);
+  }
+  #wm-barra a { color: #eaf3f8; text-decoration: none; }
+  #wm-barra a:hover { text-decoration: underline; }
+  #wm-barra .wm-etiqueta { font-weight: 700; color: #ffc857; }
+  #wm-barra .wm-editar { background: #ff6b45; padding: 6px 12px; border-radius: 8px; font-weight: 700; }
+  #wm-barra .wm-salir-edicion { background: rgba(255,255,255,.12); padding: 6px 12px; border-radius: 8px; }
+  #wm-barra .wm-idiomas { display: flex; gap: 6px; }
+  #wm-barra .wm-idiomas a { padding: 3px 8px; border-radius: 6px; background: #163a56; font-size: 12px; }
+  #wm-barra .wm-idiomas a.actual { background: #22b5d8; color: #0d2238; font-weight: 700; }
+  #wm-barra .wm-ayuda { opacity: .75; }
+  #wm-barra button.wm-cerrar-sesion {
+    margin-left: auto; background: none; border: none; color: #eaf3f8; opacity: .7;
+    cursor: pointer; font: inherit; text-decoration: underline; padding: 0;
+  }
+
+  {% if modoEdicion %}
+  /* Resalta cada texto editable sobre la página real, sin mover el layout. */
+  .wm-editable {
+    outline: 1px dashed rgba(34,181,216,.55);
+    outline-offset: 2px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .wm-editable:hover { outline: 2px solid var(--turq, #22b5d8); background: rgba(34,181,216,.08); }
+  .wm-editable.wm-activo { outline: 2px solid var(--coral, #ff6b45); background: rgba(255,107,69,.1); }
+  .wm-editable:empty::after {
+    content: '✎ (vacío — clic para escribirlo)'; opacity: .55; font-style: italic;
+    font-family: 'Inter', sans-serif; font-size: .85em; outline: inherit;
+  }
+
+  #wm-popover {
+    position: fixed; z-index: 100000; background: white; color: #14304d;
+    border-radius: 12px; box-shadow: 0 20px 45px -15px rgba(0,0,0,.45);
+    padding: 14px; width: min(420px, 92vw); display: none; font: 13px/1.5 'Inter', sans-serif;
+    bottom: 64px; left: 50%; transform: translateX(-50%);
+  }
+  #wm-popover.wm-abierto { display: block; }
+  #wm-popover .wm-campo-nombre { font-weight: 700; margin-bottom: 8px; color: #215a86; }
+  #wm-popover textarea {
+    width: 100%; min-height: 90px; border: 1px solid #d7c9ae; border-radius: 8px;
+    padding: 10px; font: inherit; resize: vertical; box-sizing: border-box;
+  }
+  #wm-popover .wm-botones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  #wm-popover button {
+    border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 13px;
+  }
+  #wm-popover .wm-guardar { background: #ff6b45; color: white; }
+  #wm-popover .wm-cancelar { background: #f4ead9; color: #14304d; }
+  #wm-popover .wm-estado-popover { font-size: 12px; margin-top: 6px; min-height: 14px; }
+
+  #wm-oculto { position: fixed; bottom: 48px; left: 16px; z-index: 99998; width: min(380px, 90vw); }
+  #wm-oculto summary {
+    background: #163a56; color: #eaf3f8; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    font-size: 12px; font-weight: 700; list-style: none;
+  }
+  #wm-oculto[open] summary { border-radius: 8px 8px 0 0; }
+  #wm-oculto .wm-oculto-lista {
+    background: white; color: #14304d; max-height: 50vh; overflow-y: auto;
+    border-radius: 0 0 8px 8px; padding: 10px; box-shadow: 0 -4px 16px rgba(0,0,0,.2);
+  }
+  .wm-oculto-campo { margin-bottom: 12px; }
+  .wm-oculto-campo label { display: block; font-size: 11px; font-weight: 700; color: #215a86; margin-bottom: 4px; }
+  .wm-oculto-campo textarea {
+    width: 100%; border: 1px solid #d7c9ae; border-radius: 6px; padding: 6px; font: inherit;
+    font-size: 12px; box-sizing: border-box;
+  }
+  .wm-fila-botones { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .wm-guardar-campo {
+    background: #22b5d8; color: white; border: none; border-radius: 6px; padding: 4px 10px;
+    font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .wm-estado { font-size: 11px; }
+  {% endif %}
+</style>
+
+<div id="wm-barra">
+  <span class="wm-etiqueta">🛠️ Editor</span>
+  <a href="/admin">Panel</a>
+
+  {% if modoEdicion %}
+    <span>Editando <strong>{{ pagina }}</strong></span>
+    <a class="wm-salir-edicion" href="{{ rutaPagina }}">Salir de edición</a>
+  {% else %}
+    <a class="wm-editar" href="{{ rutaPagina }}?editar=1">✏️ Editar esta página</a>
+  {% endif %}
+
+  <div class="wm-idiomas">
+    {% for v in versionesEditor %}
+      <a href="{{ v.href }}" class="{{ 'actual' if v.actual }}">{{ v.codigo | upper }}</a>
+    {% endfor %}
+  </div>
+
+  {% if modoEdicion %}
+    <span class="wm-ayuda">Haz clic en cualquier texto resaltado para cambiarlo.</span>
+  {% endif %}
+
+  <button type="button" class="wm-cerrar-sesion" id="wm-cerrar-sesion">Cerrar sesión</button>
+</div>
+
+<script>
+  document.getElementById('wm-cerrar-sesion').addEventListener('click', function () {
+    fetch('/admin/api/logout', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin': '1' }, body: '{}' })
+      .finally(function () { location.href = '/admin'; });
+  });
+</script>
+
+{% if modoEdicion %}
+  <div id="wm-popover">
+    <div class="wm-campo-nombre"></div>
+    <textarea></textarea>
+    <div class="wm-botones">
+      <button type="button" class="wm-cancelar">Cancelar</button>
+      <button type="button" class="wm-guardar">Guardar</button>
+    </div>
+    <div class="wm-estado-popover"></div>
+  </div>
+
+  {% if panelOculto %}
+    <details id="wm-oculto">
+      <summary>👁️ Textos ocultos de esta página (alt, SEO...)</summary>
+      <div class="wm-oculto-lista">{{ panelOculto | safe }}</div>
+    </details>
+  {% endif %}
+
+  <script>window.WM_IDIOMA = {{ idioma | dump | safe }};</script>
+  <script src="assets/js/admin-editor.js?v=2"></script>
+{% endif %}

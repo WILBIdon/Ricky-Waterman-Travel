@@ -8,6 +8,10 @@
   Variables por página: pagina, inicio, titulo, descripcion, og_imagen,
   og_titulo, og_desc, jsonld, estilo_propio, cuerpo, usa_shop, usa_hover.
   Idioma: idioma, versiones (selector), canonical, hreflang, origen.
+
+  Editor visual (complemento del panel de /admin; solo con sesión real):
+  modoAdmin, modoEdicion, rutaPagina, versionesEditor, panelOculto.
+  Ver render.js y parciales/admin-barra.njk.
 #}<!DOCTYPE html>
 <html lang="{{ idioma }}">
 <head>
@@ -174,5 +178,5 @@
 {% if usa_hover %}  <script src="assets/js/hover-swap.js"></script>
 {% endif %}{% if usa_shop %}  <script>window.WATERMAN_TIENDA = {{ tienda_js | safe }};</script>
   <script src="assets/js/shop.js?v={{ version_shop }}"></script>
-{% endif %}</body>
+{% endif %}{% if modoAdmin %}{% include "parciales/admin-barra.njk" %}{% endif %}</body>
 </html>

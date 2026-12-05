@@ -11,6 +11,8 @@ const contenido = require('./lib/contenido');
 const medios = require('./lib/medios');
 const idiomas = require('./lib/idiomas');
 const seo = require('./lib/seo');
+const { seSanitiza } = require('./lib/sanitizar');
+const etiquetas = require('./lib/etiquetas-amigables');
 
 /* Versión de los archivos que el navegador guarda un año (CSS y JS, ver server.js).
    Sale del PROPIO CONTENIDO del archivo: cuando se cambia el CSS o el JS cambia sola,
@@ -72,6 +74,116 @@ function textosTienda(t) {
   }).replace(/</g, '\\u003c');
 }
 
+/* ===================== Editor visual (complemento del panel) =====================
+
+   El panel de /admin ya deja cambiar cualquier texto, pero en una lista de
+   campos aparte, no sobre la página real. Esto añade esa segunda forma de
+   editar, apoyada en lo que YA existe: la sesión del panel (lib/admin.js,
+   sesionDe), el guardado real (PUT /admin/api/contenido/:clave) y el mismo
+   saneado (lib/sanitizar.js). No duplica ninguno de los tres.
+
+   La idea: ninguna de las llamadas a t() en las 11 plantillas cambia. Lo que
+   cambia es QUÉ función se le pasa como `t` al contexto cuando la página se
+   pide con sesión y `?editar=1`: en vez del t() normal, uno que envuelve el
+   mismo texto en un <span data-clave="..."> para poder resaltarlo y
+   editarlo en el sitio. Funciona porque nunjucks no vuelve a escapar un
+   valor que ya es un nunjucks.runtime.SafeString, con o sin `| safe` en la
+   plantilla (se comprobó antes de escribir esto). */
+
+// Claves que vienen de un atributo (alt, title, aria-label...) o de
+// metadatos (<head>, nunca dentro de <body>). Envolverlas en un <span>
+// rompería el HTML, porque su valor real va DENTRO de un atributo o no se
+// imprime con t() en la plantilla. Esas se editan aparte, en el panel de
+// "textos ocultos" (panelCamposOcultos).
+//
+// No basta con mirar el nombre de la clave (`img-alt`, `button-aria-label`:
+// la convención de scripts/extraer-contenido.js): claves escritas a mano
+// para cosas más nuevas (`comun.idioma.etiqueta`, `index.hero.reproducir`)
+// también son atributos y no siguen esa convención. Por eso, igual que
+// lib/sanitizar.js con `| safe`, se lee de las PROPIAS plantillas qué
+// claves son el valor completo de un atributo (`attr="{{ t('clave') }}"`):
+// así, si mañana se escribe una clave nueva de este tipo, se detecta sola.
+const PATRON_ATRIBUTO = /-(alt|title|aria-label|placeholder)$/;
+function leerClavesDeAtributo() {
+  const claves = new Set();
+  const re = /=["']\{\{\s*t\(\s*['"]([^'"]+)['"]\s*\)(?:\s*\|\s*\w+)*\s*\}\}["']/g;
+  (function recorrer(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
+      const ruta = path.join(dir, e.name);
+      if (e.isDirectory()) return recorrer(ruta);
+      if (!e.name.endsWith('.njk')) return;
+      const texto = fs.readFileSync(ruta, 'utf8');
+      let m;
+      while ((m = re.exec(texto))) claves.add(m[1]);
+    });
+  })(path.join(__dirname, 'views'));
+  return claves;
+}
+const CLAVES_DE_ATRIBUTO = leerClavesDeAtributo();
+
+function esCampoOculto(clave) {
+  if (clave.indexOf('.meta.') !== -1) return true;
+  if (CLAVES_DE_ATRIBUTO.has(clave)) return true;
+  const ultimo = clave.split('.').pop().replace(/-\d+$/, '');
+  return PATRON_ATRIBUTO.test(ultimo); // red de seguridad adicional, por si el escaneo no viera algún caso
+}
+
+function escaparHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/* Envuelve el t() normal en uno que, para cada clave visible, devuelve el
+   mismo texto metido en un <span>. seSanitiza() (lib/sanitizar.js) ya sabe,
+   leyendo las propias plantillas, qué claves se insertan con `| safe`: esas
+   conservan sus etiquetas (<strong>, enlaces...) tal cual; el resto se
+   escapa, porque ahí sí podría llegar un "<" o un "&" sueltos del texto. */
+function envolverParaEdicion(t, tipoDe) {
+  return function tEditor(clave) {
+    const valor = t(clave);
+    if (esCampoOculto(clave)) return valor; // iría dentro de un atributo: sin <span>
+    const html = seSanitiza(clave, tipoDe(clave));
+    const interior = html ? valor : escaparHtml(valor);
+    const atributos = 'data-clave="' + escaparHtml(clave) + '"' +
+      ' data-tipo="' + (html ? 'html' : 'texto') + '"' +
+      ' data-campo="' + escaparHtml(etiquetas.campoLegible(clave)) + '"';
+    return new nunjucks.runtime.SafeString(
+      '<span class="wm-editable" ' + atributos + '>' + interior + '</span>'
+    );
+  };
+}
+
+/* Las claves de atributos y de metadatos no se pueden resaltar sobre la
+   página, así que se listan aparte, agrupadas por sección, en el panel
+   desplegable "textos ocultos" de la barra del editor. */
+function panelCamposOcultos(clavePagina, t, tipoDe) {
+  const todo = contenido.todo();
+  const prefijo = clavePagina + '.';
+  const claves = Object.keys(todo).filter(function (k) {
+    return k.indexOf(prefijo) === 0 && esCampoOculto(k);
+  });
+  if (claves.length === 0) return new nunjucks.runtime.SafeString('');
+  const filas = claves.map(function (clave) {
+    const entrada = todo[clave];
+    const valor = t(clave);
+    return '<div class="wm-oculto-campo">' +
+      '<label>' + escaparHtml(etiquetas.seccionLegible(entrada.seccion)) + ' · ' +
+        escaparHtml(etiquetas.campoLegible(clave)) + '</label>' +
+      '<textarea data-clave="' + escaparHtml(clave) + '" data-tipo="' + (tipoDe(clave) === 'html' ? 'html' : 'texto') + '" rows="2">' +
+        escaparHtml(valor) + '</textarea>' +
+      '<div class="wm-fila-botones">' +
+        '<button type="button" class="wm-guardar-campo">Guardar</button>' +
+        '<span class="wm-estado"></span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  return new nunjucks.runtime.SafeString(filas);
+}
+
 /* Se renderiza en dos pasos: primero el cuerpo de la página, después la base
    con ese cuerpo ya resuelto. Hace falta porque base.njk inserta el cuerpo con
    `| safe`, y nunjucks no vuelve a procesar una cadena insertada: si el cuerpo
@@ -82,7 +194,12 @@ function textosTienda(t) {
                          esas etiquetas no se escriben.
    opciones.absoluto  -> reescribe enlaces y recursos aunque sea español (lo
                          usan las páginas de error, que se sirven desde
-                         cualquier dirección). Alemán e inglés lo llevan siempre. */
+                         cualquier dirección). Alemán e inglés lo llevan siempre.
+   opciones.admin     -> solo lo pone server.js, y solo tras comprobar la
+                         sesión real del panel (lib/admin.js, sesionDe). Un
+                         visitante normal nunca pasa por aquí con esto en true.
+   opciones.editar    -> junto con admin, activa el resaltado sobre la página
+                         (?editar=1). Sin admin, se ignora. */
 function render(clave, idioma, opciones) {
   const cfg = paginas[clave];
   if (!cfg) return null;
@@ -90,6 +207,12 @@ function render(clave, idioma, opciones) {
   const lang = idiomas.esIdioma(idioma) ? idioma : contenido.IDIOMA_RESPALDO;
   const t = contenido.textos(lang);
   const origen = (opc.origen || '').replace(/\/+$/, '');
+  const modoAdmin = Boolean(opc.admin);
+  const modoEdicion = Boolean(opc.admin && opc.editar);
+  const tipoDe = function (clave) {
+    const entrada = contenido.todo()[clave];
+    return entrada ? entrada.tipo : 'texto';
+  };
 
   // Enlaces a la misma página en cada idioma (selector, hreflang, sugerencia).
   const versiones = idiomas.IDIOMAS.map(function (codigo) {
@@ -107,6 +230,14 @@ function render(clave, idioma, opciones) {
     idioma: lang,
     og_locale: idiomas.OG_LOCALE[lang],
     versiones: versiones,
+    modoAdmin: modoAdmin,
+    modoEdicion: modoEdicion,
+    rutaPagina: idiomas.ruta(clave, lang),
+    // Los mismos enlaces de "versiones", pero llevando el modo edición de un
+    // idioma a otro (el selector de la barra del editor).
+    versionesEditor: modoEdicion ? versiones.map(function (v) {
+      return Object.assign({}, v, { href: v.href + '?editar=1' });
+    }) : versiones,
     origen: origen,
     canonical: origen && !opc.sinCanonical ? origen + idiomas.ruta(clave, lang) : '',
     hreflang: origen && !opc.sinCanonical ? versiones.map(function (v) {
@@ -127,6 +258,10 @@ function render(clave, idioma, opciones) {
     version_css: VERSION_CSS,
     version_shop: VERSION_SHOP
   });
+  if (modoEdicion) {
+    ctx.t = envolverParaEdicion(t, tipoDe);
+    ctx.panelOculto = panelCamposOcultos(clave, t, tipoDe);
+  }
   ctx.cuerpo = env.render('paginas/' + clave + '.njk', ctx);
   // Las fotos que Ricky cambió en el panel se sustituyen aquí, en el HTML ya
   // hecho: las plantillas y el diseño no se tocan (ver lib/medios.js).
