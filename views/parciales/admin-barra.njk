@@ -13,24 +13,60 @@
   modoEdicion, panelOculto (solo si modoEdicion).
 #}
 <style>
+  /* Pensada para el dedo, no para el mouse: cada botón mide al menos 40-44px
+     de alto (el mínimo recomendado de zona de toque), y los de idioma —los
+     que más cuesta acertar, porque antes eran minúsculos (padding:3px,
+     12px de letra)— van en su propia fila, grandes y con el nombre
+     completo, no solo "ES/DE/EN". Misma estructura en celular y escritorio:
+     más simple que reacomodar todo por ancho de pantalla, y en escritorio
+     una barra un poco más alta no molesta. */
   #wm-barra {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
-    background: #0d2238; color: #eaf3f8; font: 13px/1.4 'Inter', sans-serif;
-    padding: 10px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: #0d2238; color: #eaf3f8; font: 14px/1.4 'Inter', sans-serif;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 8px;
     box-shadow: 0 -8px 24px -10px rgba(0,0,0,.5);
   }
+  #wm-barra .wm-fila { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   #wm-barra a { color: #eaf3f8; text-decoration: none; }
-  #wm-barra a:hover { text-decoration: underline; }
-  #wm-barra .wm-etiqueta { font-weight: 700; color: #ffc857; }
-  #wm-barra .wm-editar { background: #ff6b45; padding: 6px 12px; border-radius: 8px; font-weight: 700; }
-  #wm-barra .wm-salir-edicion { background: rgba(255,255,255,.12); padding: 6px 12px; border-radius: 8px; }
-  #wm-barra .wm-idiomas { display: flex; gap: 6px; }
-  #wm-barra .wm-idiomas a { padding: 3px 8px; border-radius: 6px; background: #163a56; font-size: 12px; }
-  #wm-barra .wm-idiomas a.actual { background: #22b5d8; color: #0d2238; font-weight: 700; }
-  #wm-barra .wm-ayuda { opacity: .75; }
+  #wm-barra a.wm-link:hover { text-decoration: underline; }
+  #wm-barra .wm-etiqueta { font-weight: 800; color: #ffc857; font-size: 15px; }
+
+  #wm-barra .wm-editar, #wm-barra .wm-salir-edicion {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px;
+    border-radius: 10px; font-weight: 700; font-size: 14px;
+  }
+  #wm-barra .wm-editar { background: #ff6b45; }
+  #wm-barra .wm-salir-edicion { background: rgba(255,255,255,.14); }
+
   #wm-barra button.wm-cerrar-sesion {
-    margin-left: auto; background: none; border: none; color: #eaf3f8; opacity: .7;
-    cursor: pointer; font: inherit; text-decoration: underline; padding: 0;
+    margin-left: auto; background: none; border: none; color: #eaf3f8; opacity: .75;
+    cursor: pointer; font: inherit; font-size: 13px; text-decoration: underline;
+    min-height: 40px; padding: 8px 4px;
+  }
+
+  #wm-barra .wm-idiomas-etiqueta { font-size: 13px; opacity: .7; font-weight: 700; }
+  #wm-barra .wm-idiomas { display: flex; gap: 8px; flex: 1 1 auto; }
+  /* Más llamativos y más grandes: fondo propio, letra de 15px, al menos
+     44px de alto (zona de toque cómoda), y el idioma actual bien marcado
+     con borde dorado para que se note de un vistazo cuál es. */
+  #wm-barra .wm-idiomas a {
+    flex: 1 1 0; min-width: 84px;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    background: #163a56; font-size: 15px; font-weight: 700; text-align: center;
+    border: 2px solid transparent;
+  }
+  #wm-barra .wm-idiomas a.actual { background: #22b5d8; color: #0d2238; border-color: #ffc857; }
+  #wm-barra .wm-idiomas a:active { transform: scale(.96); }
+
+  #wm-barra .wm-ayuda { font-size: 12px; opacity: .65; }
+
+  @media (min-width: 640px) {
+    /* En pantallas grandes no hace falta que cada botón de idioma ocupe
+       tanto; se dejan más compactos pero siguiendo igual de cómodos. */
+    #wm-barra .wm-idiomas { flex: 0 0 auto; }
+    #wm-barra .wm-idiomas a { flex: 0 0 auto; min-width: 72px; min-height: 38px; font-size: 13px; padding: 7px 14px; }
   }
 
   {% if modoEdicion %}
@@ -52,7 +88,7 @@
     position: fixed; z-index: 100000; background: white; color: #14304d;
     border-radius: 12px; box-shadow: 0 20px 45px -15px rgba(0,0,0,.45);
     padding: 14px; width: min(420px, 92vw); display: none; font: 13px/1.5 'Inter', sans-serif;
-    bottom: 64px; left: 50%; transform: translateX(-50%);
+    bottom: 185px; left: 50%; transform: translateX(-50%); max-height: 60vh; overflow-y: auto;
   }
   #wm-popover.wm-abierto { display: block; }
   #wm-popover .wm-campo-nombre { font-weight: 700; margin-bottom: 8px; color: #215a86; }
@@ -68,7 +104,7 @@
   #wm-popover .wm-cancelar { background: #f4ead9; color: #14304d; }
   #wm-popover .wm-estado-popover { font-size: 12px; margin-top: 6px; min-height: 14px; }
 
-  #wm-oculto { position: fixed; bottom: 48px; left: 16px; z-index: 99998; width: min(380px, 90vw); }
+  #wm-oculto { position: fixed; bottom: 185px; left: 16px; z-index: 99998; width: min(380px, 90vw); }
   #wm-oculto summary {
     background: #163a56; color: #eaf3f8; padding: 8px 12px; border-radius: 8px; cursor: pointer;
     font-size: 12px; font-weight: 700; list-style: none;
@@ -94,27 +130,31 @@
 </style>
 
 <div id="wm-barra">
-  <span class="wm-etiqueta">🛠️ Editor</span>
-  <a href="/admin">Panel</a>
+  <div class="wm-fila">
+    <span class="wm-etiqueta">🛠️ Editor</span>
+    <a class="wm-link" href="/admin">Panel</a>
 
-  {% if modoEdicion %}
-    <span>Editando <strong>{{ pagina }}</strong></span>
-    <a class="wm-salir-edicion" href="{{ rutaPagina }}">Salir de edición</a>
-  {% else %}
-    <a class="wm-editar" href="{{ rutaPagina }}?editar=1">✏️ Editar esta página</a>
-  {% endif %}
+    {% if modoEdicion %}
+      <a class="wm-salir-edicion" href="{{ rutaPagina }}">Salir de edición</a>
+    {% else %}
+      <a class="wm-editar" href="{{ rutaPagina }}?editar=1">✏️ Editar esta página</a>
+    {% endif %}
 
-  <div class="wm-idiomas">
-    {% for v in versionesEditor %}
-      <a href="{{ v.href }}" class="{{ 'actual' if v.actual }}">{{ v.codigo | upper }}</a>
-    {% endfor %}
+    <button type="button" class="wm-cerrar-sesion" id="wm-cerrar-sesion">Cerrar sesión</button>
+  </div>
+
+  <div class="wm-fila">
+    <span class="wm-idiomas-etiqueta">Idioma:</span>
+    <div class="wm-idiomas">
+      {% for v in versionesEditor %}
+        <a href="{{ v.href }}" class="{{ 'actual' if v.actual }}">{{ v.nombre }}</a>
+      {% endfor %}
+    </div>
   </div>
 
   {% if modoEdicion %}
-    <span class="wm-ayuda">Haz clic en cualquier texto resaltado para cambiarlo.</span>
+    <div class="wm-fila wm-ayuda">Editando <strong>{{ pagina }}</strong> · haz clic en cualquier texto resaltado para cambiarlo.</div>
   {% endif %}
-
-  <button type="button" class="wm-cerrar-sesion" id="wm-cerrar-sesion">Cerrar sesión</button>
 </div>
 
 <script>
