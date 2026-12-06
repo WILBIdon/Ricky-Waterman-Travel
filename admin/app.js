@@ -906,7 +906,11 @@
     try {
       await api('POST', '/login', { email: f.email.value, password: f.password.value });
       f.password.value = '';
-      await cargarPanel();
+      // Al editor visual (la portada, resaltada para editar), no a esta
+      // misma vista: es /admin quien decide la puerta de entrada por
+      // defecto (ver lib/admin.js), así solo hay un lugar que cambiar.
+      location.href = '/admin';
+      return;
     } catch (e) {
       $('error-login').textContent = e.message;
     } finally {
