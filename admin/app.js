@@ -632,6 +632,7 @@
     if (estado.revisar) {
       $('titulo-pagina').textContent = 'Traducciones por revisar';
       $('ver-pagina').hidden = true;
+      $('ver-pagina-editor').hidden = true;
       $('ayuda-pagina').hidden = true;
       $('resumen').textContent = visibles
         ? visibles + (visibles === 1 ? ' texto traducido' : ' textos traducidos') + ' por la máquina en toda la web. Léelos y, cuando estén bien, pulsa «marcar como revisado» en cada uno.'
@@ -641,6 +642,7 @@
     if (q) {
       $('titulo-pagina').textContent = 'Resultados de la búsqueda';
       $('ver-pagina').hidden = true;
+      $('ver-pagina-editor').hidden = true;
       $('ayuda-pagina').hidden = true;
       $('resumen').textContent = visibles + (visibles === 1 ? ' texto encontrado' : ' textos encontrados') + ' para «' + q + '» en toda la web.';
       return;
@@ -649,6 +651,10 @@
     $('titulo-pagina').textContent = p[1];
     $('ver-pagina').hidden = false;
     $('ver-pagina').href = p[2];
+    // Misma página, pero con el editor visual activo (resalta cada texto
+    // para cambiarlo ahí mismo): ?editar=1. p[2] nunca trae ya un "?".
+    $('ver-pagina-editor').hidden = false;
+    $('ver-pagina-editor').href = p[2] + (p[2].indexOf('?') === -1 ? '?editar=1' : '&editar=1');
     $('ayuda-pagina').hidden = false;
     var r = resumenPagina(estado.pagina);
     $('resumen').textContent = (estado.faltan ? 'Mostrando ' + visibles + ' de ' + r.n + ' textos. ' : r.n + ' textos en esta página. ') +
