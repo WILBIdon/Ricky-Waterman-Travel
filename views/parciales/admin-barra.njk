@@ -9,8 +9,13 @@
   sesión en server.js, servir()). No existe para un visitante normal: ni el
   HTML ni el CSS de aquí llegan a su navegador.
 
-  Variables: pagina, rutaPagina, idioma, versionesEditor, modoAdmin,
-  modoEdicion, panelOculto (solo si modoEdicion).
+  Variables: pagina, rutaPagina, idioma, versionesEditor, modoAdmin, modoEdicion.
+
+  Qué NO se resalta aquí (se edita en el panel completo, con el botón
+  "Editar solo los textos"): atributos y metadatos, todo lo de "comun."
+  (menús y pie de página) y cualquier enlace o botón — ver noEditarEnLaPagina()
+  en render.js. Así se puede navegar de una página a otra con normalidad
+  mientras se edita.
 #}
 <style>
   /* Pensada para el dedo, no para el mouse: cada botón mide al menos 40-44px
@@ -104,29 +109,6 @@
   #wm-popover .wm-cancelar { background: #f4ead9; color: #14304d; }
   #wm-popover .wm-estado-popover { font-size: 12px; margin-top: 6px; min-height: 14px; }
 
-  #wm-oculto { position: fixed; bottom: 185px; left: 16px; z-index: 99998; width: min(380px, 90vw); }
-  #wm-oculto summary {
-    background: #163a56; color: #eaf3f8; padding: 8px 12px; border-radius: 8px; cursor: pointer;
-    font-size: 12px; font-weight: 700; list-style: none;
-  }
-  #wm-oculto[open] summary { border-radius: 8px 8px 0 0; }
-  #wm-oculto .wm-oculto-lista {
-    background: white; color: #14304d; max-height: 50vh; overflow-y: auto;
-    border-radius: 0 0 8px 8px; padding: 10px; box-shadow: 0 -4px 16px rgba(0,0,0,.2);
-  }
-  .wm-oculto-campo { margin-bottom: 12px; }
-  .wm-oculto-campo label { display: block; font-size: 11px; font-weight: 700; color: #215a86; margin-bottom: 4px; }
-  .wm-oculto-campo textarea {
-    width: 100%; border: 1px solid #d7c9ae; border-radius: 6px; padding: 6px; font: inherit;
-    font-size: 12px; box-sizing: border-box;
-  }
-  .wm-fila-botones { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-  .wm-guardar-campo {
-    background: #22b5d8; color: white; border: none; border-radius: 6px; padding: 4px 10px;
-    font-size: 11px; font-weight: 700; cursor: pointer;
-  }
-  .wm-estado { font-size: 11px; }
-
   /* Las fotos se resaltan distinto que el texto (dorado, no turquesa): de
      un vistazo se nota que es otro tipo de cosa, y que se edita distinto. */
   .wm-foto { outline: 2px dashed rgba(255,184,77,.7); outline-offset: 3px; cursor: pointer; }
@@ -214,13 +196,6 @@
     <div class="wm-estado-foto"></div>
   </div>
 
-  {% if panelOculto %}
-    <details id="wm-oculto">
-      <summary>👁️ Textos ocultos de esta página (alt, SEO...)</summary>
-      <div class="wm-oculto-lista">{{ panelOculto | safe }}</div>
-    </details>
-  {% endif %}
-
   <script>window.WM_IDIOMA = {{ idioma | dump | safe }};</script>
-  <script src="assets/js/admin-editor.js?v=3"></script>
+  <script src="assets/js/admin-editor.js?v=4"></script>
 {% endif %}

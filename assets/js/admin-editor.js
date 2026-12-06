@@ -236,22 +236,4 @@
     if (activo) cerrarPopover();
     if (fotoActiva) cerrarPopoverFoto();
   }, true);
-
-  // --- Panel de "textos ocultos" (alt, aria-label, SEO): cada fila se
-  // guarda sola, con su propio botón, sin pasar por el popover de arriba. ---
-  document.addEventListener('click', function (e) {
-    var boton = e.target.closest ? e.target.closest('.wm-guardar-campo') : null;
-    if (!boton) return;
-    var fila = boton.closest('.wm-oculto-campo');
-    var campo = fila.querySelector('textarea');
-    var marcaEstado = fila.querySelector('.wm-estado');
-    marcaEstado.textContent = 'Guardando…';
-    guardar(campo.getAttribute('data-clave'), window.WM_IDIOMA, campo.value).then(function (r) {
-      campo.value = r.valor;
-      marcaEstado.textContent = r.ajustado ? '⚠ guardado, se ajustó el formato' : '✓ Guardado';
-      setTimeout(function () { marcaEstado.textContent = ''; }, 1800);
-    }).catch(function (err) {
-      marcaEstado.textContent = '✗ ' + err.message;
-    });
-  });
 })();

@@ -90,20 +90,33 @@ function textosTienda(t) {
    valor que ya es un nunjucks.runtime.SafeString, con o sin `| safe` en la
    plantilla (se comprobó antes de escribir esto). */
 
-// Claves que vienen de un atributo (alt, title, aria-label...) o de
-// metadatos (<head>, nunca dentro de <body>). Envolverlas en un <span>
-// rompería el HTML, porque su valor real va DENTRO de un atributo o no se
-// imprime con t() en la plantilla. Esas se editan aparte, en el panel de
-// "textos ocultos" (panelCamposOcultos).
+// Claves que el editor visual NO resalta ni deja tocar en la página —
+// aunque sí se editan, todas, desde el panel completo de /admin (el botón
+// "Editar solo los textos" de la barra lleva justo ahí):
 //
-// No basta con mirar el nombre de la clave (`img-alt`, `button-aria-label`:
-// la convención de scripts/extraer-contenido.js): claves escritas a mano
-// para cosas más nuevas (`comun.idioma.etiqueta`, `index.hero.reproducir`)
-// también son atributos y no siguen esa convención. Por eso, igual que
-// lib/sanitizar.js con `| safe`, se lee de las PROPIAS plantillas qué
-// claves son el valor completo de un atributo (`attr="{{ t('clave') }}"`):
-// así, si mañana se escribe una clave nueva de este tipo, se detecta sola.
+//  - Atributos (alt, title, aria-label...) o metadatos (<head>): envolverlas
+//    en un <span> rompería el HTML, porque su valor real va DENTRO de un
+//    atributo o no se imprime con t() en el <body>.
+//  - Menús y pie de página (todo lo que vive bajo la clave "comun."): se
+//    editan con cuidado y con código, no haciendo clic sobre la página —
+//    un texto de menú más largo de la cuenta rompe el diseño del nav.
+//  - Enlaces y botones (<a>, <button>), en cualquier página: son para
+//    navegar o hacer algo (ir a otra página, abrir WhatsApp, añadir al
+//    carrito), no contenido para leer. Si se resaltaran, cada clic para
+//    pasar de una página a otra abriría el cuadro de editar en vez de
+//    navegar — justo lo contrario de lo que pide un editor "sobre la
+//    página real".
+//
+// No basta con mirar el nombre de la clave para lo primero (`img-alt`,
+// `button-aria-label`: la convención de scripts/extraer-contenido.js):
+// claves escritas a mano para cosas más nuevas (`comun.idioma.etiqueta`,
+// `index.hero.reproducir`) también son atributos y no siguen esa
+// convención. Por eso, igual que lib/sanitizar.js con `| safe`, se lee de
+// las PROPIAS plantillas qué claves son el valor completo de un atributo
+// (`attr="{{ t('clave') }}"`): así, si mañana se escribe una clave nueva de
+// ese tipo, se detecta sola.
 const PATRON_ATRIBUTO = /-(alt|title|aria-label|placeholder)$/;
+const PATRON_NAVEGACION = /^(a|button)$/; // el último tramo de la clave, sin el -N
 function leerClavesDeAtributo() {
   const claves = new Set();
   const re = /=["']\{\{\s*t\(\s*['"]([^'"]+)['"]\s*\)(?:\s*\|\s*\w+)*\s*\}\}["']/g;
@@ -121,10 +134,12 @@ function leerClavesDeAtributo() {
 }
 const CLAVES_DE_ATRIBUTO = leerClavesDeAtributo();
 
-function esCampoOculto(clave) {
+function noEditarEnLaPagina(clave) {
   if (clave.indexOf('.meta.') !== -1) return true;
+  if (clave.indexOf('comun.') === 0) return true;
   if (CLAVES_DE_ATRIBUTO.has(clave)) return true;
   const ultimo = clave.split('.').pop().replace(/-\d+$/, '');
+  if (PATRON_NAVEGACION.test(ultimo)) return true;
   return PATRON_ATRIBUTO.test(ultimo); // red de seguridad adicional, por si el escaneo no viera algún caso
 }
 
@@ -145,7 +160,7 @@ function escaparHtml(s) {
 function envolverParaEdicion(t, tipoDe) {
   return function tEditor(clave) {
     const valor = t(clave);
-    if (esCampoOculto(clave)) return valor; // iría dentro de un atributo: sin <span>
+    if (noEditarEnLaPagina(clave)) return valor;
     const html = seSanitiza(clave, tipoDe(clave));
     const interior = html ? valor : escaparHtml(valor);
     const atributos = 'data-clave="' + escaparHtml(clave) + '"' +
@@ -155,33 +170,6 @@ function envolverParaEdicion(t, tipoDe) {
       '<span class="wm-editable" ' + atributos + '>' + interior + '</span>'
     );
   };
-}
-
-/* Las claves de atributos y de metadatos no se pueden resaltar sobre la
-   página, así que se listan aparte, agrupadas por sección, en el panel
-   desplegable "textos ocultos" de la barra del editor. */
-function panelCamposOcultos(clavePagina, t, tipoDe) {
-  const todo = contenido.todo();
-  const prefijo = clavePagina + '.';
-  const claves = Object.keys(todo).filter(function (k) {
-    return k.indexOf(prefijo) === 0 && esCampoOculto(k);
-  });
-  if (claves.length === 0) return new nunjucks.runtime.SafeString('');
-  const filas = claves.map(function (clave) {
-    const entrada = todo[clave];
-    const valor = t(clave);
-    return '<div class="wm-oculto-campo">' +
-      '<label>' + escaparHtml(etiquetas.seccionLegible(entrada.seccion)) + ' · ' +
-        escaparHtml(etiquetas.campoLegible(clave)) + '</label>' +
-      '<textarea data-clave="' + escaparHtml(clave) + '" data-tipo="' + (tipoDe(clave) === 'html' ? 'html' : 'texto') + '" rows="2">' +
-        escaparHtml(valor) + '</textarea>' +
-      '<div class="wm-fila-botones">' +
-        '<button type="button" class="wm-guardar-campo">Guardar</button>' +
-        '<span class="wm-estado"></span>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-  return new nunjucks.runtime.SafeString(filas);
 }
 
 /* Marca cada <img> editable con su ruta canónica (assets/roques-g1.webp),
@@ -292,10 +280,7 @@ function render(clave, idioma, opciones) {
     version_css: VERSION_CSS,
     version_shop: VERSION_SHOP
   });
-  if (modoEdicion) {
-    ctx.t = envolverParaEdicion(t, tipoDe);
-    ctx.panelOculto = panelCamposOcultos(clave, t, tipoDe);
-  }
+  if (modoEdicion) ctx.t = envolverParaEdicion(t, tipoDe);
   ctx.cuerpo = env.render('paginas/' + clave + '.njk', ctx);
   let htmlCrudo = env.render('base.njk', ctx);
   // Antes de que medios.aplicar() sustituya las fotos ya cambiadas: ver el
