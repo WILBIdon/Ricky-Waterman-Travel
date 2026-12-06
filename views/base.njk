@@ -22,14 +22,20 @@
 {% if robots %}  <meta name="robots" content="{{ robots }}">
 {% endif %}{% if canonical %}  <link rel="canonical" href="{{ canonical }}">
 {% for h in hreflang %}  <link rel="alternate" hreflang="{{ h.codigo }}" href="{{ h.href }}">
-{% endfor %}{% endif %}
+{% endfor %}{% endif %}{#  Con sesión del editor, este script se salta entero (return; más abajo):
+    si Ricky guardó alguna vez una preferencia de idioma navegando como
+    visitante normal, lo rebotaba de vuelta a ESE idioma justo después de
+    cambiarlo con los botones de la barra del editor — los botones
+    "parecían no hacer nada". Es un comentario de plantilla (se quita del
+    HTML) para no tocar ni un byte del comentario de JS de abajo, que sí
+    sale a producción tal cual siempre salió. #}
   <script>
     /* Idioma por defecto: si el visitante ya eligió uno (con una bandera o con el
        aviso), la web se abre en ese idioma. Solo en el navegador y solo con una
        elección guardada: los buscadores no tienen ninguna y siguen viendo cada
        página en su idioma. */
     (function () {
-      try {
+      {% if modoAdmin %}return;{% endif %}try {
         var pref = localStorage.getItem('idioma-pref');
         var actual = (document.documentElement.lang || '').slice(0, 2);
         if (!/^(es|de|en)$/.test(pref || '') || pref === actual) return;
