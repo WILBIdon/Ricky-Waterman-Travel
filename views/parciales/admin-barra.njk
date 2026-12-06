@@ -126,6 +126,33 @@
     font-size: 11px; font-weight: 700; cursor: pointer;
   }
   .wm-estado { font-size: 11px; }
+
+  /* Las fotos se resaltan distinto que el texto (dorado, no turquesa): de
+     un vistazo se nota que es otro tipo de cosa, y que se edita distinto. */
+  .wm-foto { outline: 2px dashed rgba(255,184,77,.7); outline-offset: 3px; cursor: pointer; }
+  .wm-foto:hover { outline: 3px solid var(--mango, #ffb84d); }
+
+  #wm-popover-foto {
+    position: fixed; z-index: 100000; background: white; color: #14304d;
+    border-radius: 12px; box-shadow: 0 20px 45px -15px rgba(0,0,0,.45);
+    padding: 14px; width: min(380px, 92vw); display: none; font: 13px/1.5 'Inter', sans-serif;
+    bottom: 185px; left: 50%; transform: translateX(-50%); max-height: 70vh; overflow-y: auto;
+  }
+  #wm-popover-foto.wm-abierto { display: block; }
+  #wm-popover-foto .wm-campo-nombre { font-weight: 700; margin-bottom: 8px; color: #215a86; }
+  #wm-popover-foto img {
+    display: block; width: 100%; max-height: 200px; object-fit: contain;
+    border-radius: 8px; background: repeating-conic-gradient(#e8e2d6 0% 25%, #fff 0% 50%) 50% / 18px 18px;
+    margin-bottom: 10px;
+  }
+  #wm-popover-foto .wm-botones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  #wm-popover-foto button {
+    border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 13px;
+  }
+  .wm-cambiar-foto { background: #ff6b45; color: white; }
+  .wm-restaurar-foto { background: #f4ead9; color: #14304d; }
+  .wm-cancelar-foto { background: #f4ead9; color: #14304d; }
+  #wm-popover-foto .wm-estado-foto { font-size: 12px; margin-top: 6px; min-height: 14px; }
   {% endif %}
 </style>
 
@@ -175,6 +202,18 @@
     <div class="wm-estado-popover"></div>
   </div>
 
+  <div id="wm-popover-foto">
+    <div class="wm-campo-nombre"></div>
+    <img alt="">
+    <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+    <div class="wm-botones">
+      <button type="button" class="wm-cancelar-foto">Cerrar</button>
+      <button type="button" class="wm-restaurar-foto">Restaurar original</button>
+      <button type="button" class="wm-cambiar-foto">Cambiar foto</button>
+    </div>
+    <div class="wm-estado-foto"></div>
+  </div>
+
   {% if panelOculto %}
     <details id="wm-oculto">
       <summary>👁️ Textos ocultos de esta página (alt, SEO...)</summary>
@@ -183,5 +222,5 @@
   {% endif %}
 
   <script>window.WM_IDIOMA = {{ idioma | dump | safe }};</script>
-  <script src="assets/js/admin-editor.js?v=2"></script>
+  <script src="assets/js/admin-editor.js?v=3"></script>
 {% endif %}

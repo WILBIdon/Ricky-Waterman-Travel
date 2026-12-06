@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Recortar foto</title>
+  <!--
+    Puente para que el editor visual de la web pública use el MISMO
+    recorte.js del panel, sin duplicar ni su CSS ni su lógica: esta página
+    se abre en un <iframe> desde assets/js/admin-editor.js, porque
+    admin/app.css tiene reglas sin acotar (body, h1-h3, *) que romperían el
+    diseño de la web real si se cargaran ahí directo. Aislada en su propio
+    documento, no hay ese riesgo.
+
+    Necesita frame-ancestors 'self' en la Content-Security-Policy de esta
+    ruta en particular (ver lib/admin.js) — el resto del panel sigue con
+    'none', por seguridad: esta es la única página pensada para enmarcarse.
+  -->
+  <link rel="stylesheet" href="app.css">
+  <style>html, body { height: 100%; margin: 0; background: transparent; }</style>
+</head>
+<body>
+  <script src="recorte.js"></script>
+  <script src="recorte-embebido.js"></script>
+</body>
+</html>

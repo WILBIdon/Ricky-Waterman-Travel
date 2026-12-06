@@ -184,6 +184,40 @@ function panelCamposOcultos(clavePagina, t, tipoDe) {
   return new nunjucks.runtime.SafeString(filas);
 }
 
+/* Marca cada <img> editable con su ruta canónica (assets/roques-g1.webp),
+   para que el editor visual sepa qué foto es al hacer clic sobre ella —
+   igual que lib/medios.js ya sabe, desde el mismo inventario (leído de las
+   propias plantillas, no de una lista a mano).
+
+   Tiene que correr ANTES de medios.aplicar(): ese paso sustituye el src por
+   la URL de Storage si Ricky ya cambió esa foto, y en ese punto ya no se
+   puede recuperar la ruta original del repo con la que escribe/restaura la
+   API (PUT/DELETE /admin/api/medios?ruta=...). Por eso en render(), más
+   abajo, esto corre sobre el HTML TODAVÍA crudo.
+
+   La ruta se guarda codificada (encodeURIComponent: la barra desaparece)
+   para que la propia sustitución de medios.aplicar() —que busca
+   "assets/..." tal cual, entre comillas— no toque este atributo por error. */
+const RE_IMG = /<img\b[^>]*>/gi;
+const RE_SRC = /\bsrc\s*=\s*"([^"]*)"/i;
+const RE_RUTA_IMG = /^\/?(assets\/[A-Za-z0-9._()-]+\.(?:webp|png|jpe?g|gif|avif))$/i;
+
+function anotarFotos(html) {
+  const rutasValidas = new Set(medios.inventario().map(function (f) { return f.ruta; }));
+  return html.replace(RE_IMG, function (etiqueta) {
+    const mSrc = RE_SRC.exec(etiqueta);
+    const mRuta = mSrc && RE_RUTA_IMG.exec(mSrc[1]);
+    if (!mRuta || !rutasValidas.has(mRuta[1])) return etiqueta; // no es una foto editable (ícono, svg...)
+
+    const atributo = ' data-foto-ruta="' + encodeURIComponent(mRuta[1]) + '"';
+    const mClase = /\bclass\s*=\s*"([^"]*)"/i.exec(etiqueta);
+    let resultado = mClase
+      ? etiqueta.replace(mClase[0], 'class="' + mClase[1] + ' wm-foto"')
+      : etiqueta.replace(/^<img\b/i, '<img class="wm-foto"');
+    return resultado.replace(/\/?>$/, atributo + '$&');
+  });
+}
+
 /* Se renderiza en dos pasos: primero el cuerpo de la página, después la base
    con ese cuerpo ya resuelto. Hace falta porque base.njk inserta el cuerpo con
    `| safe`, y nunjucks no vuelve a procesar una cadena insertada: si el cuerpo
@@ -263,9 +297,13 @@ function render(clave, idioma, opciones) {
     ctx.panelOculto = panelCamposOcultos(clave, t, tipoDe);
   }
   ctx.cuerpo = env.render('paginas/' + clave + '.njk', ctx);
+  let htmlCrudo = env.render('base.njk', ctx);
+  // Antes de que medios.aplicar() sustituya las fotos ya cambiadas: ver el
+  // comentario de anotarFotos() sobre por qué el orden importa aquí.
+  if (modoEdicion) htmlCrudo = anotarFotos(htmlCrudo);
   // Las fotos que Ricky cambió en el panel se sustituyen aquí, en el HTML ya
   // hecho: las plantillas y el diseño no se tocan (ver lib/medios.js).
-  let html = medios.aplicar(env.render('base.njk', ctx));
+  let html = medios.aplicar(htmlCrudo);
   // La imagen al compartir en redes tiene que ser una dirección completa. Va después
   // de aplicar las fotos cambiadas, que la reconocen mientras sea relativa.
   if (origen) {

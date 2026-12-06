@@ -108,6 +108,12 @@ function servir(clave, idioma) {
             const sesion = panel.activo ? panel.sesionDe(req) : null;
             if (sesion) {
                 res.set('Cache-Control', 'private, no-store');
+                // El editor visual de fotos abre admin/recorte-embebido.html en un
+                // <iframe> (mismo origen) para reusar recorte.js tal cual, sin
+                // duplicar su CSS. La política pública prohíbe iframes
+                // (frame-src 'none', ver lib/seguridad.js); se relaja a 'self'
+                // SOLO en esta respuesta, que ya es personal (no se comparte).
+                res.set('Content-Security-Policy', seguridad.politicaCsp(req.secure).replace("frame-src 'none'", "frame-src 'self'"));
             } else {
                 // Siempre se revalida (ETag), pero sin volver a descargarla si no cambió.
                 res.set('Cache-Control', 'public, max-age=0, must-revalidate');
