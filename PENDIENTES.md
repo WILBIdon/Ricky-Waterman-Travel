@@ -29,8 +29,6 @@ Ordenado por importancia. Lo que dice **Tú** lo tiene que hacer el dueño; lo q
 
 ## 4. Mejoras posibles (Código, cuando quieras)
 
-- **Mover todas las fotos originales a Supabase Storage y retirar `uploads/`** (7 MB sin uso, ya no se sirven).
-- Dar a las fotos de `uploads/` y `assets/` un nombre sin tildes ni espacios si alguna vez se suben más.
 - **CSP más estricta:** hoy la web pública permite scripts y estilos «en línea» porque el menú, el selector de idioma y la tienda los usan. Se puede pasar a nonces moviendo esos scripts a archivos; no es urgente porque ya se bloquean terceros, marcos y formularios ajenos.
 - **Avisar por correo** si falla el respaldo automático (hoy el aviso solo se ve en el panel).
 - **Fotos del respaldo en la copia automática:** si algún día las fotos cambiadas pasan de ~45 MB, la copia de la nube dejará las fotos fuera y avisará; la descarga completa desde el panel seguirá llevándolas.
@@ -55,3 +53,5 @@ La tripulación en el menú · traducción automática en el panel · móvil (to
 - Todas las suites existentes siguen en verde tras estos cambios: `probar-idiomas.js` (3497), `probar-seo.js` (916), `probar-seguridad.js` (213).
 
 **Margarita y Coche separados en Tours y Destinos (2026-12-29):** ya no comparten tarjeta. Cada uno tiene su propia foto, titular, descripción, 3 etiquetas, precio y botón "Descubre…", igual que Choroní y Los Roques. Coche usa la foto de kitesurf que ya estaba preparada en `assets/dest-coche.webp` (antes solo se veía al pasar el mouse sobre la tarjeta compartida). Los textos de precio para los datos estructurados (JSON-LD) en `lib/seo.js` se actualizaron a las claves nuevas. Sigue pendiente la foto real de la Casa en Choroní (distinto punto, arriba).
+
+**Limpieza de archivos (2026-12-29):** se quitó `uploads/` del repositorio (6 fotos originales, 6,9 MB, ninguna se servía ya). Siguen recuperables del historial de git si algún día hacen falta. El único nombre de archivo con espacio que quedaba (`chorini new.jpeg`) se corrigió antes de borrarlo; `assets/` ya estaba limpio de tildes y espacios.
