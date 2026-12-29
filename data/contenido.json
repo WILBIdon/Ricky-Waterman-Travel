@@ -4445,9 +4445,9 @@
     "seccion": "destinos · Los Roques"
   },
   "destinos.roques.precio-nota": {
-    "es": "10 días",
-    "de": "10 Tage",
-    "en": "10 days",
+    "es": "10 días · por persona · vuelo no incluido",
+    "de": "10 Tage · pro Person · Flug nicht inklusive",
+    "en": "10 days · per person · flight not included",
     "tipo": "texto",
     "seccion": "destinos · Los Roques"
   },

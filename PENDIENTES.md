@@ -17,7 +17,7 @@ Ordenado por importancia. Lo que dice **Tú** lo tiene que hacer el dueño; lo q
 
 - **Legal (Austria/UE):** Impressum, política de privacidad y consentimiento del boletín. Es obligatorio para una web que vende a Europa y no lo puedo redactar yo con validez legal: lo tiene que revisar un abogado o un servicio especializado.
 - **Revisión de alemán e inglés por una persona nativa.** Están hechos con IA (los de panel, además, se marcan «por revisar»). Para vender a Europa, un nativo debería leer al menos Inicio, Tours y Destinos y la tienda.
-- **Precios:** Los Roques US$ 6.900 (¿por persona?, ¿con vuelo?); precios reales de las camisas (hoy son de muestra, €29/€32); revisar el tipo de cambio US$/€.
+- **Precios de las camisas:** siguen siendo de muestra (€29/€32). Avísame cuando tengas los reales y los actualizo. (Los Roques ya se aclaró: US$ 6.900 por persona, vuelo no incluido — a diferencia de Choroní/Margarita/Coche, que sí lo incluyen.)
 - **Plan de Supabase:** el plan gratuito **se pausa tras ~1 semana sin actividad** y entonces la web cae a los textos del repositorio y el panel no deja editar. Opciones: plan de pago (unos US$ 25/mes) o una visita periódica automática.
 
 ## 3. Contenido que falta (Tú)
