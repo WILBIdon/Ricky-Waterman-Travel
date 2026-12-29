@@ -1,56 +1,56 @@
 {
   "destino-choroni.meta.titulo": {
     "es": "Choroní — Selva, Cacao y Tambores | Waterman Experience Tour",
-    "de": "Choroní Reise: Regenwald, Kakao & Strände | Waterman Experience Tour",
+    "de": "Choroní Urlaub: Regenwald, Kakao & Strände | Waterman Experience Tour",
     "en": "Choroní Venezuela: Rainforest, Cacao & Beaches | Waterman Experience Tour",
     "tipo": "texto",
     "seccion": "destino-choroni · Metadatos (SEO)"
   },
   "destino-choroni.meta.descripcion": {
     "es": "Descubre Choroní: pueblo colonial, selva tropical del Parque Henri Pittier, tours de cacao, cultura afrocaribeña y surf en el Caribe venezolano.",
-    "de": "Choroní erleben: Kolonialdorf, Regenwald im Henri-Pittier-Nationalpark, Kakao-Touren nach Chuao und afrokaribische Trommeln. 7 Nächte ab ca. € 2.590.",
+    "de": "Abenteuerurlaub in Choroní: Kolonialdorf, Regenwald im Henri-Pittier-Nationalpark, Kakao-Touren nach Chuao, karibische Strände. 7 Nächte ab ca. € 2.590.",
     "en": "Experience Choroní: colonial village, Henri Pittier National Park rainforest, cacao tours to Chuao and Afro-Caribbean drums. 7 nights from about €2,590.",
     "tipo": "texto",
     "seccion": "destino-choroni · Metadatos (SEO)"
   },
   "destino-coche.meta.titulo": {
     "es": "Isla de Coche — Kitesurf y Calma Total | Waterman Experience Tour",
-    "de": "Isla de Coche: Kitesurfen & Wingfoil | Waterman Experience Tour",
+    "de": "Isla de Coche Urlaub: Kitesurfen & Wingfoil | Waterman Experience Tour",
     "en": "Isla de Coche: Kitesurfing & Wingfoil | Waterman Experience Tour",
     "tipo": "texto",
     "seccion": "destino-coche · Metadatos (SEO)"
   },
   "destino-coche.meta.descripcion": {
     "es": "Descubre Isla de Coche: kitesurf de clase mundial, aguas cristalinas, vientos constantes, paddle safari, windsurf, wingfoil y la calma total del Caribe venezolano.",
-    "de": "Isla de Coche: Kitesurfen, Hobie Cat und Wingfoil bei beständigem Wind, weiße Strände, Angeln mit Fischern vor Ort. 7 Nächte ab ca. € 2.760, Flüge inklusive.",
+    "de": "Wassersporturlaub auf Isla de Coche: Kitesurfen, Hobie Cat, Wingfoil bei beständigem Wind, weiße Traumstrände. 7 Nächte ab ca. € 2.760, Flüge inklusive.",
     "en": "Isla de Coche: kitesurfing, Hobie Cat and wingfoil in steady wind, white-sand beaches, fishing with local fishermen. 7 nights from about €2,760, flights included.",
     "tipo": "texto",
     "seccion": "destino-coche · Metadatos (SEO)"
   },
   "destino-margarita.meta.titulo": {
     "es": "Isla de Margarita — La Perla del Caribe | Waterman Experience Tour",
-    "de": "Isla de Margarita: Windsurfen am El Yaque | Waterman Experience Tour",
+    "de": "Margarita Strandurlaub: Windsurfen am El Yaque | Waterman Experience Tour",
     "en": "Isla de Margarita: El Yaque Windsurfing | Waterman Experience Tour",
     "tipo": "texto",
     "seccion": "destino-margarita · Metadatos (SEO)"
   },
   "destino-margarita.meta.descripcion": {
     "es": "Descubre Margarita: windsurf en Playa El Yaque, surf en Parguito, playas infinitas, vida nocturna y la energía inigualable de la Perla del Caribe venezolano.",
-    "de": "Isla de Margarita: Windsurfen an der Playa El Yaque, Surfen in Parguito, endlose Strände. 7 Nächte ab ca. € 2.580, Flüge inklusive.",
+    "de": "Traumurlaub auf Isla de Margarita: Sonne, endlose Strände, Windsurfen an der Playa El Yaque, Surfen in Parguito. 7 Nächte ab ca. € 2.580, Flüge inklusive.",
     "en": "Isla de Margarita: windsurfing at Playa El Yaque, surfing at Parguito, endless beaches. 7 nights from about €2,580, flights included.",
     "tipo": "texto",
     "seccion": "destino-margarita · Metadatos (SEO)"
   },
   "destino-roques.meta.titulo": {
     "es": "Los Roques — Experiencia de 10 Días | Waterman Experience Tour",
-    "de": "Los Roques Reise: 10 Tage Kitesurfen | Waterman Experience Tour",
+    "de": "Los Roques Urlaub: 10 Tage Kitesurfen | Waterman Experience Tour",
     "en": "Los Roques Trip: 10-Day Kitesurf Escape | Waterman Experience Tour",
     "tipo": "texto",
     "seccion": "destino-roques · Metadatos (SEO)"
   },
   "destino-roques.meta.descripcion": {
     "es": "Experiencia de 10 días en Los Roques: Europa → Los Roques → Europa, salidas todo el año. Aguas planas, alisios de 18 a 25 nudos, kitesurf, windsurf, wingfoil y buceo.",
-    "de": "10 Tage Los Roques ab Europa: flaches Wasser, 18–25 Knoten Passatwind, Kitesurfen, Windsurfen, Wingfoil, Tauchen. Abreise ganzjährig, 10–15 Personen.",
+    "de": "Traumurlaub in Los Roques: flaches türkisfarbenes Wasser, 18–25 Knoten Passatwind, Kitesurfen, Windsurfen, Wingfoil, Tauchen. Ganzjährig, 10–15 Personen.",
     "en": "10 days in Los Roques from Europe: flat water, 18–25 knot trade winds, kitesurfing, windsurfing, wingfoil, diving. Departures all year, groups of 10 to 15.",
     "tipo": "texto",
     "seccion": "destino-roques · Metadatos (SEO)"
@@ -71,14 +71,14 @@
   },
   "index.meta.titulo": {
     "es": "Recarga tu energía en el Caribe — Waterman Experience Tour",
-    "de": "Karibik im Winter: 15 Tage Venezuela Reise | Waterman Experience Tour",
+    "de": "Karibik-Urlaub im Winter: 15 Tage Venezuela | Waterman Experience Tour",
     "en": "Caribbean Winter Escape: 15-Day Venezuela Tour | Waterman Experience Tour",
     "tipo": "texto",
     "seccion": "index · Metadatos (SEO)"
   },
   "index.meta.descripcion": {
     "es": "15 días en el Caribe venezolano: Choroní, Margarita e Isla de Coche. Kitesurf, windsurf, cultura y naturaleza en un viaje que te cambia.",
-    "de": "Dem Winter entfliehen: 15 Tage Venezuela mit Flügen – Choroní, Margarita, Isla de Coche. Kitesurfen, Windsurfen, Kultur, Strand. Ab ca. € 4.050 pro Person.",
+    "de": "Dem Winter entfliehen: Traumurlaub in der Karibik, 15 Tage Venezuela mit Flügen – Sonne, Strand, Kitesurfen, Windsurfen, Kultur. Ab ca. € 4.050 pro Person.",
     "en": "Escape the winter: 15 days in the Venezuelan Caribbean, flights included – Choroní, Margarita, Isla de Coche. Kitesurfing, windsurfing, culture. From about €4,050.",
     "tipo": "texto",
     "seccion": "index · Metadatos (SEO)"
@@ -2045,7 +2045,7 @@
   },
   "index.hero.h1": {
     "es": "Bienvenidos a<br><span>Waterman Experience Tour</span>",
-    "de": "Willkommen bei<br><span>Waterman Experience Tour</span>",
+    "de": "Dein Karibik-Traumurlaub<br><span>Waterman Experience Tour</span>",
     "en": "Welcome to<br><span>Waterman Experience Tour</span>",
     "tipo": "html",
     "seccion": "index · HERO"
@@ -3837,14 +3837,14 @@
   },
   "destinos.meta.titulo": {
     "es": "Tours y Destinos: tres caras de Venezuela | Waterman Experience Tour",
-    "de": "Venezuela Reisen: 15-Tage-Tour & Reiseziele | Waterman Experience Tour",
+    "de": "Venezuela Urlaub: 15-Tage-Tour & Reiseziele | Waterman Experience Tour",
     "en": "Venezuela Tours: 15-Day Caribbean Adventure | Waterman Experience Tour",
     "tipo": "texto",
     "seccion": "destinos · Metadatos (SEO)"
   },
   "destinos.meta.descripcion": {
     "es": "Tour de 15 días por Choroní, Margarita e Isla de Coche con vuelos incluidos, y viajes a Caracas, Choroní, Margarita, Coche y Los Roques.",
-    "de": "15-Tage-Tour durch Choroní, Margarita und die Isla de Coche mit Flügen – dazu Reiseziele wie Caracas, Los Roques und bald auch Canaima. Reisen ab ca. € 2.580 pro Person.",
+    "de": "Traumurlaub in der Karibik: 15-Tage-Tour durch Choroní, Margarita und Isla de Coche – Sonne, Strand, Wassersport, Abenteuer. Ab ca. € 2.580 pro Person.",
     "en": "15-day tour through Choroní, Margarita and Isla de Coche with flights – plus destinations like Caracas, Los Roques and, soon, Canaima. Trips from about €2,580.",
     "tipo": "texto",
     "seccion": "destinos · Metadatos (SEO)"
