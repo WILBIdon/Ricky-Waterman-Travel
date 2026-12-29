@@ -151,7 +151,9 @@ body::before {
 /* ---------- GLOBAL BUTTON STYLES ---------- */
 .nav-cta, .cta-btn, .dest-link, .btn-coral, button[type="submit"] {
   background: var(--coral) !important;
-  color: #fff !important;
+  /* Texto blanco sobre este naranja da 2.82:1 (falla WCAG AA, que pide 4.5:1).
+     El ink de marca sobre el mismo naranja da 4.77:1. */
+  color: var(--ink) !important;
   text-decoration: none !important;
 }
 .nav-cta:hover, .cta-btn:hover, .dest-link:hover, .btn-coral:hover, button[type="submit"]:hover {
@@ -997,7 +999,7 @@ footer {
   opacity: 0.65;
   max-width: 320px;
 }
-.footer-col h4 {
+.footer-col h3 {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.88rem;
@@ -1036,7 +1038,8 @@ footer {
   justify-content: space-between;
   gap: 16px;
   font-size: 0.85rem;
-  opacity: 0.45;
+  /* 0.45 daba 3.47:1 sobre el fondo del pie (falla 4.5:1 de WCAG AA) */
+  opacity: 0.65;
 }
 
 /* ---------- WHATSAPP FLOAT ---------- */
@@ -1632,7 +1635,7 @@ footer {
   justify-content: flex-end;
   padding: 20px;
 }
-.ricky-gallery-overlay h4 {
+.ricky-gallery-overlay h3 {
   color: var(--paper);
   font-size: 1.15rem;
   font-weight: 700;
@@ -1750,7 +1753,8 @@ footer {
   max-width: 640px;
   margin: 0 auto 56px;
 }
-.shop-head .dest-kicker { color: var(--coral); }
+/* var(--coral) puro da 2.36:1 sobre el fondo arena de esta cabecera (falla 4.5:1) */
+.shop-head .dest-kicker { color: #b83a16; }
 .shop-head h2 {
   font-size: clamp(1.75rem, 4vw, 2.8rem);
   margin: 16px 0;
@@ -1818,7 +1822,8 @@ footer {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--coral);
+  /* var(--coral) puro da 2.82:1 sobre blanco (falla el 3:1 de WCAG AA para texto grande) */
+  color: #d9491f;
   margin-bottom: 18px;
 }
 .shirt-opt-label {
@@ -1826,7 +1831,8 @@ footer {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1.2px;
-  color: #8a8a8a;
+  /* #8a8a8a daba 3.45:1 sobre blanco (falla el 4.5:1 de WCAG AA) */
+  color: #6b6b6b;
   margin-bottom: 8px;
   display: block;
 }
@@ -1872,7 +1878,9 @@ footer {
   gap: 9px;
   width: 100%;
   background: #25D366;
-  color: #fff;
+  /* Blanco sobre este verde da 1.98:1 (falla el 4.5:1 de WCAG AA); el ink de
+     marca sobre el mismo verde da 6.79:1 */
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 700;
@@ -1882,7 +1890,7 @@ footer {
   cursor: pointer;
   transition: background 0.25s, transform 0.25s;
 }
-.shirt-btn:hover { background: #1da851; transform: translateY(-2px); }
+.shirt-btn:hover { background: #2ee077; transform: translateY(-2px); }
 .shop-foot {
   max-width: 680px;
   margin: 50px auto 0;
@@ -2251,7 +2259,7 @@ footer {
 }
 .lang-banner[hidden], .lang-banner-msg[hidden] { display: none; }
 .lang-banner-msg { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 22px; font-size: 0.92rem; }
-.lang-banner-msg a { display: inline-flex; align-items: center; gap: 8px; background: var(--coral); color: #fff; font-weight: 700; padding: 8px 18px 8px 12px; border-radius: 999px; white-space: nowrap; }
+.lang-banner-msg a { display: inline-flex; align-items: center; gap: 8px; background: var(--coral); color: var(--ink); font-weight: 700; padding: 8px 18px 8px 12px; border-radius: 999px; white-space: nowrap; }
 .lang-banner-msg .bandera { width: 20px; height: 20px; flex: none; }
 .lang-banner-no { background: none; border: 0; color: var(--ice); font: inherit; font-size: 0.88rem; cursor: pointer; padding: 8px 10px; opacity: 0.8; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .lang-banner-no:hover { opacity: 1; }

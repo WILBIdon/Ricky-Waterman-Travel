@@ -3,7 +3,7 @@
   fuera de la portada; el resaltado lo decide `pagina`.
 #}
 {% from "parciales/banderas.njk" import banderas %}
-<div id="mobile-menu" class="mobile-menu-overlay" onclick="closeMobileMenu(event)">
+<nav id="mobile-menu" class="mobile-menu-overlay" onclick="closeMobileMenu(event)" aria-label="{{ t('comun.nav.button-aria-label') }}">
     <div class="mobile-menu-panel" onclick="event.stopPropagation()">
       <button class="mobile-menu-close" onclick="toggleMobileMenu()" aria-label="{{ t('comun.idioma.cerrar') }}">
         <i class="fa-solid fa-xmark"></i>
@@ -26,4 +26,4 @@
       </div>
       <a href="https://wa.me/{{ whatsapp }}?text={{ wa_mensaje }}" target="_blank" class="btn-coral" style="text-align:center;margin-top:12px;">{{ t('comun.menu-movil.a-13') }}</a>
     </div>
-  </div>
+  </nav>

@@ -26,7 +26,7 @@ Ordenado por importancia. Lo que dice **Tú** lo tiene que hacer el dueño; lo q
 - Día 3 del tour (plan B): la frase sobre navegar/surfear del documento original es ambigua; se publicó corregida de ortografía.
 - Margarita y Coche comparten tarjeta en Tours y Destinos: se puede separar en dos.
 - Color «arena» de fondo: no hubo respuesta.
-- **Vídeos de la tripulación:** las 3 tarjetas (Ricky, Pedro, Carlos) cargan el mismo vídeo de relleno (`hero-video.mp4`, 6 MB, tres veces). Cuando haya fotos o vídeos propios de cada persona, cambiarlos; mientras tanto la página pesa de más en el móvil.
+- **Vídeos de la tripulación:** las 3 tarjetas (Ricky, Pedro, Carlos) siguen cargando el mismo vídeo de relleno, tres veces. Ya se cambió a la versión ligera (`hero-video-movil.mp4`, 1,8 MB en vez de 6 MB: 18 MB → 5,6 MB en esa página), pero sigue siendo el mismo vídeo repetido. Cuando haya fotos o vídeos propios de cada persona, cambiarlos.
 
 ## 4. Mejoras posibles (Código, cuando quieras)
 
@@ -46,3 +46,11 @@ Ordenado por importancia. Lo que dice **Tú** lo tiene que hacer el dueño; lo q
 ## 6. Cosas que ya están hechas (para no repetirlas)
 
 La tripulación en el menú · traducción automática en el panel · móvil (toques de 44 px, letra mínima de 14 px) · SEO/GEO y velocidad · seguridad (cabeceras, fallo de lectura de archivos corregido, CMS antiguo fuera) · respaldo automático y descarga · restaurar con simulación. Detalle en `AVANCES.md` y `RESPALDO.md`.
+
+**Auditoría de accesibilidad (2026-12-29, con `axe-core` sobre las 11 páginas × 3 idiomas, móvil y escritorio — 0 violaciones tras el arreglo):**
+- Contraste insuficiente (fallaba WCAG AA) en: el botón "Reservar"/CTA naranja de todo el sitio (2.82:1 → 4.77:1), el botón "Pedir por WhatsApp" de la tienda (1.98:1 → 6.79:1), el precio de las camisas, las etiquetas Talla/Color, el aviso "¿Verlo en inglés/alemán?" y el texto del pie de página. Corregido cambiando el color de texto, no el color de marca.
+- Orden de encabezados roto (saltaba de h2 a h4) en el pie de página y en la galería de fotos de Ricky: ahora h3.
+- El logo repetía su texto dos veces para quien usa lector de pantalla (una vez como `alt`, otra como texto visible): ahora el texto visible se marca `aria-hidden`.
+- El menú móvil y el botón flotante de WhatsApp quedaban fuera de cualquier región de navegación para lectores de pantalla: ahora están contenidos en `<nav>`/`<aside>`.
+- Vídeos de la tripulación a la versión ligera (ver más arriba).
+- Todas las suites existentes siguen en verde tras estos cambios: `probar-idiomas.js` (3497), `probar-seo.js` (916), `probar-seguridad.js` (213).
