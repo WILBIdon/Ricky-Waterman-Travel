@@ -3899,9 +3899,9 @@
     "seccion": "destinos · Tour de 15 días"
   },
   "destinos.tour.h2": {
-    "es": "<span style=\"color:var(--coral)\">Tour aventura intensa:</span><br>tres destinos en el Caribe venezolano",
-    "de": "<span style=\"color:var(--coral)\">Intensive Abenteuertour:</span><br>drei Reiseziele in der venezolanischen Karibik",
-    "en": "<span style=\"color:var(--coral)\">Intense adventure tour:</span><br>three destinations in the Venezuelan Caribbean",
+    "es": "<span style=\"color:#b83a16\">Tour aventura intensa:</span><br>tres destinos en el Caribe venezolano",
+    "de": "<span style=\"color:#b83a16\">Intensive Abenteuertour:</span><br>drei Reiseziele in der venezolanischen Karibik",
+    "en": "<span style=\"color:#b83a16\">Intense adventure tour:</span><br>three destinations in the Venezuelan Caribbean",
     "tipo": "html",
     "seccion": "destinos · Tour de 15 días"
   },
