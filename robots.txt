@@ -73,5 +73,14 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
+# xAI (Grok): sin documentación oficial de xAI sobre el nombre de su rastreador;
+# estos son los nombres que reportan terceros a partir de tráfico observado.
+# Ya estaban permitidos por la regla "User-agent: *" de arriba; esto solo lo deja explícito.
+User-agent: xAI-SearchBot
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
 # Mapa del sitio y resumen para IA
 Sitemap: https://watermanexperiencetour.com/sitemap.xml
