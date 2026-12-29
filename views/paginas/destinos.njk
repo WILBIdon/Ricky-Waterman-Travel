@@ -223,30 +223,52 @@
         </div>
       </section>
 
-      <!-- Margarita y Coche -->
-      <section class="dest margarita reveal" id="islas">
+      <!-- Margarita -->
+      <section class="dest margarita reveal" id="margarita">
         <div class="dest-inner">
           <div class="dest-art reveal">
-            <img loading="lazy" decoding="async" src="assets/margarita-nueva-1200x675jpg.webp" data-hover="assets/dest-coche.webp" alt="{{ t('destinos.islas.img-alt') }}">
+            <img loading="lazy" decoding="async" src="assets/margarita-nueva-1200x675jpg.webp" alt="{{ t('destinos.margarita.img-alt') }}">
           </div>
           <div class="dest-text">
-            <span class="dest-kicker">{{ t('destinos.islas.span') }}</span>
-            <h2>{{ t('destinos.islas.h2') | safe }}</h2>
-            <p>{{ t('destinos.islas.p') }}</p>
+            <span class="dest-kicker">{{ t('destinos.margarita.span') }}</span>
+            <h2>{{ t('destinos.margarita.h2') | safe }}</h2>
+            <p>{{ t('destinos.margarita.p') }}</p>
             <div class="dest-tags">
-              <span>{{ t('destinos.islas.span-2') }}</span>
-              <span>{{ t('destinos.islas.span-3') }}</span>
-              <span>{{ t('destinos.islas.span-4') }}</span>
+              <span>{{ t('destinos.margarita.span-2') }}</span>
+              <span>{{ t('destinos.margarita.span-3') }}</span>
+              <span>{{ t('destinos.margarita.span-4') }}</span>
             </div>
-            <div class="dest-precio doble">
-              <div class="linea"><span class="usd">{{ t('destinos.islas.precio-margarita') }}</span><span class="eur">{{ t('destinos.islas.eur-margarita') }}</span></div>
-              <div class="linea"><span class="usd">{{ t('destinos.islas.precio-coche') }}</span><span class="eur">{{ t('destinos.islas.eur-coche') }}</span></div>
-              <span class="nota">{{ t('destinos.islas.precio-nota') }}</span>
+            <div class="dest-precio">
+              <span class="usd">{{ t('destinos.margarita.precio') }}</span>
+              <span class="eur">{{ t('destinos.margarita.precio-eur') }}</span>
+              <span class="nota">{{ t('destinos.margarita.precio-nota') }}</span>
             </div>
-            <div class="dest-links">
-              <a href="destino-margarita.html" class="dest-link">{{ t('destinos.islas.a') | safe }}</a>
-              <a href="destino-coche.html" class="dest-link">{{ t('destinos.islas.a-2') | safe }}</a>
+            <a href="destino-margarita.html" class="dest-link">{{ t('destinos.margarita.a') | safe }}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coche -->
+      <section class="dest coche reverse reveal" id="coche">
+        <div class="dest-inner">
+          <div class="dest-text">
+            <span class="dest-kicker">{{ t('destinos.coche.span') }}</span>
+            <h2>{{ t('destinos.coche.h2') | safe }}</h2>
+            <p>{{ t('destinos.coche.p') }}</p>
+            <div class="dest-tags">
+              <span>{{ t('destinos.coche.span-2') }}</span>
+              <span>{{ t('destinos.coche.span-3') }}</span>
+              <span>{{ t('destinos.coche.span-4') }}</span>
             </div>
+            <div class="dest-precio">
+              <span class="usd">{{ t('destinos.coche.precio') }}</span>
+              <span class="eur">{{ t('destinos.coche.precio-eur') }}</span>
+              <span class="nota">{{ t('destinos.coche.precio-nota') }}</span>
+            </div>
+            <a href="destino-coche.html" class="dest-link">{{ t('destinos.coche.a') | safe }}</a>
+          </div>
+          <div class="dest-art reveal">
+            <img loading="lazy" decoding="async" src="assets/dest-coche.webp" data-hover="assets/dest-coche-hover.webp" alt="{{ t('destinos.coche.img-alt') }}">
           </div>
         </div>
       </section>

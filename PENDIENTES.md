@@ -24,7 +24,6 @@ Ordenado por importancia. Lo que dice **Tú** lo tiene que hacer el dueño; lo q
 
 - Foto real de **Caracas** (hoy hay una ilustración provisional) y foto real de **la Casa** en Choroní (hoy es una playa).
 - Día 3 del tour (plan B): la frase sobre navegar/surfear del documento original es ambigua; se publicó corregida de ortografía.
-- Margarita y Coche comparten tarjeta en Tours y Destinos: se puede separar en dos.
 - Color «arena» de fondo: no hubo respuesta.
 - **Vídeos de la tripulación:** las 3 tarjetas (Ricky, Pedro, Carlos) siguen cargando el mismo vídeo de relleno, tres veces. Ya se cambió a la versión ligera (`hero-video-movil.mp4`, 1,8 MB en vez de 6 MB: 18 MB → 5,6 MB en esa página), pero sigue siendo el mismo vídeo repetido. Cuando haya fotos o vídeos propios de cada persona, cambiarlos.
 
@@ -54,3 +53,5 @@ La tripulación en el menú · traducción automática en el panel · móvil (to
 - El menú móvil y el botón flotante de WhatsApp quedaban fuera de cualquier región de navegación para lectores de pantalla: ahora están contenidos en `<nav>`/`<aside>`.
 - Vídeos de la tripulación a la versión ligera (ver más arriba).
 - Todas las suites existentes siguen en verde tras estos cambios: `probar-idiomas.js` (3497), `probar-seo.js` (916), `probar-seguridad.js` (213).
+
+**Margarita y Coche separados en Tours y Destinos (2026-12-29):** ya no comparten tarjeta. Cada uno tiene su propia foto, titular, descripción, 3 etiquetas, precio y botón "Descubre…", igual que Choroní y Los Roques. Coche usa la foto de kitesurf que ya estaba preparada en `assets/dest-coche.webp` (antes solo se veía al pasar el mouse sobre la tarjeta compartida). Los textos de precio para los datos estructurados (JSON-LD) en `lib/seo.js` se actualizaron a las claves nuevas. Sigue pendiente la foto real de la Casa en Choroní (distinto punto, arriba).

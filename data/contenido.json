@@ -4276,103 +4276,159 @@
     "tipo": "html",
     "seccion": "destinos · Choroní"
   },
-  "destinos.islas.img-alt": {
+  "destinos.margarita.img-alt": {
     "es": "Playas de la Isla de Margarita",
     "de": "Strände der Isla de Margarita",
     "en": "Beaches of Isla de Margarita",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.span": {
-    "es": "Margarita y Coche",
-    "de": "Margarita und Coche",
-    "en": "Margarita and Coche",
+  "destinos.margarita.span": {
+    "es": "Isla de Margarita",
+    "de": "Isla de Margarita",
+    "en": "Isla de Margarita",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.h2": {
-    "es": "El encanto<br>de las islas",
-    "de": "Der Zauber<br>der Inseln",
-    "en": "The charm<br>of the islands",
+  "destinos.margarita.h2": {
+    "es": "La perla<br>del Caribe",
+    "de": "Die Perle<br>der Karibik",
+    "en": "The pearl<br>of the Caribbean",
     "tipo": "html",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.p": {
-    "es": "Tu viaje continúa hacia la Perla del Caribe. Desde la vibrante Isla de Margarita hasta la paz absoluta de las arenas blancas de la Isla de Coche, te espera el descanso que mereces. Disfruta de atardeceres inolvidables, deportes acuáticos y la calidez de nuestra gente en el escenario costero más icónico del país.",
-    "de": "Deine Reise führt weiter zur Perle der Karibik. Von der pulsierenden Isla de Margarita bis zur absoluten Ruhe der weißen Strände der Isla de Coche wartet die Erholung, die du verdienst. Genieße unvergessliche Sonnenuntergänge, Wassersport und die Herzlichkeit unserer Menschen an der ikonischsten Küstenkulisse des Landes.",
-    "en": "Your trip continues to the Pearl of the Caribbean. From the vibrant Isla de Margarita to the absolute peace of the white sands of Isla de Coche, the rest you deserve awaits. Enjoy unforgettable sunsets, water sports and the warmth of our people in the most iconic coastal setting in the country.",
+  "destinos.margarita.p": {
+    "es": "Mejor conocida como la Perla del Caribe, la Isla de Margarita vibra de día y de noche. Windsurf en Playa El Yaque, playas interminables, vida nocturna y atardeceres épicos: la energía contagiosa que define al Caribe venezolano.",
+    "de": "Besser bekannt als die Perle der Karibik, pulsiert die Isla de Margarita Tag und Nacht. Windsurfen an der Playa El Yaque, endlose Strände, Nachtleben und epische Sonnenuntergänge: die ansteckende Energie, die die venezolanische Karibik ausmacht.",
+    "en": "Better known as the Pearl of the Caribbean, Isla de Margarita buzzes day and night. Windsurfing at Playa El Yaque, endless beaches, nightlife and epic sunsets: the contagious energy that defines the Venezuelan Caribbean.",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.span-2": {
-    "es": "Playas",
-    "de": "Strände",
-    "en": "Beaches",
+  "destinos.margarita.span-2": {
+    "es": "Playas infinitas",
+    "de": "Endlose Strände",
+    "en": "Endless beaches",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.span-3": {
-    "es": "Deportes acuáticos",
-    "de": "Wassersport",
-    "en": "Water sports",
+  "destinos.margarita.span-3": {
+    "es": "Vida nocturna",
+    "de": "Nachtleben",
+    "en": "Nightlife",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.span-4": {
-    "es": "Atardeceres",
-    "de": "Sonnenuntergänge",
-    "en": "Sunsets",
+  "destinos.margarita.span-4": {
+    "es": "Atardeceres épicos",
+    "de": "Epische Sonnenuntergänge",
+    "en": "Epic sunsets",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.precio-margarita": {
-    "es": "Margarita · US$2.790",
-    "de": "Margarita · US$ 2.790",
-    "en": "Margarita · US$2,790",
+  "destinos.margarita.precio": {
+    "es": "US$2.790",
+    "de": "US$ 2.790",
+    "en": "US$2,790",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.eur-margarita": {
+  "destinos.margarita.precio-eur": {
     "es": "≈ €2.580",
     "de": "≈ € 2.580",
     "en": "≈ €2,580",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.precio-coche": {
-    "es": "Coche · US$2.990",
-    "de": "Coche · US$ 2.990",
-    "en": "Coche · US$2,990",
+  "destinos.margarita.precio-nota": {
+    "es": "7 noches · por persona · vuelos incluidos · precio de lanzamiento",
+    "de": "7 Nächte · pro Person · Flüge inklusive · Einführungspreis",
+    "en": "7 nights · per person · flights included · launch price",
     "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.eur-coche": {
-    "es": "≈ €2.760",
-    "de": "≈ € 2.760",
-    "en": "≈ €2,760",
-    "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
-  },
-  "destinos.islas.precio-nota": {
-    "es": "7 noches cada una · por persona · vuelos incluidos · precio de lanzamiento",
-    "de": "Je 7 Nächte · pro Person · Flüge inklusive · Einführungspreis",
-    "en": "7 nights each · per person · flights included · launch price",
-    "tipo": "texto",
-    "seccion": "destinos · Margarita y Coche"
-  },
-  "destinos.islas.a": {
+  "destinos.margarita.a": {
     "es": "Descubre Margarita <i class=\"fa-solid fa-arrow-right\"></i>",
     "de": "Margarita entdecken <i class=\"fa-solid fa-arrow-right\"></i>",
     "en": "Discover Margarita <i class=\"fa-solid fa-arrow-right\"></i>",
     "tipo": "html",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Margarita"
   },
-  "destinos.islas.a-2": {
+  "destinos.coche.img-alt": {
+    "es": "Kitesurf sobre las aguas cristalinas de Isla de Coche",
+    "de": "Kitesurfen auf dem kristallklaren Wasser der Isla de Coche",
+    "en": "Kitesurfing on the crystal-clear waters of Isla de Coche",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.span": {
+    "es": "Isla de Coche",
+    "de": "Isla de Coche",
+    "en": "Isla de Coche",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.h2": {
+    "es": "Calma total<br>sobre el agua",
+    "de": "Totale Ruhe<br>auf dem Wasser",
+    "en": "Total calm<br>on the water",
+    "tipo": "html",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.p": {
+    "es": "Aguas planas, poco profundas y viento constante: las condiciones perfectas para el kitesurf, windsurf y wingfoil. Playas desiertas, fondos de arena cristalina y el cierre ideal para tu aventura por el Caribe venezolano.",
+    "de": "Flaches, seichtes Wasser und beständiger Wind: die perfekten Bedingungen für Kitesurfen, Windsurfen und Wingfoilen. Menschenleere Strände, kristallklare Sandböden und der ideale Abschluss deines Abenteuers in der venezolanischen Karibik.",
+    "en": "Flat, shallow water and steady wind: the perfect conditions for kitesurfing, windsurfing and wing foiling. Deserted beaches, crystal-clear sandy bottoms and the ideal finish to your adventure in the Venezuelan Caribbean.",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.span-2": {
+    "es": "Kitesurf",
+    "de": "Kitesurfen",
+    "en": "Kitesurf",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.span-3": {
+    "es": "Aguas cristalinas",
+    "de": "Kristallklares Wasser",
+    "en": "Crystal-clear water",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.span-4": {
+    "es": "Viento constante",
+    "de": "Beständiger Wind",
+    "en": "Steady wind",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.precio": {
+    "es": "US$2.990",
+    "de": "US$ 2.990",
+    "en": "US$2,990",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.precio-eur": {
+    "es": "≈ €2.760",
+    "de": "≈ € 2.760",
+    "en": "≈ €2,760",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.precio-nota": {
+    "es": "7 noches · por persona · vuelos incluidos · precio de lanzamiento",
+    "de": "7 Nächte · pro Person · Flüge inklusive · Einführungspreis",
+    "en": "7 nights · per person · flights included · launch price",
+    "tipo": "texto",
+    "seccion": "destinos · Coche"
+  },
+  "destinos.coche.a": {
     "es": "Descubre Coche <i class=\"fa-solid fa-arrow-right\"></i>",
     "de": "Coche entdecken <i class=\"fa-solid fa-arrow-right\"></i>",
     "en": "Discover Coche <i class=\"fa-solid fa-arrow-right\"></i>",
     "tipo": "html",
-    "seccion": "destinos · Margarita y Coche"
+    "seccion": "destinos · Coche"
   },
   "destinos.roques.precio": {
     "es": "US$6.900",

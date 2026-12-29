@@ -2126,9 +2126,6 @@ footer {
 .dest-precio .usd-consulta { font-size: 1.15rem; font-weight: 800; }
 .dest-precio .eur { font-size: 1.05rem; font-weight: 700; color: var(--ice); }
 .dest-precio .nota { flex-basis: 100%; font-size: 0.84rem; font-weight: 600; color: var(--turq-soft); line-height: 1.4; max-width: 440px; opacity: 0.9; }
-.dest-precio.doble { flex-direction: column; align-items: flex-start; gap: 8px; }
-.dest-precio.doble .linea { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-.dest-links { display: flex; flex-wrap: wrap; gap: 0 14px; }
 
 /* Inicio: aviso que lleva a Tours y Destinos */
 .aviso-destinos { position: relative; overflow: hidden; padding: 130px 40px; text-align: center; color: var(--paper); }
